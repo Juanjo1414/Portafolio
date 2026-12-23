@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 1 — Contenido como datos
-- **Tarea en curso:** F1-T5 · Factories de prueba
-- **Siguiente tarea:** F1-T5 · `src/test/factories.ts`
+- **Tarea en curso:** F1-T6 · ACTUALIZAR_CV.md y ADR 0002
+- **Siguiente tarea:** F1-T6 · `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Crear `src/test/factories.ts` con factories deterministas para todas las entidades de `content` y un `FakeContentRepository` (`F1-T5`), y luego `docs/ACTUALIZAR_CV.md` + `docs/adr/0002-contenido-como-datos.md` (`F1-T6`).
+Crear `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`, actualizar `docs/GUIA_DEL_CODIGO.md`, y cerrar la Fase 1 para iniciar Fase 2 (`F2-T1`: `window-manager.ts` puro con TDD).
 
 ## Checklist por fase
 
@@ -31,7 +31,7 @@ Crear `src/test/factories.ts` con factories deterministas para todas las entidad
 - ✅ F1-T2 ContentRepository y selectores
 - ✅ F1-T3 Generar JSON Schema y validador
 - ✅ F1-T4 Contenido semilla
-- ⬜ F1-T5 Factories de prueba
+- ✅ F1-T5 Factories de prueba
 - ⬜ F1-T6 ACTUALIZAR_CV.md y ADR 0002
 
 ### Fase 2 — Núcleo del SO

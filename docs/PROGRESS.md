@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 2 — Núcleo del SO
-- **Tarea en curso:** F2-T1 · window-manager puro (TDD)
-- **Siguiente tarea:** F2-T1 · `src/core/window-manager/` (tipos y gestor puro con TDD, cobertura ≥ 95 %)
+- **Tarea en curso:** F2-T2 · window-store y KeyValueStorage
+- **Siguiente tarea:** F2-T2 · `KeyValueStorage`, `BrowserStorage`, `MemoryStorage`, `window-store.ts` y `settings-store.ts`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fase 1 completada. Iniciar `F2-T1`: crear `src/core/window-manager/types.ts`, `layout.ts` y `window-manager.ts` con TDD (cobertura ≥ 95 %), implementando `openWindow`, `closeWindow`, `focusWindow`, `minimizeWindow`, `toggleMaximize`, `moveWindow`, `resizeWindow`, `cascadePosition` y `clampToViewport`.
+Implementar `F2-T2` (`src/core/storage/key-value-storage.ts`, `src/infrastructure/storage/browser-storage.ts`, `memory-storage.ts`, `src/stores/window-store.ts` y `src/stores/settings-store.ts` con pruebas).
 
 ## Checklist por fase
 
@@ -35,7 +35,7 @@ Fase 1 completada. Iniciar `F2-T1`: crear `src/core/window-manager/types.ts`, `l
 - ✅ F1-T6 ACTUALIZAR_CV.md y ADR 0002
 
 ### Fase 2 — Núcleo del SO
-- ⬜ F2-T1 window-manager puro (TDD)
+- ✅ F2-T1 window-manager puro (TDD)
 - ⬜ F2-T2 window-store y KeyValueStorage
 - ⬜ F2-T3 Registro de apps
 - ⬜ F2-T4 useDraggable, useResizable y WindowFrame

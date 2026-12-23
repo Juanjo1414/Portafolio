@@ -9,6 +9,7 @@
   },
   "packageManager": "pnpm@11.24.0",
   "scripts": {
+    "prepare": "husky",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -33,6 +34,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
@@ -48,7 +51,9 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-boundaries": "^7.4.5",
     "eslint-plugin-jsdoc": "^65.9.2",
+    "husky": "^9.1.7",
     "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",

@@ -5,22 +5,22 @@
 
 ## Estado actual
 - **Fase:** 0 — Fundaciones
-- **Tarea en curso:** F0-T3 · Pruebas
-- **Siguiente tarea:** F0-T3 · Pruebas (Vitest, Testing Library, cobertura y Playwright)
+- **Tarea en curso:** F0-T4 · Hooks
+- **Siguiente tarea:** F0-T4 · Hooks (Husky, lint-staged, commitlint)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F0-T3` (Vitest + jsdom + Testing Library + umbrales de cobertura 80 % + Playwright `desktop` y `mobile` + pruebas base).
+Implementar `F0-T4` (Husky `pre-commit`, `commit-msg` y `pre-push`, `lint-staged` y `commitlint` con el tipo `content`).
 
 ## Checklist por fase
 
 ### Fase 0 — Fundaciones
 - ✅ F0-T1 Crear el proyecto
 - ✅ F0-T2 Calidad de código (ESLint, Prettier, boundaries, jsdoc, docs:check)
-- ⬜ F0-T3 Pruebas (Vitest, Playwright)
+- ✅ F0-T3 Pruebas (Vitest, Playwright)
 - ⬜ F0-T4 Hooks (Husky, lint-staged, commitlint)
 - ⬜ F0-T5 CI (`ci.yml`, plantillas, Dependabot)
 - ⬜ F0-T6 CD (`deploy.yml`, Vercel, release-please)

@@ -5,21 +5,21 @@
 
 ## Estado actual
 - **Fase:** 0 — Fundaciones
-- **Tarea en curso:** F0-T2 · Calidad de código
-- **Siguiente tarea:** F0-T2 · Calidad de código (ESLint, Prettier, boundaries, jsdoc, docs:check)
+- **Tarea en curso:** F0-T3 · Pruebas
+- **Siguiente tarea:** F0-T3 · Pruebas (Vitest, Testing Library, cobertura y Playwright)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F0-T2` (ESLint flat config con Next, TypeScript, `jsx-a11y`, `eslint-plugin-boundaries`, `eslint-plugin-jsdoc`, Prettier con plugin de Tailwind y `scripts/check-docs.ts`).
+Implementar `F0-T3` (Vitest + jsdom + Testing Library + umbrales de cobertura 80 % + Playwright `desktop` y `mobile` + pruebas base).
 
 ## Checklist por fase
 
 ### Fase 0 — Fundaciones
 - ✅ F0-T1 Crear el proyecto
-- ⬜ F0-T2 Calidad de código (ESLint, Prettier, boundaries, jsdoc, docs:check)
+- ✅ F0-T2 Calidad de código (ESLint, Prettier, boundaries, jsdoc, docs:check)
 - ⬜ F0-T3 Pruebas (Vitest, Playwright)
 - ⬜ F0-T4 Hooks (Husky, lint-staged, commitlint)
 - ⬜ F0-T5 CI (`ci.yml`, plantillas, Dependabot)

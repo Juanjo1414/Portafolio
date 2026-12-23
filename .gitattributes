@@ -1,0 +1,12 @@
+# Forzar finales de línea LF en todos los archivos de texto para evitar
+# diferencias entre Windows (desarrollo local) y Linux (CI/CD).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff2 binary

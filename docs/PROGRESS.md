@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 0 — Fundaciones
-- **Tarea en curso:** F0-T6 · CD
-- **Siguiente tarea:** F0-T6 · CD (`deploy.yml`, `vercel.json`, `release-please`, smoke test)
+- **Tarea en curso:** F0-T7 · Documentación base
+- **Siguiente tarea:** F0-T7 · Documentación base (README raíz y por carpeta, ADR 0001, ARQUITECTURA, GUIA_DEL_CODIGO, RECETAS)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F0-T6` (`.github/workflows/deploy.yml`, `vercel.json`, `.github/workflows/release-please.yml`, `release-please-config.json`, `.release-please-manifest.json` y `e2e/smoke/smoke.spec.ts`).
+Implementar `F0-T7` (README raíz con mapa del repo, READMEs de carpetas principales, `docs/adr/0001-stack.md` con versiones reales, `docs/ARQUITECTURA.md`, `docs/GUIA_DEL_CODIGO.md` y `docs/RECETAS.md`).
 
 ## Checklist por fase
 
@@ -23,7 +23,7 @@ Implementar `F0-T6` (`.github/workflows/deploy.yml`, `vercel.json`, `.github/wor
 - ✅ F0-T3 Pruebas (Vitest, Playwright)
 - ✅ F0-T4 Hooks (Husky, lint-staged, commitlint)
 - ✅ F0-T5 CI (`ci.yml`, plantillas, Dependabot)
-- ⬜ F0-T6 CD (`deploy.yml`, Vercel, release-please)
+- ✅ F0-T6 CD (`deploy.yml`, Vercel, release-please)
 - ⬜ F0-T7 Documentación base (README raíz y por carpeta, ADR 0001, ARQUITECTURA, GUIA_DEL_CODIGO, RECETAS)
 
 ### Fase 1 — Contenido como datos

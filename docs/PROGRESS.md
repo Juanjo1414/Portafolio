@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 2 — Núcleo del SO
-- **Tarea en curso:** F2-T2 · window-store y KeyValueStorage
-- **Siguiente tarea:** F2-T2 · `KeyValueStorage`, `BrowserStorage`, `MemoryStorage`, `window-store.ts` y `settings-store.ts`
+- **Tarea en curso:** F2-T3 · Registro de apps
+- **Siguiente tarea:** F2-T3 · Diccionario i18n (`es.ts`), utilidad `cn.ts` y registro abierto/cerrado `src/config/apps.ts` con apps perezosas
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F2-T2` (`src/core/storage/key-value-storage.ts`, `src/infrastructure/storage/browser-storage.ts`, `memory-storage.ts`, `src/stores/window-store.ts` y `src/stores/settings-store.ts` con pruebas).
+Implementar `F2-T3` (`src/shared/lib/cn.ts`, `src/shared/i18n/es.ts`, `useT.ts`, `src/config/apps.ts` con carga perezosa y apps iniciales), y luego `F2-T4`–`F2-T7` para completar el escritorio interactivo.
 
 ## Checklist por fase
 
@@ -36,7 +36,7 @@ Implementar `F2-T2` (`src/core/storage/key-value-storage.ts`, `src/infrastructur
 
 ### Fase 2 — Núcleo del SO
 - ✅ F2-T1 window-manager puro (TDD)
-- ⬜ F2-T2 window-store y KeyValueStorage
+- ✅ F2-T2 window-store y KeyValueStorage
 - ⬜ F2-T3 Registro de apps
 - ⬜ F2-T4 useDraggable, useResizable y WindowFrame
 - ⬜ F2-T5 Desktop, Taskbar y WindowLayer

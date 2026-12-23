@@ -1,0 +1,44 @@
+name: Reporte de error
+description: Reporta un fallo o comportamiento inesperado en JuanjoOS.
+title: 'fix: '
+labels: ['bug']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: ¿Qué ocurrió?
+      description: Explica con claridad el problema encontrado.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abrir el sitio en ...
+        2. Hacer clic en ...
+        3. Observar el error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+      description: ¿Qué debería haber ocurrido en su lugar?
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Dispositivo / tamaño de pantalla
+      options:
+        - Escritorio (≥ 1024 px)
+        - Tablet (768–1023 px)
+        - Móvil (< 768 px)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y sistema operativo
+      placeholder: Ej. Chrome 135 en Windows 11

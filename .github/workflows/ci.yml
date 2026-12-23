@@ -1,0 +1,185 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev/Juanjo]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CHAT_PROVIDER: fake
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  quality:
+    name: Calidad (lint, tipos, formato, contenido)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Verificar formato (Prettier)
+        run: pnpm format:check
+
+      - name: Verificar lint y arquitectura (ESLint)
+        run: pnpm lint
+
+      - name: Verificar tipos (TypeScript)
+        run: pnpm typecheck
+
+      - name: Validar contenido (Zod)
+        run: |
+          if [ -f scripts/validate-content.ts ]; then
+            pnpm content:validate
+          else
+            echo "Validador de contenido aún no creado (se agrega en Fase 1)."
+          fi
+
+      - name: Verificar documentación del código
+        run: pnpm docs:check
+
+      - name: Auditoría de dependencias (advertencia)
+        continue-on-error: true
+        run: pnpm audit --audit-level=high
+
+  test:
+    name: Pruebas unitarias e integración
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Ejecutar pruebas con cobertura
+        run: pnpm test:coverage
+
+      - name: Subir reporte de cobertura
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
+
+  build:
+    name: Build
+    needs: [quality, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar aplicación de producción
+        run: pnpm build
+
+  e2e:
+    name: E2E (${{ matrix.project }})
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, mobile]
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Instalar Chromium para Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Compilar aplicación de producción
+        run: pnpm build
+
+      - name: Ejecutar pruebas E2E
+        run: pnpm test:e2e --project=${{ matrix.project }}
+
+      - name: Subir reporte de Playwright si falla
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report/
+
+  lighthouse:
+    name: Lighthouse
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar aplicación de producción
+        run: pnpm build
+
+      - name: Ejecutar Lighthouse CI
+        run: |
+          if [ -f lighthouserc.json ]; then
+            pnpm exec lhci autorun
+          else
+            echo "lighthouserc.json pendiente de Fase 7 (F7-T5); omitiendo por ahora."
+          fi

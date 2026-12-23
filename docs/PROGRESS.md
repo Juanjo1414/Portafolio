@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 1 — Contenido como datos
-- **Tarea en curso:** F1-T3 · Generar JSON Schema y validador
-- **Siguiente tarea:** F1-T3 · `scripts/generate-schemas.ts` y `scripts/validate-content.ts`
+- **Tarea en curso:** F1-T4 · Contenido semilla
+- **Siguiente tarea:** F1-T4 · Contenido semilla en `content/*.json` e imágenes provisionales en `public/`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F1-T3` (`scripts/generate-schemas.ts` para `content/schemas/*.schema.json` y `scripts/validate-content.ts` para `pnpm content:validate`) y `F1-T4` (contenido semilla de Juan en `content/*.json` con `TODO(juan)` donde falten datos + imágenes provisionales en `public/`).
+Crear los 7 archivos JSON semilla en `content/` con `$schema`, datos reales confirmados por Juan y marcadores `TODO(juan)` donde falte confirmar información, junto con activos gráficos provisionales en `public/`, y activar `prebuild: pnpm content:validate`.
 
 ## Checklist por fase
 
@@ -29,7 +29,7 @@ Implementar `F1-T3` (`scripts/generate-schemas.ts` para `content/schemas/*.schem
 ### Fase 1 — Contenido como datos
 - ✅ F1-T1 Esquemas Zod
 - ✅ F1-T2 ContentRepository y selectores
-- ⬜ F1-T3 Generar JSON Schema y validador
+- ✅ F1-T3 Generar JSON Schema y validador
 - ⬜ F1-T4 Contenido semilla
 - ⬜ F1-T5 Factories de prueba
 - ⬜ F1-T6 ACTUALIZAR_CV.md y ADR 0002

@@ -12,12 +12,11 @@ const config = {
   '*.{ts,tsx,js,mjs}': ['eslint --fix', 'prettier --write'],
   '*.{css,md,yml,yaml}': ['prettier --write'],
   '*.json': ['prettier --write'],
-  'content/**/*.json': () => {
-    const commands = ['prettier --write'];
+  'content/*.json': () => {
     if (fs.existsSync('scripts/validate-content.ts')) {
-      commands.push('pnpm content:validate');
+      return ['pnpm content:validate'];
     }
-    return commands;
+    return [];
   },
 };
 

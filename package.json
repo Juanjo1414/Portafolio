@@ -22,6 +22,8 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:smoke": "playwright test --config=playwright.smoke.config.ts",
+    "content:schemas": "tsx scripts/generate-schemas.ts",
+    "content:validate": "tsx scripts/validate-content.ts",
     "docs:check": "tsx scripts/check-docs.ts"
   },
   "dependencies": {

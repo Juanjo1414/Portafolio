@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 1 — Contenido como datos
-- **Tarea en curso:** F1-T6 · ACTUALIZAR_CV.md y ADR 0002
-- **Siguiente tarea:** F1-T6 · `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`
+- **Fase:** 2 — Núcleo del SO
+- **Tarea en curso:** F2-T1 · window-manager puro (TDD)
+- **Siguiente tarea:** F2-T1 · `src/core/window-manager/` (tipos y gestor puro con TDD, cobertura ≥ 95 %)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Crear `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`, actualizar `docs/GUIA_DEL_CODIGO.md`, y cerrar la Fase 1 para iniciar Fase 2 (`F2-T1`: `window-manager.ts` puro con TDD).
+Fase 1 completada. Iniciar `F2-T1`: crear `src/core/window-manager/types.ts`, `layout.ts` y `window-manager.ts` con TDD (cobertura ≥ 95 %), implementando `openWindow`, `closeWindow`, `focusWindow`, `minimizeWindow`, `toggleMaximize`, `moveWindow`, `resizeWindow`, `cascadePosition` y `clampToViewport`.
 
 ## Checklist por fase
 
@@ -32,7 +32,7 @@ Crear `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`, actuali
 - ✅ F1-T3 Generar JSON Schema y validador
 - ✅ F1-T4 Contenido semilla
 - ✅ F1-T5 Factories de prueba
-- ⬜ F1-T6 ACTUALIZAR_CV.md y ADR 0002
+- ✅ F1-T6 ACTUALIZAR_CV.md y ADR 0002
 
 ### Fase 2 — Núcleo del SO
 - ⬜ F2-T1 window-manager puro (TDD)
@@ -103,7 +103,7 @@ Crear `docs/ACTUALIZAR_CV.md` y `docs/adr/0002-contenido-como-datos.md`, actuali
 - ⬜ F9-T6 Revisión de documentación "de ojos nuevos"
 
 ## Datos que Juan debe completar (`TODO(juan)`)
-- [ ] Nombre definitivo del SO (provisional: JuanjoOS)
+- [x] Nombre definitivo del SO (confirmado: JuanjoOS)
 - [ ] Foto de perfil
 - [ ] Proyectos a mostrar, orden y capturas
 - [ ] Correo de contacto público

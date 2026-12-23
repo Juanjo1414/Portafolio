@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 1 — Contenido como datos
-- **Tarea en curso:** F1-T1 · Esquemas Zod
-- **Siguiente tarea:** F1-T1 · Esquemas Zod (`src/core/content/schemas.ts` y pruebas)
+- **Tarea en curso:** F1-T2 · ContentRepository y selectores
+- **Siguiente tarea:** F1-T2 · Interfaz `ContentRepository`, `JsonContentRepository` y selectores puros
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fase 0 completada. Iniciar `F1-T1` creando los esquemas Zod (`ProfileSchema`, `ProjectSchema`, `ExperienceSchema`, `EducationSchema`, `SkillGroupSchema`, `CertificationSchema`, `SiteGuideSchema`) en `src/core/content/schemas.ts` con TDD y pruebas exhaustivas de casos válidos e inválidos.
+Implementar `F1-T2`: contrato `ContentRepository`, selectores puros (`resolveLocalized`, `getFeaturedProjects`, `getSortedProjects`, `getProjectBySlug`, `getProjectsByTech`, `getAllProjectTechnologies`, `getSkillsByGroup`, `getSortedExperience`, `getSortedEducation`) y `JsonContentRepository` en infraestructura con pruebas.
 
 ## Checklist por fase
 
@@ -27,7 +27,7 @@ Fase 0 completada. Iniciar `F1-T1` creando los esquemas Zod (`ProfileSchema`, `P
 - ✅ F0-T7 Documentación base (README raíz y por carpeta, ADR 0001, ARQUITECTURA, GUIA_DEL_CODIGO, RECETAS)
 
 ### Fase 1 — Contenido como datos
-- ⬜ F1-T1 Esquemas Zod
+- ✅ F1-T1 Esquemas Zod
 - ⬜ F1-T2 ContentRepository y selectores
 - ⬜ F1-T3 Generar JSON Schema y validador
 - ⬜ F1-T4 Contenido semilla

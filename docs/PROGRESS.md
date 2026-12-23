@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 2 — Núcleo del SO
-- **Tarea en curso:** F2-T3 · Registro de apps
-- **Siguiente tarea:** F2-T3 · Diccionario i18n (`es.ts`), utilidad `cn.ts` y registro abierto/cerrado `src/config/apps.ts` con apps perezosas
+- **Tarea en curso:** F2-T4 · useDraggable, useResizable y WindowFrame
+- **Siguiente tarea:** F2-T4 · Hooks Pointer Events (`useDraggable`, `useResizable`, `useReducedMotion`, `useHotkeys`) y `WindowFrame` + `WindowLayer`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F2-T3` (`src/shared/lib/cn.ts`, `src/shared/i18n/es.ts`, `useT.ts`, `src/config/apps.ts` con carga perezosa y apps iniciales), y luego `F2-T4`–`F2-T7` para completar el escritorio interactivo.
+Implementar `F2-T4` (`useDraggable`, `useResizable`, `useReducedMotion`, `useHotkeys`, `WindowFrame` y `WindowLayer` con pruebas de componente) y luego `F2-T5`/`F2-T6`/`F2-T7` para completar el escritorio interactivo con temas claro/oscuro y E2E.
 
 ## Checklist por fase
 
@@ -37,7 +37,7 @@ Implementar `F2-T3` (`src/shared/lib/cn.ts`, `src/shared/i18n/es.ts`, `useT.ts`,
 ### Fase 2 — Núcleo del SO
 - ✅ F2-T1 window-manager puro (TDD)
 - ✅ F2-T2 window-store y KeyValueStorage
-- ⬜ F2-T3 Registro de apps
+- ✅ F2-T3 Registro de apps
 - ⬜ F2-T4 useDraggable, useResizable y WindowFrame
 - ⬜ F2-T5 Desktop, Taskbar y WindowLayer
 - ⬜ F2-T6 Tokens de diseño y temas

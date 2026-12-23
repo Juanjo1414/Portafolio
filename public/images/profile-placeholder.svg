@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Avatar provisional de Juan José Jaramillo Mora">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1325" />
+      <stop offset="55%" stop-color="#0f253f" />
+      <stop offset="100%" stop-color="#062c2b" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="160" fill="url(#bg)" />
+  <circle cx="160" cy="160" r="148" fill="none" stroke="url(#ring)" stroke-width="4" opacity="0.85" />
+  <g stroke="#38bdf8" stroke-opacity="0.14" stroke-width="1">
+    <line x1="40" y1="110" x2="280" y2="110" />
+    <line x1="40" y1="210" x2="280" y2="210" />
+    <line x1="110" y1="40" x2="110" y2="280" />
+    <line x1="210" y1="40" x2="210" y2="280" />
+  </g>
+  <text x="160" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="96" font-weight="700" letter-spacing="-4" fill="#f1f5f9">JJ</text>
+  <text x="160" y="232" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#38bdf8">JUANJO OS</text>
+</svg>

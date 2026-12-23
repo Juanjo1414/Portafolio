@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Portada provisional de JuanjoOS">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14" />
+      <stop offset="50%" stop-color="#0d1e36" />
+      <stop offset="100%" stop-color="#06282a" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#g1)" />
+  <g stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 90H960 M0 180H960 M0 270H960 M0 360H960 M0 450H960 M160 0V540 M320 0V540 M480 0V540 M640 0V540 M800 0V540" />
+  </g>
+  <rect x="64" y="64" width="832" height="412" rx="18" fill="#0b1324" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="102" cy="98" r="7" fill="#f43f5e" opacity="0.85" />
+  <circle cx="126" cy="98" r="7" fill="#f59e0b" opacity="0.85" />
+  <circle cx="150" cy="98" r="7" fill="#10b981" opacity="0.85" />
+  <text x="102" y="248" font-family="monospace" font-size="18" fill="#38bdf8" letter-spacing="3">WEB OS · CLEAN ARCHITECTURE</text>
+  <text x="102" y="314" font-family="system-ui, sans-serif" font-size="56" font-weight="700" fill="#f8fafc">JuanjoOS</text>
+  <text x="102" y="362" font-family="system-ui, sans-serif" font-size="22" fill="#94a3b8">Next.js · TypeScript · SOLID · Zod · Playwright</text>
+</svg>

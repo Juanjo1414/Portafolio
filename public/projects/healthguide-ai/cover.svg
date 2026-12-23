@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Portada provisional de HealthGuide AI">
+  <defs>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071825" />
+      <stop offset="100%" stop-color="#0b2e2c" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#g5)" />
+  <rect x="64" y="64" width="832" height="412" rx="18" fill="#091b24" fill-opacity="0.84" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5" />
+  <text x="102" y="236" font-family="monospace" font-size="18" fill="#5eead4" letter-spacing="3">INTELIGENCIA ARTIFICIAL · SALUD</text>
+  <text x="102" y="304" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#f8fafc">HealthGuide AI</text>
+  <text x="102" y="352" font-family="system-ui, sans-serif" font-size="22" fill="#cbd5e1">Orientación estructurada impulsada por IA</text>
+</svg>

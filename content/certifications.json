@@ -1,0 +1,59 @@
+{
+  "$schema": "./schemas/certifications.schema.json",
+  "items": [
+    {
+      "id": "nvidia-dli-deep-learning",
+      "title": "Fundamentals of Deep Learning",
+      "issuer": "NVIDIA Deep Learning Institute (DLI)",
+      "category": "ia",
+      "summary": {
+        "es": "Entrenamiento de redes neuronales profundas, visión por computador y buenas prácticas de evaluación. TODO(juan): añadir fecha y enlace de credencial si aplica."
+      }
+    },
+    {
+      "id": "bigschool-mouredev-agentes",
+      "title": "Desarrollo con IA: Programa con Agentes",
+      "issuer": "BIG School / MoureDev",
+      "category": "ia",
+      "summary": {
+        "es": "Diseño de flujos de desarrollo asistidos por agentes de IA y construcción de software con LLMs."
+      }
+    },
+    {
+      "id": "gci-world-tokyo",
+      "title": "GCI World",
+      "issuer": "Matsuo-Iwasawa Lab, Universidad de Tokio",
+      "category": "ia",
+      "summary": {
+        "es": "Programa internacional de ciencia de datos e inteligencia artificial."
+      }
+    },
+    {
+      "id": "xstem-young-innovators-ai",
+      "title": "Young Innovators with AI",
+      "issuer": "XSTEM",
+      "category": "ia",
+      "summary": {
+        "es": "Formación en innovación aplicada con inteligencia artificial."
+      }
+    },
+    {
+      "id": "politecnico-java-js",
+      "title": "Java y JavaScript",
+      "issuer": "Politécnico de Colombia",
+      "category": "desarrollo",
+      "summary": {
+        "es": "Fundamentos y programación aplicada en Java y JavaScript."
+      }
+    },
+    {
+      "id": "aptis-british-council",
+      "title": "Certificación de Inglés Aptis",
+      "issuer": "British Council",
+      "category": "idiomas",
+      "summary": {
+        "es": "Evaluación oficial de competencia en inglés. TODO(juan): agregar nivel obtenido."
+      }
+    }
+  ]
+}

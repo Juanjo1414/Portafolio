@@ -1,0 +1,204 @@
+{
+  "$schema": "./schemas/projects.schema.json",
+  "items": [
+    {
+      "slug": "juanjo-os",
+      "title": "JuanjoOS — Portafolio Interactivo",
+      "summary": {
+        "es": "Portafolio profesional con experiencia de sistema operativo, vista /cv para reclutadores y asistente IA."
+      },
+      "description": {
+        "es": "Aplicación web construida con arquitectura por capas (Clean Architecture + SOLID), contenido desacoplado en JSON validado con Zod, gestor de ventanas puro con TDD, pruebas E2E en escritorio y móvil, cabeceras de seguridad endurecidas y pipeline CI/CD completo."
+      },
+      "role": { "es": "Autor y Arquitecto Full Stack" },
+      "status": "en-desarrollo",
+      "featured": true,
+      "order": 1,
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Zustand",
+        "Zod",
+        "Vitest",
+        "Playwright"
+      ],
+      "highlights": [
+        {
+          "es": "Fronteras arquitectónicas verificadas automáticamente en ESLint (`eslint-plugin-boundaries`)."
+        },
+        {
+          "es": "Contenido como fuente única de verdad que alimenta el SO, /cv, el PDF y el asistente IA."
+        },
+        { "es": "Cabeceras CSP, X-Frame-Options, HSTS y validación Zod en todos los bordes." }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414"
+      },
+      "cover": "/projects/juanjo-os/cover.svg",
+      "gallery": [],
+      "startDate": "2026-10"
+    },
+    {
+      "slug": "ascua-pits",
+      "title": "Ascua / PITS — Menú Digital 3D/AR",
+      "summary": {
+        "es": "Experiencia interactiva de menú digital con visualización 3D y realidad aumentada."
+      },
+      "description": {
+        "es": "Plataforma de menú digital enfocada en enriquecer la experiencia de restaurantes mediante modelos 3D y realidad aumentada en el navegador. TODO(juan): completar detalles del stack, resultados y enlaces de repo/demo."
+      },
+      "role": { "es": "Desarrollador Full Stack" },
+      "status": "en-desarrollo",
+      "featured": true,
+      "order": 2,
+      "stack": ["TypeScript", "React", "3D/AR", "Node.js"],
+      "highlights": [
+        {
+          "es": "Visualización interactiva de platos en 3D/AR accesible desde dispositivos móviles."
+        }
+      ],
+      "links": {},
+      "cover": "/projects/ascua-pits/cover.svg",
+      "gallery": [],
+      "startDate": "2025-01"
+    },
+    {
+      "slug": "brushy-ai",
+      "title": "BrushyAI — Visión por Computador y Gamificación",
+      "summary": {
+        "es": "Aplicación interactiva que combina visión por computador con mecánicas de gamificación."
+      },
+      "description": {
+        "es": "Solución orientada a formar hábitos mediante retroalimentación inteligente con visión por computador y recompensas gamificadas. TODO(juan): confirmar fechas, tecnologías exactas y enlaces."
+      },
+      "role": { "es": "Desarrollador IA & Software" },
+      "status": "en-desarrollo",
+      "featured": true,
+      "order": 3,
+      "stack": ["Python", "Visión por Computador", "IA Aplicada", "TypeScript"],
+      "highlights": [
+        {
+          "es": "Integración de detección visual en tiempo real con experiencia lúdica para el usuario."
+        }
+      ],
+      "links": {},
+      "cover": "/projects/brushy-ai/cover.svg",
+      "gallery": [],
+      "startDate": "2025-03"
+    },
+    {
+      "slug": "n8n-workflow-agent",
+      "title": "Agente Creador de Workflows n8n",
+      "summary": {
+        "es": "Agente inteligente capaz de diseñar y generar flujos de automatización para n8n."
+      },
+      "description": {
+        "es": "Herramienta agéntica que traduce requerimientos en lenguaje natural a workflows estructurados para n8n, acelerando tareas de automatización e integración de servicios. TODO(juan): confirmar stack exacto y enlace al repositorio."
+      },
+      "role": { "es": "Creador · Automatización e IA" },
+      "status": "en-desarrollo",
+      "featured": false,
+      "order": 4,
+      "stack": ["n8n", "Agentes IA", "TypeScript", "JSON"],
+      "highlights": [
+        {
+          "es": "Automatización del diseño de flujos complejos reduciendo tiempo manual de configuración."
+        }
+      ],
+      "links": {},
+      "cover": "/projects/n8n-workflow-agent/cover.svg",
+      "gallery": [],
+      "startDate": "2025-06"
+    },
+    {
+      "slug": "healthguide-ai",
+      "title": "HealthGuide AI",
+      "summary": {
+        "es": "Asistente basado en inteligencia artificial orientado al apoyo informativo en salud."
+      },
+      "description": {
+        "es": "Proyecto de IA aplicada enfocado en estructurar orientación clara para usuarios. TODO(juan): añadir descripción detallada, tecnologías exactas y fechas."
+      },
+      "role": { "es": "Desarrollador" },
+      "status": "academico",
+      "featured": false,
+      "order": 5,
+      "stack": ["Python", "IA Aplicada", "TypeScript"],
+      "highlights": [],
+      "links": {},
+      "cover": "/projects/healthguide-ai/cover.svg",
+      "gallery": [],
+      "startDate": "2025-02"
+    },
+    {
+      "slug": "hospitalis",
+      "title": "Hospitalis",
+      "summary": {
+        "es": "Sistema de software para gestión hospitalaria."
+      },
+      "description": {
+        "es": "Aplicación orientada a la organización y operación de procesos clínicos y administrativos. TODO(juan): completar arquitectura, stack exacto y fechas."
+      },
+      "role": { "es": "Desarrollador Full Stack" },
+      "status": "academico",
+      "featured": false,
+      "order": 6,
+      "stack": ["TypeScript", "Node.js", "SQL"],
+      "highlights": [],
+      "links": {},
+      "cover": "/projects/hospitalis/cover.svg",
+      "gallery": [],
+      "startDate": "2024-08"
+    },
+    {
+      "slug": "eia-racing-api",
+      "title": "The Great EIA Camel vs. Dwarf Racing System",
+      "summary": {
+        "es": "API REST en Java y Spring Boot con modelado de dominio y persistencia estructurada."
+      },
+      "description": {
+        "es": "Servicio backend REST construido con Spring Boot aplicando principios de diseño orientado a objetos, capas limpias y manejo de reglas de negocio. TODO(juan): confirmar fechas y enlace al repositorio."
+      },
+      "role": { "es": "Desarrollador Backend" },
+      "status": "academico",
+      "featured": false,
+      "order": 7,
+      "stack": ["Java", "Spring Boot", "API REST", "SQL"],
+      "highlights": [
+        {
+          "es": "Arquitectura backend modular con endpoints REST documentados y validación de reglas."
+        }
+      ],
+      "links": {},
+      "cover": "/projects/eia-racing-api/cover.svg",
+      "gallery": [],
+      "startDate": "2024-09"
+    },
+    {
+      "slug": "maps-routing-replica",
+      "title": "Réplica de Google Maps / Waze con Grafos",
+      "summary": {
+        "es": "Cálculo de rutas óptimas sobre mapas reales usando OSMnx y NetworkX en Python."
+      },
+      "description": {
+        "es": "Implementación de algoritmos de búsqueda de caminos óptimos sobre redes viales reales descargadas de OpenStreetMap con `osmnx` y modeladas como grafos con `networkx`. TODO(juan): confirmar fechas y enlace al repositorio."
+      },
+      "role": { "es": "Autor · Algoritmos y Datos" },
+      "status": "academico",
+      "featured": false,
+      "order": 8,
+      "stack": ["Python", "OSMnx", "NetworkX", "Grafos"],
+      "highlights": [
+        {
+          "es": "Enrutamiento sobre cartografía real aplicando teoría de grafos y análisis espacial."
+        }
+      ],
+      "links": {},
+      "cover": "/projects/maps-routing-replica/cover.svg",
+      "gallery": [],
+      "startDate": "2024-04"
+    }
+  ]
+}

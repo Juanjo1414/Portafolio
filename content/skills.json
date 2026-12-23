@@ -1,0 +1,56 @@
+{
+  "$schema": "./schemas/skills.schema.json",
+  "items": [
+    {
+      "id": "lenguajes-y-web",
+      "name": { "es": "Programación y Desarrollo Full Stack", "en": "Programming & Full-Stack" },
+      "description": {
+        "es": "Construcción de interfaces accesibles y servicios backend mantenibles."
+      },
+      "order": 1,
+      "items": [
+        { "name": "TypeScript", "level": "avanzado", "featured": true },
+        { "name": "JavaScript", "level": "avanzado", "featured": true },
+        { "name": "Python", "level": "avanzado", "featured": true },
+        { "name": "Java", "level": "intermedio", "featured": false },
+        { "name": "React", "level": "avanzado", "featured": true },
+        { "name": "Next.js", "level": "avanzado", "featured": true },
+        { "name": "Node.js", "level": "avanzado", "featured": true },
+        { "name": "NestJS", "level": "intermedio", "featured": true },
+        { "name": "Spring Boot", "level": "intermedio", "featured": false }
+      ]
+    },
+    {
+      "id": "datos-e-ia",
+      "name": { "es": "Datos e Inteligencia Artificial", "en": "Data & Artificial Intelligence" },
+      "description": {
+        "es": "Bases de datos relacionales y NoSQL, grafos, visión por computador y agentes IA."
+      },
+      "order": 2,
+      "items": [
+        { "name": "SQL (PostgreSQL)", "level": "intermedio", "featured": true },
+        { "name": "NoSQL", "level": "intermedio", "featured": false },
+        { "name": "Deep Learning", "level": "intermedio", "featured": true },
+        { "name": "Visión por Computador", "level": "intermedio", "featured": false },
+        { "name": "Agentes IA & Prompt Engineering", "level": "avanzado", "featured": true },
+        { "name": "NetworkX / OSMnx", "level": "intermedio", "featured": false }
+      ]
+    },
+    {
+      "id": "devops-y-nube",
+      "name": { "es": "DevOps, Nube y Calidad", "en": "DevOps, Cloud & Quality" },
+      "description": {
+        "es": "Automatización, integración continua, pruebas y despliegue reproducible."
+      },
+      "order": 3,
+      "items": [
+        { "name": "Git & GitHub Actions (CI/CD)", "level": "avanzado", "featured": true },
+        { "name": "Docker", "level": "intermedio", "featured": true },
+        { "name": "Cloud & Serverless (Vercel)", "level": "intermedio", "featured": true },
+        { "name": "Automatización (n8n)", "level": "intermedio", "featured": false },
+        { "name": "Vitest & Playwright", "level": "intermedio", "featured": false },
+        { "name": "Arquitectura Limpia & SOLID", "level": "avanzado", "featured": true }
+      ]
+    }
+  ]
+}

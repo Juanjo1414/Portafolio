@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Portada provisional de Hospitalis">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1526" />
+      <stop offset="100%" stop-color="#17243b" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#g6)" />
+  <rect x="64" y="64" width="832" height="412" rx="18" fill="#0d1729" fill-opacity="0.86" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.5" />
+  <text x="102" y="236" font-family="monospace" font-size="18" fill="#93c5fd" letter-spacing="3">FULL STACK · GESTIÓN</text>
+  <text x="102" y="304" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#f8fafc">Hospitalis</text>
+  <text x="102" y="352" font-family="system-ui, sans-serif" font-size="22" fill="#cbd5e1">Sistema de gestión hospitalaria y procesos clínicos</text>
+</svg>

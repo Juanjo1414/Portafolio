@@ -1,0 +1,65 @@
+{
+  "$schema": "./schemas/profile.schema.json",
+  "fullName": "Juan José Jaramillo Mora",
+  "shortName": "Juan José",
+  "headline": {
+    "es": "Estudiante de Ingeniería de Sistemas y Computación (7.º semestre) · Programación, Datos, DevOps, Nube e IA",
+    "en": "Systems & Computer Engineering Student (7th semester) · Software, Data, DevOps, Cloud & AI"
+  },
+  "summary": {
+    "es": "Estudiante de 7.º semestre de Ingeniería de Sistemas y Computación en la Universidad EIA (Medellín, Colombia), becario BecaTech+ (Fundación Velezreyes+) y participante del Makers Fellowship en IA. Construyo aplicaciones full-stack, sistemas orientados a datos, flujos automatizados en la nube y soluciones de inteligencia artificial aplicada con enfoque en arquitectura limpia y calidad de software.",
+    "en": "7th-semester Systems and Computer Engineering student at Universidad EIA (Medellín, Colombia), BecaTech+ scholar (Velezreyes+ Foundation), and Makers Fellowship AI participant. I build full-stack applications, data-driven systems, cloud/DevOps workflows, and applied AI solutions with clean architecture."
+  },
+  "location": "Medellín, Colombia",
+  "availability": {
+    "open": true,
+    "note": {
+      "es": "Abierto a prácticas profesionales, proyectos de ingeniería de software, datos, nube e IA · TODO(juan): confirmar correo público y URL exacta de LinkedIn"
+    }
+  },
+  "photo": "/images/profile-placeholder.svg",
+  "email": "contacto-pendiente@example.com",
+  "links": {
+    "github": "https://github.com/Juanjo1414",
+    "linkedin": "https://www.linkedin.com/in/juan-jose-jaramillo-pendiente"
+  },
+  "languages": [
+    {
+      "name": { "es": "Español", "en": "Spanish" },
+      "level": "Nativo"
+    },
+    {
+      "name": { "es": "Inglés", "en": "English" },
+      "level": "Certificado Aptis (British Council) · TODO(juan): indicar nivel exacto (B2/C1)"
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "software-fullstack",
+      "title": { "es": "Desarrollo de Software & APIs", "en": "Full-Stack Software & APIs" },
+      "description": {
+        "es": "Diseño de aplicaciones web escalables, APIs REST robustas y arquitectura por capas con pruebas automatizadas."
+      },
+      "stack": ["TypeScript", "Next.js", "React", "Node.js", "NestJS", "Spring Boot"]
+    },
+    {
+      "id": "datos-ia",
+      "title": { "es": "Datos e Inteligencia Artificial", "en": "Data & Applied AI" },
+      "description": {
+        "es": "Agentes de IA, modelos de deep learning, visión por computador y análisis de datos sobre grafos y bases SQL/NoSQL."
+      },
+      "stack": ["Python", "Deep Learning", "Agentes IA", "SQL", "NoSQL", "NetworkX"]
+    },
+    {
+      "id": "devops-nube",
+      "title": { "es": "DevOps, Automatización y Nube", "en": "DevOps, Automation & Cloud" },
+      "description": {
+        "es": "Pipelines CI/CD, despliegues reproducibles, seguridad en aplicaciones web y automatización de flujos."
+      },
+      "stack": ["GitHub Actions", "Docker", "CI/CD", "n8n", "Cloud", "Seguridad Web"]
+    }
+  ],
+  "cvPdf": {
+    "mode": "auto"
+  }
+}

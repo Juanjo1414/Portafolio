@@ -1,0 +1,45 @@
+{
+  "$schema": "./schemas/experience.schema.json",
+  "items": [
+    {
+      "id": "makers-fellowship",
+      "organization": "Makers Fellowship",
+      "role": {
+        "es": "Participante · Fellowship en Inteligencia Artificial",
+        "en": "AI Fellow"
+      },
+      "location": "Remoto",
+      "type": "fellowship",
+      "startDate": "2025-01",
+      "summary": {
+        "es": "Participación intensiva enfocada en diseño y construcción de productos reales con inteligencia artificial aplicada. TODO(juan): confirmar fechas exactas (mes/año) y logros cuantificables."
+      },
+      "highlights": [
+        {
+          "es": "Prototipado y desarrollo de soluciones prácticas integrando modelos de lenguaje y flujos agénticos."
+        }
+      ],
+      "stack": ["Python", "TypeScript", "Agentes IA", "LLMs"]
+    },
+    {
+      "id": "becatech-velezreyes",
+      "organization": "Fundación Velezreyes+ (BecaTech+)",
+      "role": {
+        "es": "Becario BecaTech+",
+        "en": "BecaTech+ Scholar"
+      },
+      "location": "Colombia",
+      "type": "academica",
+      "startDate": "2023-01",
+      "summary": {
+        "es": "Becario del programa BecaTech+ de la Fundación Velezreyes+, enfocado en talento de alto potencial en ingeniería y tecnología. TODO(juan): confirmar fecha exacta de ingreso y actividades destacadas."
+      },
+      "highlights": [
+        {
+          "es": "Formación continua en ingeniería de software, comunidad tecnológica y liderazgo técnico."
+        }
+      ],
+      "stack": ["Ingeniería de Software", "Datos", "Nube", "IA"]
+    }
+  ]
+}

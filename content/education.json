@@ -1,0 +1,26 @@
+{
+  "$schema": "./schemas/education.schema.json",
+  "items": [
+    {
+      "id": "universidad-eia-sistemas",
+      "institution": "Universidad EIA",
+      "degree": {
+        "es": "Ingeniería de Sistemas y Computación",
+        "en": "B.Sc. in Systems and Computer Engineering"
+      },
+      "location": "Medellín, Colombia",
+      "startDate": "2023-01",
+      "status": {
+        "es": "En curso · 7.º semestre (TODO(juan): confirmar mes/año exacto de inicio y graduación esperada)"
+      },
+      "highlights": [
+        {
+          "es": "Enfoque académico y de proyectos en desarrollo de software, bases de datos SQL/NoSQL, arquitectura backend, datos, DevOps, nube e inteligencia artificial."
+        },
+        {
+          "es": "Becario BecaTech+ de la Fundación Velezreyes+."
+        }
+      ]
+    }
+  ]
+}

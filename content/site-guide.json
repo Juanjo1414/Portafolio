@@ -1,0 +1,71 @@
+{
+  "$schema": "./schemas/site-guide.schema.json",
+  "items": [
+    {
+      "id": "como-funciona-el-sitio",
+      "category": "navegacion",
+      "question": {
+        "es": "¿Cómo uso este portafolio?",
+        "en": "How do I use this portfolio?"
+      },
+      "answer": {
+        "es": "Este sitio funciona como un escritorio sencillo: haz un solo clic sobre cualquier ícono para abrir esa sección (Sobre mí, Proyectos, Hoja de vida, Contacto o Asistente). Si prefieres ir directo a la información clásica, pulsa el botón «Hoja de vida» siempre visible en la barra."
+      }
+    },
+    {
+      "id": "donde-descargo-hoja-de-vida",
+      "category": "cv",
+      "question": {
+        "es": "¿Dónde puedo ver o descargar la hoja de vida?",
+        "en": "Where can I view or download the resume?"
+      },
+      "answer": {
+        "es": "Tienes tres formas rápidas: pulsa «Hoja de vida» en la barra de tareas, abre la app «Hoja de vida» en el escritorio, o entra directamente a la dirección /cv para ver la versión lista para leer e imprimir en PDF."
+      }
+    },
+    {
+      "id": "como-manejar-ventanas",
+      "category": "navegacion",
+      "question": {
+        "es": "¿Cómo muevo, agrando o cierro una ventana?",
+        "en": "How do I move, resize or close a window?"
+      },
+      "answer": {
+        "es": "Puedes arrastrar una ventana desde su barra superior. En la esquina superior derecha tienes botones grandes con etiqueta al pasar el cursor: Minimizar (la guarda en la barra inferior), Agrandar (la ajusta a toda la pantalla) y Cerrar."
+      }
+    },
+    {
+      "id": "como-ver-proyectos",
+      "category": "proyectos",
+      "question": {
+        "es": "¿Dónde están los proyectos de Juan José?",
+        "en": "Where can I find Juan José's projects?"
+      },
+      "answer": {
+        "es": "Abre la app «Proyectos» con un clic. Allí puedes filtrar por tecnología, buscar por nombre y abrir el detalle de cada proyecto para conocer el rol, las tecnologías y los enlaces disponibles."
+      }
+    },
+    {
+      "id": "que-hace-el-asistente",
+      "category": "asistente",
+      "question": {
+        "es": "¿Qué le puedo preguntar al asistente?",
+        "en": "What can I ask the AI assistant?"
+      },
+      "answer": {
+        "es": "Puedes preguntarle sobre la formación de Juan José en la Universidad EIA, sus proyectos, sus tecnologías en programación, datos, DevOps, nube e IA, cómo contactarlo o cómo moverte por el sitio."
+      }
+    },
+    {
+      "id": "uso-con-teclado-y-movil",
+      "category": "accesibilidad",
+      "question": {
+        "es": "¿Funciona en celular o usando solo el teclado?",
+        "en": "Does it work on mobile or with keyboard only?"
+      },
+      "answer": {
+        "es": "Sí. En celular cambia automáticamente a una pantalla de inicio táctil con botones grandes. En computador puedes navegar todo con la tecla Tab, abrir el buscador con Ctrl + K y activar opciones con Enter."
+      }
+    }
+  ]
+}

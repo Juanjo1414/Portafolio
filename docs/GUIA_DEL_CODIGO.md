@@ -57,6 +57,18 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 3. [`src/features/mobile-shell/`](../src/features/mobile-shell/README.md) — Shell móvil dedicado con cabecera (fecha, ayuda «?» y tema), tarjeta de perfil, cuadrícula de apps, dock inferior fijo de 4 apps y vistas a pantalla completa con integración de `window.history` (botón atrás).
 4. [`src/stores/window-store.ts`](../src/stores/window-store.ts), [`src/features/window/WindowLayer.tsx`](../src/features/window/WindowLayer.tsx) y [`src/features/window/WindowFrame.tsx`](../src/features/window/WindowFrame.tsx) — En modo tablet (`768–1023 px`, o `1024 px` táctil) las ventanas abren maximizadas por defecto (`preferMaximized`), se oculta el tirador de redimensionamiento y los controles suben a `44 × 44 px`.
 
-## 8. Próximos recorridos (se completarán en fases siguientes)
+## 8. Asistente IA (Fase 6)
 
-- **Flujo del asistente IA** (Fase 6): mensaje → `/api/chat` → validación Zod → `ChatService` → `RateLimiter` + `KnowledgeBase` + `ChatModel` → streaming.
+1. [`src/core/chat/`](../src/core/chat/) — Tipos, esquemas Zod (`MAX_CHAT_HISTORY = 12`, `MAX_CHAT_MESSAGE_LENGTH = 800`), contratos `ChatModel` / `RateLimiter`, `buildKnowledgeBase` (con snapshot), `buildSystemPrompt` (7 reglas + acciones `[[OPEN_APP:...]]`) y `ChatService`.
+2. [`src/infrastructure/chat/`](../src/infrastructure/chat/) y [`src/infrastructure/rate-limit/`](../src/infrastructure/rate-limit/) — `FakeChatModel`, `AnthropicChatModel` (SSE con `fetch`), `MemoryRateLimiter`, `UpstashRateLimiter` (REST) y fábrica `createChatService`.
+3. [`src/app/api/chat/route.ts`](../src/app/api/chat/route.ts) — Endpoint `POST /api/chat` en streaming con códigos `200`, `400`, `429` (`Retry-After`) y `500`.
+4. [`src/features/apps/assistant/`](../src/features/apps/assistant/README.md) — UI con chips sugeridos, `SafeMarkdown` (sin HTML crudo), `aria-live="polite"`, reintentos y ejecución segura de acciones `open_app`.
+5. [`evals/run-evals.ts`](../evals/run-evals.ts) y [ADR 0003](adr/0003-chatbot-contexto.md).
+
+## 9. Ruta `/cv`, Modo reclutador, SEO y extras (Fases 7–9)
+
+1. [`src/features/cv-document/`](../src/features/cv-document/README.md) y [`src/app/cv/page.tsx`](../src/app/cv/page.tsx) — Hoja de vida SSR imprimible (`@media print`) con soporte `?lang=es|en` reutilizada por [`src/features/recruiter/`](../src/features/recruiter/README.md).
+2. [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/sitemap.ts`](../src/app/sitemap.ts), [`src/app/robots.ts`](../src/app/robots.ts) y JSON-LD `Person` en [`src/app/layout.tsx`](../src/app/layout.tsx).
+3. [`src/core/terminal/`](../src/core/terminal/) y [`src/features/apps/terminal/`](../src/features/apps/terminal/README.md) — Comandos extensibles (OCP), historial y autocompletado.
+4. [`src/core/achievements/`](../src/core/achievements/), [`src/stores/achievements-store.ts`](../src/stores/achievements-store.ts) y [`src/features/apps/achievements/`](../src/features/apps/achievements/README.md) — Motor puro de logros y XP.
+5. [`src/app/api/contact/route.ts`](../src/app/api/contact/route.ts) — Endpoint opcional de contacto con Zod, honeypot y rate limit.

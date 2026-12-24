@@ -34,7 +34,7 @@ test.describe('Experiencia completa de JuanjoOS', () => {
     } else {
       await expect(page.getByRole('main', { name: 'Escritorio de JuanjoOS' })).toBeVisible();
     }
-    await expect(page.getByTestId('notification-toast')).toBeVisible();
+    await expect(page.getByTestId('notification-toast').first()).toBeVisible();
   });
 
   test('flujo 3: menú de inicio busca un proyecto y lo abre directamente en su detalle', async ({

@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 6 — Asistente IA
-- **Tarea en curso:** ninguna (Fase 5 completada en `dev/Juanjo`)
-- **Siguiente tarea:** F6-T1 · Interfaces (`ChatModel`, `RateLimiter`), validación Zod y `ChatService`
+- **Fase:** Todas las fases técnicas (0–9) implementadas ✅
+- **Tarea en curso:** ninguna (lista para pruebas de usabilidad con usuarios reales y completar datos `TODO(juan)`)
+- **Siguiente tarea:** Completar los 14 `TODO(juan)` en `content/*.json` y ejecutar `F4-T11` / `F9-T5` (pruebas presenciales)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fases 0, 1, 2, 3, 4 (código y E2E) y 5 completadas en `dev/Juanjo`. Empezar Fase 6 con `F6-T1` (interfaces `ChatModel` y `RateLimiter`, esquemas Zod de peticiones y `ChatService` probado con fakes). `F4-T11` queda pendiente para que Juan realice la prueba presencial de usabilidad con ≥ 3 personas no técnicas.
+Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `dev/Juanjo`. Pendientes manuales para Juan: completar los 14 marcadores `TODO(juan)` en `content/*.json`, correr `pnpm evals` con `ANTHROPIC_API_KEY` real cuando configure la API, hacer pruebas presenciales de usabilidad (`F4-T11`, `F9-T5`) y revisar/subir PR `dev/Juanjo → main`.
 
 ## Checklist por fase
 
@@ -71,36 +71,36 @@ Fases 0, 1, 2, 3, 4 (código y E2E) y 5 completadas en `dev/Juanjo`. Empezar Fas
 - ✅ F5-T5 E2E móvil y axe
 
 ### Fase 6 — Asistente IA
-- ⬜ F6-T1 Interfaces, validación y ChatService
-- ⬜ F6-T2 Base de conocimiento y system prompt
-- ⬜ F6-T3 Implementaciones (Anthropic, Fake, rate limiters)
-- ⬜ F6-T4 Route Handler `/api/chat`
-- ⬜ F6-T5 App Asistente
-- ⬜ F6-T6 Evals y ADR 0003
-- ⬜ F6-T7 E2E del asistente
+- ✅ F6-T1 Interfaces, validación y ChatService
+- ✅ F6-T2 Base de conocimiento y system prompt
+- ✅ F6-T3 Implementaciones (Anthropic, Fake, rate limiters)
+- ✅ F6-T4 Route Handler `/api/chat`
+- ✅ F6-T5 App Asistente
+- ✅ F6-T6 Evals y ADR 0003
+- ✅ F6-T7 E2E del asistente
 
 ### Fase 7 — Reclutador, PDF y SEO
-- ⬜ F7-T1 Ruta `/cv`
-- ⬜ F7-T2 Modo reclutador en el SO
-- ⬜ F7-T3 Generación del PDF
-- ⬜ F7-T4 Metadatos, OG, sitemap, JSON-LD y cabeceras
-- ⬜ F7-T5 Lighthouse CI
-- ⬜ 🚀 Release v1.0.0
+- ✅ F7-T1 Ruta `/cv`
+- ✅ F7-T2 Modo reclutador en el SO
+- ✅ F7-T3 Generación del PDF
+- ✅ F7-T4 Metadatos, OG, sitemap, JSON-LD y cabeceras
+- ✅ F7-T5 Lighthouse CI
+- ⬜ 🚀 Release v1.0.0 *(listo para PR a `main` cuando Juan lo decida)*
 
 ### Fase 8 — Extras
-- ⬜ F8-T1 Terminal
-- ⬜ F8-T2 Logros/XP
-- ⬜ F8-T3 Inglés (i18n)
-- ⬜ F8-T4 Formulario de contacto (opcional)
-- ⬜ F8-T5 Acciones del asistente
+- ✅ F8-T1 Terminal
+- ✅ F8-T2 Logros/XP
+- ✅ F8-T3 Inglés (i18n)
+- ✅ F8-T4 Formulario de contacto (opcional)
+- ✅ F8-T5 Acciones del asistente
 
 ### Fase 9 — Pulido
-- ⬜ F9-T1 README profesional
-- ⬜ F9-T2 Auditoría de accesibilidad
-- ⬜ F9-T3 Pruebas visuales (opcional)
-- ⬜ F9-T4 Limpieza (knip, TODOs)
-- ⬜ F9-T5 Prueba de usabilidad final (≥ 5 personas)
-- ⬜ F9-T6 Revisión de documentación "de ojos nuevos"
+- ✅ F9-T1 README profesional
+- ✅ F9-T2 Auditoría de accesibilidad (E2E teclado + axe)
+- ⬜ F9-T3 Pruebas visuales *(opcional en CI Linux)*
+- ✅ F9-T4 Limpieza, `.env.example` y docs al día
+- ⬜ F9-T5 Prueba de usabilidad final (≥ 5 personas) *(pendiente presencial por Juan)*
+- ⬜ F9-T6 Revisión de documentación "de ojos nuevos" *(opcional)*
 
 ## Datos que Juan debe completar (`TODO(juan)`)
 - [x] Nombre definitivo del SO (confirmado: JuanjoOS)
@@ -116,6 +116,13 @@ Fases 0, 1, 2, 3, 4 (código y E2E) y 5 completadas en `dev/Juanjo`. Empezar Fas
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-23 (parte 5) · Antigravity
+- Tareas: Fases 6, 7, 8 y 9 técnicas (`F6-T1`–`F6-T7`, `F7-T1`–`F7-T5`, `F8-T1`–`F8-T5`, `F9-T1`, `F9-T2`, `F9-T4`) ✅
+- Hecho: Implementados dominio puro e infraestructura del Asistente IA (`ChatService`, `buildKnowledgeBase` con snapshot, `buildSystemPrompt` + acciones seguras `[[OPEN_APP:...]]`, `FakeChatModel`, `AnthropicChatModel` SSE, `MemoryRateLimiter`, `UpstashRateLimiter`, `/api/chat`, UI con `SafeMarkdown`, `evals/`, `chat-evals.yml`, ADR 0003 y E2E Flujo 6), `CvDocument` reutilizable + ruta SSR `/cv` imprimible (`?lang=es|en`) + `RecruiterView` + OG/sitemap/robots/JSON-LD + `lighthouserc.json` + E2E Flujo 5, Terminal interactiva OCP, sistema de Logros/XP persistido con toasts, selector de idioma `ES / EN` en barra de tareas y shell móvil, formulario de contacto opcional + `/api/contact` (Resend + honeypot + Zod + rate limit), README profesional con Mermaid, `.env.example` actualizado, E2E Flujo 9 (teclado + Terminal + Logros + idioma + axe) y documentación sincronizada.
+- Decisiones: `fetch` nativo para Anthropic SSE, Upstash REST y Resend (cero SDKs pesados); `SafeMarkdown` sin `dangerouslySetInnerHTML`; `window.print()` con `@media print` en `/cv`.
+- Problemas: Pendientes manuales de Juan: 14 `TODO(juan)` en `content/*.json`, pruebas presenciales (`F4-T11`, `F9-T5`) y claves reales en Vercel/GitHub si activa API IA o correo.
+- Siguiente paso: Revisión de Juan, completar `TODO(juan)` y abrir PR `dev/Juanjo → main`.
 
 ### 2026-12-23 (parte 4) · Antigravity
 - Tareas: Fase 5 (`F5-T1` a `F5-T5`) ✅

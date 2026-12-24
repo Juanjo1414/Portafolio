@@ -56,6 +56,13 @@ git push origin dev/Juanjo
 
 Cuando el CI termine en verde, abre un Pull Request desde `dev/Juanjo` hacia `main` y fusiónalo con **Merge commit** (no squash).
 
+## El PDF que se descarga
+
+Se genera en español y en inglés con **formato ATS**, el que leen bien los sistemas automáticos de selección: una sola columna, títulos de sección habituales, texto seleccionable y sin tablas ni imágenes. No hay que editarlo: cambia el contenido y ejecuta `pnpm cv:pdf` para verlo en `public/cv/`.
+
+- Las **palabras clave** que buscan esos sistemas están en `"specialties"`, dentro de `content/profile.json`. Pon solo temas que puedas defender en una entrevista.
+- Los proyectos que salen en el PDF son los que tienen `"featured": true`.
+
 ## ¿Prefieres usar un PDF diseñado a mano?
 
 Por defecto `content/profile.json` usa `"cvPdf": { "mode": "auto" }` para generar el PDF automáticamente a partir del contenido. Si algún día prefieres subir tu propio archivo PDF:

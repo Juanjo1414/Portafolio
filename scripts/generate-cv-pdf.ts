@@ -11,7 +11,11 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_CV_PDF_EN, DEFAULT_CV_PDF_ES } from '../src/core/content/selectors';
+import {
+  DEFAULT_CV_PDF_EN,
+  DEFAULT_CV_PDF_ES,
+  resolveLocalized,
+} from '../src/core/content/selectors';
 import type { Locale } from '../src/core/content/types';
 import { contentRepository } from '../src/infrastructure/content/json-content-repository';
 import { buildPdf } from './cv-pdf/pdf-writer';
@@ -41,6 +45,9 @@ function main(): void {
     const pdf = buildPdf(buildResumeLines(content, target.locale), {
       title: `${content.profile.fullName} - ${target.title}`,
       author: content.profile.fullName,
+      keywords: content.profile.specialties
+        .map((item) => resolveLocalized(item, target.locale))
+        .join(', '),
       language: target.locale,
     });
     fs.writeFileSync(outPath, pdf);

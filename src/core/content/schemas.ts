@@ -112,6 +112,8 @@ export const ProfileSchema = z.object({
       }),
     )
     .min(1, 'Debe incluirse al menos un idioma'),
+  /** Palabras clave que buscan los sistemas de selección; salen en el PDF de la hoja de vida. */
+  specialties: z.array(LocalizableTextSchema).default([]),
   focusAreas: z.array(FocusAreaSchema).default([]),
   cvPdf: CvPdfConfigSchema.optional(),
 });

@@ -7,7 +7,7 @@
 
 import { ImageResponse } from 'next/og';
 import { SITE_CONFIG } from '@/config/site';
-import { JsonContentRepository } from '@/infrastructure/content/json-content-repository';
+import { contentRepository } from '@/infrastructure/content/json-content-repository';
 
 /** Texto alternativo descriptivo para redes sociales. */
 export const alt = `${SITE_CONFIG.osName} · ${SITE_CONFIG.authorName}`;
@@ -24,7 +24,7 @@ export const contentType = 'image/png';
  * @returns Imagen PNG 1200×630 con nombre, titular y estética del sistema operativo.
  */
 export default function OpenGraphImage(): ImageResponse {
-  const profile = new JsonContentRepository().getProfile();
+  const profile = contentRepository.getProfile();
 
   return new ImageResponse(
     <div

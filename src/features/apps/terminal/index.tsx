@@ -16,6 +16,7 @@ import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
+import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
 
 interface LogEntry {
   id: number;
@@ -32,6 +33,7 @@ const QUICK_COMMANDS = ['help', 'whoami', 'ls projects', 'skills', 'contact'] as
  */
 export default function TerminalApp(): ReactNode {
   const { locale, t } = useT();
+  const unlockAchievement = useUnlockAchievement();
   const content = usePortfolioContent();
   const openApp = useWindowStore((s) => s.openApp);
   const setTheme = useSettingsStore((s) => s.setTheme);
@@ -55,7 +57,7 @@ export default function TerminalApp(): ReactNode {
     setCommandHistory((prev) => [...prev, trimmed]);
     setHistoryIndex(-1);
     setInput('');
-    window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'terminal-used' }));
+    unlockAchievement('terminal-used');
 
     if (result.effect?.type === 'clear') {
       setEntries([]);

@@ -33,7 +33,7 @@ describe('AssistantApp', () => {
   it('muestra chips sugeridos, transmite la respuesta y ejecuta la acción OPEN_APP', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      makeTextStreamResponse('Claro, abriendo **Proyectos**. [[OPEN_APP:projects:ascua-pits]]'),
+      makeTextStreamResponse('Claro, abriendo **Proyectos**. [[OPEN_APP:projects:ascua]]'),
     );
 
     renderWithProviders(<AssistantApp />);

@@ -21,6 +21,7 @@ import { AppTile } from '@/shared/ui/AppTile';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
+import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
 import { buildDockEntries } from './dock-entries';
 
 const DOCK_BUTTON_STYLE =
@@ -50,6 +51,7 @@ function formatClock(date: Date): string {
  */
 export function Taskbar(): ReactNode {
   const { locale, t } = useT();
+  const unlockAchievement = useUnlockAchievement();
   const windows = useWindowStore((s) => s.windows);
   const focusedId = useWindowStore((s) => s.focusedId);
   const openApp = useWindowStore((s) => s.openApp);
@@ -90,7 +92,7 @@ export function Taskbar(): ReactNode {
   const isLight = theme === 'light';
   const toggleTheme = (): void => {
     setTheme(isLight ? 'dark' : 'light');
-    window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'theme-changed' }));
+    unlockAchievement('theme-changed');
   };
   const toggleLocale = (): void => setLocale(locale === 'es' ? 'en' : 'es');
 
@@ -103,7 +105,7 @@ export function Taskbar(): ReactNode {
     <footer
       role="region"
       aria-label={t('taskbar.regionLabel')}
-      className="pointer-events-none fixed inset-x-0 bottom-2 z-30 flex h-[72px] justify-center px-2"
+      className="dock-enter pointer-events-none fixed inset-x-0 bottom-2 z-30 flex h-[72px] justify-center px-2"
     >
       <div className="pointer-events-auto flex max-w-full items-center gap-2 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-taskbar)] px-2 shadow-[var(--shadow-window)] backdrop-blur-xl">
         <button

@@ -30,6 +30,7 @@ import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useSessionStore } from '@/stores/session-store';
 import { useWindowStore } from '@/stores/window-store';
+import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
 import { AppTile } from '@/shared/ui/AppTile';
 
 /**
@@ -39,6 +40,7 @@ import { AppTile } from '@/shared/ui/AppTile';
  */
 export function StartMenu(): ReactNode {
   const { locale, t } = useT();
+  const unlockAchievement = useUnlockAchievement();
   const { profile, projects, skills } = usePortfolioContent();
   const open = useSessionStore((s) => s.startMenuOpen);
   const setStartMenuOpen = useSessionStore((s) => s.setStartMenuOpen);
@@ -253,9 +255,7 @@ export function StartMenu(): ReactNode {
               type="button"
               onClick={() => {
                 setRecruiterMode(true);
-                window.dispatchEvent(
-                  new CustomEvent('juanjo-os:achievement', { detail: 'recruiter-mode' }),
-                );
+                unlockAchievement('recruiter-mode');
               }}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)]"
             >

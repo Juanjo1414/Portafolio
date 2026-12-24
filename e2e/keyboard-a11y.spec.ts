@@ -28,7 +28,7 @@ test.describe('Teclado, extras y accesibilidad (Flujo 9)', () => {
     const termInput = terminalDialog.getByRole('textbox', { name: 'Comando de terminal' });
     await termInput.fill('ls projects');
     await termInput.press('Enter');
-    await expect(terminalDialog.getByTestId('terminal-output')).toContainText('ascua-pits');
+    await expect(terminalDialog.getByTestId('terminal-output')).toContainText('ascua');
 
     // Minimizar y cerrar con atajos de teclado Alt+M / Alt+W (foco fuera del campo de texto)
     await terminalDialog.focus();

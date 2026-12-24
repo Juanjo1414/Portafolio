@@ -8,7 +8,7 @@
  */
 
 import type { ReactNode } from 'react';
-import { JsonContentRepository } from '@/infrastructure/content/json-content-repository';
+import { contentRepository } from '@/infrastructure/content/json-content-repository';
 import { OsRoot } from './OsRoot';
 
 /**
@@ -17,7 +17,7 @@ import { OsRoot } from './OsRoot';
  * @returns El sistema operativo interactivo alimentado desde `content/`.
  */
 export default function HomePage(): ReactNode {
-  const repository = new JsonContentRepository();
+  const repository = contentRepository;
   const content = repository.getAll();
 
   return <OsRoot content={content} />;

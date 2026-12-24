@@ -39,7 +39,6 @@ export const ES_MESSAGES = {
   'boot.skip': 'Saltar',
 
   'login.enter': 'Entrar',
-  'login.enterHint': 'Pulsa Entrar o la tecla Enter para explorar el escritorio',
   'login.recruiterCta': 'Ver hoja de vida (Modo reclutador)',
   'login.noPasswordNote': 'Acceso abierto como visitante · No requiere contraseña',
 
@@ -66,14 +65,8 @@ export const ES_MESSAGES = {
 
   'desktop.appsLabel': 'Aplicaciones del escritorio',
   'desktop.regionLabel': 'Escritorio de JuanjoOS',
-  'desktop.emptyTitle': '¿Buscas algo?',
-  'desktop.emptyDescription':
-    'Haz un solo clic en cualquier ícono de la izquierda o abre directamente la Hoja de vida en la barra inferior.',
   'desktop.openResumeCta': 'Ver hoja de vida',
   'desktop.openProjectsCta': 'Ver proyectos',
-  'desktop.placeholderBadge': 'En construcción · Próxima fase',
-  'desktop.placeholderHint':
-    'Esta aplicación ya está conectada al gestor de ventanas con carga perezosa. Su vista completa se implementará en la siguiente fase.',
 
   'welcome.greeting': 'Hola, soy',
   'welcome.subtitle':
@@ -222,14 +215,13 @@ export const ES_MESSAGES = {
 
   'recruiter.banner': 'Modo reclutador · Vista rápida',
   'recruiter.backToOs': 'Volver al escritorio',
-  'recruiter.openStandalone': 'Abrir versión imprimible (/cv)',
   'recruiter.print': 'Imprimir / Guardar PDF',
   'recruiter.downloadPdf': 'Descargar PDF',
 
   'terminal.subtitle':
     'Consola interactiva opcional para perfiles técnicos. Escribe help para ver los comandos disponibles.',
   'terminal.inputLabel': 'Comando de terminal',
-  'terminal.placeholder': 'Escribe un comando (ej. help, ls projects, open resume)…',
+  'terminal.placeholder': 'Escribe «help» y presiona Enter',
   'terminal.run': 'Ejecutar',
   'terminal.quickHeading': 'Comandos rápidos',
 
@@ -242,15 +234,15 @@ export const ES_MESSAGES = {
   'achievements.toastPrefix': 'Logro desbloqueado',
 
   'contact.formHeading': 'Enviar un mensaje directo',
-  'contact.formSubtitle':
-    'También puedes escribirme desde aquí. Si el servicio de correo no está configurado en local, usa el enlace de correo directo arriba.',
+  'contact.formSubtitle': 'Tu mensaje me llega directo al correo.',
   'contact.formName': 'Tu nombre',
   'contact.formEmail': 'Tu correo',
   'contact.formMessage': 'Mensaje',
   'contact.formSubmit': 'Enviar mensaje',
   'contact.formSending': 'Enviando…',
   'contact.formSuccess': '¡Gracias! Tu mensaje fue enviado correctamente.',
-  'contact.formError': 'No se pudo enviar el mensaje. Prueba usando «Abrir en mi correo».',
+  'contact.formError': 'No se pudo enviar. Tu mensaje sigue aquí: envíalo desde tu correo.',
+  'contact.formSendByEmail': 'Enviar desde mi correo',
 
   'taskbar.langToggle': 'Cambiar idioma',
 } as const;

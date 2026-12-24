@@ -20,8 +20,10 @@ describe('valley-geometry', () => {
     const lights = cityLights(ridge, 50);
 
     expect(cityLights(ridge, 50)).toEqual(lights);
-    for (const light of lights) {
-      expect(light.y).toBeGreaterThanOrEqual(Math.floor(ridgeHeight(ridge, light.x)));
+    const points = lights.flatMap(({ path }) => [...path.matchAll(/M(-?\d+) (\d+)h0/g)]);
+    expect(points).toHaveLength(50);
+    for (const [, x, y] of points) {
+      expect(Number(y)).toBeGreaterThanOrEqual(Math.floor(ridgeHeight(ridge, Number(x))));
     }
   });
 });

@@ -23,7 +23,6 @@ import { RecruiterView } from '@/features/recruiter';
 import { StartMenu } from '@/features/start-menu';
 import { Taskbar } from '@/features/taskbar';
 import { WindowLayer } from '@/features/window';
-import type { AchievementEvent } from '@/core/achievements/definitions';
 import { BrowserStorage } from '@/infrastructure/storage/browser-storage';
 import { useShellMode } from '@/shared/hooks/useShellMode';
 import { LocaleProvider, translate } from '@/shared/i18n/useT';
@@ -32,7 +31,9 @@ import { useAchievementsStore } from '@/stores/achievements-store';
 import { useNotificationsStore } from '@/stores/notifications-store';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
+import { notifyUnlocked, useUnlockAchievement } from '@/stores/useUnlockAchievement';
 import { useWindowStore } from '@/stores/window-store';
+import { useAppearance } from './useAppearance';
 
 /** Clave en `sessionStorage` para mostrar el arranque y login solo una vez por sesión. */
 const BOOT_DONE_SESSION_KEY = 'juanjo-os:boot-done';
@@ -41,22 +42,6 @@ const BOOT_DONE_SESSION_KEY = 'juanjo-os:boot-done';
 export interface OsRootProps {
   /** Contenido del portafolio cargado y validado en el servidor. */
   content: PortfolioContent;
-}
-
-/**
- * Resuelve el tema efectivo (`dark` o `light`) cuando la preferencia es `system`.
- *
- * @param mode  Preferencia almacenada (`dark`, `light` o `system`).
- * @returns Tema concreto para aplicar en `data-theme`.
- */
-function resolveEffectiveTheme(mode: 'dark' | 'light' | 'system'): 'dark' | 'light' {
-  if (mode !== 'system') {
-    return mode;
-  }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  return 'dark';
 }
 
 function readBootCompletedInSession(): boolean {
@@ -82,9 +67,6 @@ function markBootCompletedInSession(): void {
  * @returns Experiencia completa de arranque, login o escritorio según la fase de sesión.
  */
 export function OsRoot({ content }: OsRootProps): ReactNode {
-  const theme = useSettingsStore((s) => s.theme);
-  const accent = useSettingsStore((s) => s.accent);
-  const wallpaper = useSettingsStore((s) => s.wallpaper);
   const locale = useSettingsStore((s) => s.locale);
   const hydrateSettings = useSettingsStore((s) => s.hydrate);
   const shellMode = useShellMode();
@@ -97,10 +79,11 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
   const enterDesktop = useSessionStore((s) => s.enterDesktop);
   const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
   const openApp = useWindowStore((s) => s.openApp);
-  const windows = useWindowStore((s) => s.windows);
+  // Texto y no lista: así no se vuelve a dibujar todo al mover o enfocar una ventana.
+  const openAppIds = useWindowStore((s) => s.windows.map((win) => win.appId).join(','));
   const setPreferMaximized = useWindowStore((s) => s.setPreferMaximized);
   const hydrateAchievements = useAchievementsStore((s) => s.hydrate);
-  const emitAchievement = useAchievementsStore((s) => s.emit);
+  const unlockAchievement = useUnlockAchievement();
   const recordAppOpened = useAchievementsStore((s) => s.recordAppOpened);
 
   useEffect(() => {
@@ -115,67 +98,28 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
     hydrateSession(storage, { skipIntro, bootCompletedInSession });
   }, [hydrateAchievements, hydrateSession, hydrateSettings]);
 
-  const notifyUnlocked = useCallback(
-    (unlocked: ReturnType<typeof emitAchievement>): void => {
-      for (const item of unlocked) {
-        useNotificationsStore.getState().notify({
-          title: `${translate('achievements.toastPrefix', locale)}: ${item.title[locale]}`,
-          body: `${item.description[locale]} (+${item.xp} XP)`,
-          tone: 'success',
-          durationMs: 5000,
-        });
-      }
-    },
-    [locale],
-  );
-
-  // Escucha eventos de logros disparados por apps desacopladas (Asistente, Terminal).
-  useEffect(() => {
-    const handleEvent = (event: Event): void => {
-      const detail = (event as CustomEvent<AchievementEvent>).detail;
-      if (detail) {
-        notifyUnlocked(emitAchievement(detail));
-      }
-    };
-    window.addEventListener('juanjo-os:achievement', handleEvent);
-    return () => window.removeEventListener('juanjo-os:achievement', handleEvent);
-  }, [emitAchievement, notifyUnlocked]);
-
   // Registra las apps abiertas para desbloquear "Curioso" al explorar 3 distintas.
   useEffect(() => {
-    for (const win of windows) {
-      notifyUnlocked(recordAppOpened(win.appId));
+    if (openAppIds === '') return;
+    for (const appId of openAppIds.split(',')) {
+      notifyUnlocked(recordAppOpened(appId));
     }
-  }, [notifyUnlocked, recordAppOpened, windows]);
+  }, [openAppIds, recordAppOpened]);
 
   // Sincroniza el modo tablet para que toda app nueva se abra maximizada por defecto.
   useEffect(() => {
     setPreferMaximized(shellMode === 'tablet');
   }, [setPreferMaximized, shellMode]);
 
+  useAppearance();
   useEffect(() => {
-    const applyAppearance = (): void => {
-      const effective = resolveEffectiveTheme(theme);
-      document.documentElement.dataset.theme = effective;
-      document.documentElement.dataset.accent = accent;
-      document.documentElement.dataset.wallpaper = wallpaper;
-      document.documentElement.lang = locale;
-    };
-
-    applyAppearance();
-
-    if (theme === 'system' && typeof window.matchMedia === 'function') {
-      const mq = window.matchMedia('(prefers-color-scheme: light)');
-      mq.addEventListener('change', applyAppearance);
-      return () => mq.removeEventListener('change', applyAppearance);
-    }
-    return undefined;
-  }, [accent, locale, theme, wallpaper]);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const handleEnterDesktop = useCallback((): void => {
     markBootCompletedInSession();
     enterDesktop();
-    notifyUnlocked(emitAchievement('entered-desktop'));
+    unlockAchievement('entered-desktop');
     // En la primera visita ya saluda la tarjeta de Bienvenida; el aviso sería repetirlo.
     if (useSessionStore.getState().welcomeSeen) {
       useNotificationsStore.getState().notify({
@@ -185,27 +129,19 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
         durationMs: 6000,
       });
     }
-  }, [emitAchievement, enterDesktop, locale, notifyUnlocked]);
+  }, [enterDesktop, locale, unlockAchievement]);
 
   const handleEnterRecruiterMode = useCallback((): void => {
     markBootCompletedInSession();
     enterDesktop();
     markWelcomeSeen();
     setRecruiterMode(true);
-    notifyUnlocked(emitAchievement('recruiter-mode'));
+    unlockAchievement('recruiter-mode');
     const resumeApp = getAppById('resume');
     if (resumeApp) {
       openApp(toWindowAppSpec(resumeApp, locale), { maximized: true });
     }
-  }, [
-    emitAchievement,
-    enterDesktop,
-    locale,
-    markWelcomeSeen,
-    notifyUnlocked,
-    openApp,
-    setRecruiterMode,
-  ]);
+  }, [enterDesktop, locale, markWelcomeSeen, openApp, setRecruiterMode, unlockAchievement]);
 
   return (
     <LocaleProvider locale={locale}>

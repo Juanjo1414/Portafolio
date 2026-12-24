@@ -1,9 +1,16 @@
 @import 'tailwindcss';
 
+/* Pantallas con poca altura, como un teléfono acostado. */
+@custom-variant short (@media (max-height: 560px));
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), sans-serif;
+}
+
 /**
  * Sistema de tokens de diseño de JuanjoOS (`F2-T6`).
  *
- * Estética propia del Valle de Aburrá, donde está Medellín (ADR 0003):
+ * Estética propia del Valle de Aburrá, donde está Medellín (ADR 0004):
  * - Tema oscuro: noche en el valle, superficies índigo y luces cálidas.
  * - Tema claro: el mismo valle de día, con contraste AA en todos los acentos.
  */
@@ -33,7 +40,16 @@
   --ridge-1: #1b2650;
   --ridge-2: #121a39;
   --ridge-3: #090e22;
-  --city-light: #ffc978;
+  --city-light: #ffb65c;
+  --city-light-bright: #fff1d0;
+  --city-glow: rgba(255, 158, 74, 0.34);
+  --skyline: #070b1b;
+  --cable: #7f8fc9;
+  --cabin: #38c172;
+  --cabin-window: #fff1d0;
+  --headline-top: #f4f6ff;
+  --headline-bottom: rgba(150, 168, 236, 0.28);
+  --sky-orb: #f3ead2;
 
   /* Acento por defecto: cian */
   --accent: #38bdf8;
@@ -51,7 +67,16 @@
   --ridge-1: #9db8cd;
   --ridge-2: #6f9a8e;
   --ridge-3: #3f7062;
-  --city-light: rgba(255, 255, 255, 0.55);
+  --city-light: rgba(255, 246, 232, 0.62);
+  --city-light-bright: #c8674a;
+  --city-glow: rgba(255, 244, 222, 0.5);
+  --skyline: #56796f;
+  --cable: #34574d;
+  --cabin: #1f8f57;
+  --cabin-window: #ffffff;
+  --headline-top: #17324a;
+  --headline-bottom: rgba(40, 84, 120, 0.35);
+  --sky-orb: #fff6d6;
   --surface-bg: #eef2f7;
   --surface-grid: rgba(15, 23, 42, 0.06);
   --surface-window: rgba(255, 255, 255, 0.92);
@@ -171,25 +196,245 @@
   }
 }
 
-.valley-sky {
-  background:
-    radial-gradient(120% 70% at 50% 62%, var(--accent-soft), transparent 70%),
-    linear-gradient(to bottom, var(--sky-top), var(--sky-horizon) 68%);
+/* La luz del cielo sigue la hora real de Medellín; el tema decide si es la versión clara u oscura. */
+[data-theme='dark'] .valley-sky[data-moment='dusk'] {
+  --sky-top: #17123c;
+  --sky-horizon: #a8485a;
+  --ridge-1: #3c2350;
+  --ridge-2: #22173c;
+  --ridge-3: #110d25;
+  --headline-top: #ffe2c4;
+  --headline-bottom: rgba(255, 150, 110, 0.3);
 }
 
-.valley-twinkle {
-  animation: valley-twinkle 5.5s ease-in-out infinite;
+[data-theme='dark'] .valley-sky[data-moment='dawn'] {
+  --sky-top: #10183a;
+  --sky-horizon: #6d5a96;
+  --ridge-1: #2a2a5a;
+  --ridge-2: #1a1c42;
+  --headline-top: #ffeedd;
+}
+
+[data-theme='light'] .valley-sky[data-moment='dawn'],
+[data-theme='light'] .valley-sky[data-moment='dusk'] {
+  --sky-top: #b9cdee;
+  --sky-horizon: #ffd3b0;
+  --ridge-1: #b79fb4;
+}
+
+.valley-sky {
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-horizon) 62%);
+}
+
+.valley-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.valley-animated .valley-layer {
+  /* El aumento leve evita que se vean los bordes al desplazar cada plano. */
+  transform: translate3d(
+      calc(var(--valley-x, 0) * var(--depth) * -1px),
+      calc(var(--valley-y, 0) * var(--depth) * -0.4px),
+      0
+    )
+    scale(1.045);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.valley-stars {
+  opacity: 0.6;
+}
+
+/* Al amanecer y al atardecer el sol queda bajo, medio escondido tras la montaña. */
+.valley-sky[data-moment='dusk'] .valley-orb,
+.valley-sky[data-moment='dawn'] .valley-orb {
+  transform: translate(-880px, 290px);
+  fill: #ffb27a;
+}
+
+[data-theme='light'] .valley-stars {
+  opacity: 0;
+}
+
+.valley-headline {
+  font-family: var(--font-display);
+  font-size: 226px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.valley-headline-clock {
+  font-size: 372px;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * En pantallas anchas y bajas la escena baja un poco, para que el nombre y la hora
+ * no se salgan por arriba. Se pierde solo el primer plano, que queda tras el dock.
+ */
+@media (min-aspect-ratio: 19/10) {
+  .valley-layer {
+    height: 114%;
+  }
+}
+
+@media (min-aspect-ratio: 22/10) {
+  .valley-layer {
+    height: 122%;
+  }
+}
+
+/* En escritorios angostos el nombre deja libre la columna de íconos. */
+@media (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .valley-headline:not(.valley-headline-clock) {
+    font-size: 162px;
+  }
+}
+
+/* En vertical solo se ve el centro de la escena: el texto se ajusta a ese ancho. */
+@media (max-aspect-ratio: 1/1) {
+  .valley-headline {
+    font-size: 90px;
+  }
+
+  .valley-headline-clock {
+    font-size: 168px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .valley-headline {
+    font-size: 144px;
+  }
+
+  .valley-headline-clock {
+    font-size: 240px;
+  }
+}
+
+/* En teléfonos bajos no cabe el nombre, y la hora sube para no quedar tras la foto. */
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) {
+  .valley-headline {
+    display: none;
+  }
+
+  .valley-headline-clock {
+    display: inline;
+    transform: translateY(-165px);
+  }
+}
+
+/* Entrada al escritorio: el contenido baja a su lugar mientras el nombre asoma. */
+.desktop-enter {
+  animation: desktop-enter 700ms 250ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.dock-enter {
+  animation: dock-enter 700ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes desktop-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes dock-enter {
+  from {
+    transform: translateY(120px);
+  }
+}
+
+.valley-metro {
+  fill: none;
+  stroke: var(--city-light-bright);
+  stroke-width: 5;
+  stroke-linecap: butt;
+  /* Cuatro vagones y luego un tramo vacío más largo que el recorrido. */
+  stroke-dasharray: 7 1 7 1 7 1 7 1200;
+  stroke-dashoffset: -430;
+  opacity: 0.9;
+}
+
+.valley-animated .valley-metro {
+  animation: valley-metro 34s linear infinite;
+}
+
+.valley-animated .valley-twinkle {
+  animation: valley-twinkle 6s ease-in-out infinite;
+}
+
+.valley-animated .valley-headline {
+  animation: valley-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Arranque: la ciudad se enciende por barrios, del centro hacia las laderas. */
+.valley-power-on .valley-lights {
+  animation: valley-power-on 420ms steps(4, jump-end) backwards;
+}
+
+.valley-power-on .valley-lights[data-ring='1'] {
+  animation-delay: 180ms;
+}
+
+.valley-power-on .valley-lights[data-ring='2'] {
+  animation-delay: 360ms;
+}
+
+.valley-power-on .valley-lights[data-ring='3'] {
+  animation-delay: 540ms;
+}
+
+.valley-power-on .valley-lights[data-ring='4'],
+.valley-power-on .valley-lights[data-ring='5'] {
+  animation-delay: 720ms;
+}
+
+@keyframes valley-metro {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: -1000;
+  }
 }
 
 @keyframes valley-twinkle {
   50% {
-    opacity: 0.25;
+    opacity: 0.45;
+  }
+}
+
+@keyframes valley-rise {
+  from {
+    transform: translateY(260px);
+  }
+}
+
+@keyframes valley-power-on {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .valley-twinkle {
-    animation: none;
+  .valley-sky *,
+  .desktop-enter,
+  .dock-enter {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

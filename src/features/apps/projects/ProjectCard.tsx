@@ -14,11 +14,15 @@ import type { Project } from '@/core/content/types';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
 
-const STATUS_STYLES: Record<Project['status'], string> = {
-  produccion: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-400',
-  'en-desarrollo': 'border-sky-400/35 bg-sky-500/15 text-sky-400',
-  academico: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-400',
-  archivado: 'border-[var(--border-subtle)] bg-[var(--surface-hover)] text-[var(--text-muted)]',
+/**
+ * Color del punto que acompaña al estado. El texto va siempre sobre un fondo
+ * sólido para que se lea igual encima de una portada clara o de una oscura.
+ */
+const STATUS_DOT: Record<Project['status'], string> = {
+  produccion: 'bg-emerald-500',
+  'en-desarrollo': 'bg-sky-500',
+  academico: 'bg-indigo-500',
+  archivado: 'bg-[var(--text-muted)]',
 };
 
 /** Propiedades recibidas por `ProjectCard`. */
@@ -57,12 +61,11 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps): ReactNode 
           unoptimized={isSvg}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <span
-          className={cn(
-            'absolute top-2.5 right-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md',
-            STATUS_STYLES[project.status],
-          )}
-        >
+        <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
+          <span
+            aria-hidden="true"
+            className={cn('h-1.5 w-1.5 rounded-full', STATUS_DOT[project.status])}
+          />
           {t(`projects.status.${project.status}`)}
         </span>
       </div>

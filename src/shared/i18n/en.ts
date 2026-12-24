@@ -38,7 +38,6 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'boot.skip': 'Skip',
 
   'login.enter': 'Enter',
-  'login.enterHint': 'Click Enter or press the Enter key to explore the desktop',
   'login.recruiterCta': 'View resume (Recruiter mode)',
   'login.noPasswordNote': 'Open guest access · No password required',
 
@@ -65,14 +64,8 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
 
   'desktop.appsLabel': 'Desktop apps',
   'desktop.regionLabel': 'JuanjoOS desktop',
-  'desktop.emptyTitle': 'Looking for something?',
-  'desktop.emptyDescription':
-    'Click any icon on the left once or open the Resume directly from the bottom bar.',
   'desktop.openResumeCta': 'View resume',
   'desktop.openProjectsCta': 'View projects',
-  'desktop.placeholderBadge': 'In progress · Next phase',
-  'desktop.placeholderHint':
-    'This app is already wired into the lazy-loaded window manager. Its full view will be built in the next phase.',
 
   'welcome.greeting': 'Hi, I am',
   'welcome.subtitle':
@@ -221,14 +214,13 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
 
   'recruiter.banner': 'Recruiter mode · Quick view',
   'recruiter.backToOs': 'Back to desktop',
-  'recruiter.openStandalone': 'Open printable view (/cv)',
   'recruiter.print': 'Print / Save PDF',
   'recruiter.downloadPdf': 'Download PDF',
 
   'terminal.subtitle':
     'Optional interactive console for technical visitors. Type help to see available commands.',
   'terminal.inputLabel': 'Terminal command',
-  'terminal.placeholder': 'Type a command (e.g. help, ls projects, open resume)…',
+  'terminal.placeholder': 'Type “help” and press Enter',
   'terminal.run': 'Run',
   'terminal.quickHeading': 'Quick commands',
 
@@ -240,15 +232,15 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'achievements.toastPrefix': 'Achievement unlocked',
 
   'contact.formHeading': 'Send a direct message',
-  'contact.formSubtitle':
-    'You can also send a quick note here. If email delivery is not configured locally, use the direct mail link above.',
+  'contact.formSubtitle': 'Your message goes straight to my inbox.',
   'contact.formName': 'Your name',
   'contact.formEmail': 'Your email',
   'contact.formMessage': 'Message',
   'contact.formSubmit': 'Send message',
   'contact.formSending': 'Sending…',
   'contact.formSuccess': 'Thank you! Your message has been sent.',
-  'contact.formError': 'Could not send message. Please use "Open in email app".',
+  'contact.formError': 'It could not be sent. Your message is still here: send it from your email.',
+  'contact.formSendByEmail': 'Send from my email',
 
   'taskbar.langToggle': 'Switch language',
 };

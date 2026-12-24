@@ -8,15 +8,23 @@
  */
 
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Big_Shoulders, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { SITE_CONFIG } from '@/config/site';
-import { JsonContentRepository } from '@/infrastructure/content/json-content-repository';
+import { contentRepository } from '@/infrastructure/content/json-content-repository';
 import './globals.css';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+/** Letra alta y angosta, como una torre: la usan el nombre y la hora sobre el valle. */
+const displayFont = Big_Shoulders({
+  subsets: ['latin'],
+  weight: '900',
+  variable: '--font-big-shoulders',
   display: 'swap',
 });
 
@@ -68,7 +76,7 @@ export const viewport: Viewport = {
  * @returns Cadena JSON segura lista para `application/ld+json`.
  */
 function buildPersonJsonLd(): string {
-  const profile = new JsonContentRepository().getProfile();
+  const profile = contentRepository.getProfile();
   const payload = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -100,7 +108,10 @@ export default function RootLayout({
   children: ReactNode;
 }>): ReactNode {
   return (
-    <html lang={SITE_CONFIG.defaultLocale} className={`${sansFont.variable} ${monoFont.variable}`}>
+    <html
+      lang={SITE_CONFIG.defaultLocale}
+      className={`${sansFont.variable} ${monoFont.variable} ${displayFont.variable}`}
+    >
       <body className="min-h-dvh antialiased selection:bg-sky-400/30 selection:text-slate-100">
         {children}
         <script

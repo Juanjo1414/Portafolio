@@ -49,6 +49,10 @@ export interface WindowFrameProps {
   children: ReactNode;
 }
 
+/** Las ventanas suben desde el dock al abrirse y vuelven a él al cerrarse o minimizarse. */
+const WINDOW_ENTER = { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 } as const;
+const WINDOW_EXIT = { duration: 0.15, ease: [0.4, 0, 1, 1] } as const;
+
 /**
  * Contenedor visual no modal (`role="dialog"`) de una ventana de JuanjoOS.
  *
@@ -123,9 +127,10 @@ export function WindowFrame({
       data-testid={`window-${win.appId}`}
       data-window-status={win.status}
       onPointerDown={onFocus}
-      initial={noMotion ? false : { opacity: 0, scale: 0.97, y: 8 }}
+      initial={noMotion ? false : { opacity: 0, scale: 0.86, y: 90 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={noMotion ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
+      exit={noMotion ? undefined : { opacity: 0, scale: 0.9, y: 70, transition: WINDOW_EXIT }}
+      transition={noMotion ? { duration: 0 } : WINDOW_ENTER}
       style={frameStyle}
       className={cn(
         'pointer-events-auto absolute flex flex-col overflow-hidden border bg-[var(--surface-window)] shadow-[var(--shadow-window)] backdrop-blur-xl transition-shadow',

@@ -53,14 +53,12 @@ test.describe('Experiencia completa de JuanjoOS', () => {
     const searchInput = startMenu.getByRole('searchbox', { name: 'Buscar en JuanjoOS' });
     await searchInput.fill('ascua');
 
-    await startMenu.getByRole('button', { name: /Ascua \/ PITS/i }).click();
+    await startMenu.getByRole('button', { name: /^Ascua/i }).click();
 
     const projectsDialog = page.getByRole('dialog', { name: 'Proyectos' });
     await expect(projectsDialog).toBeVisible();
     await expect(projectsDialog.getByRole('button', { name: 'Volver a proyectos' })).toBeVisible();
-    await expect(
-      projectsDialog.getByRole('heading', { level: 2, name: /Ascua \/ PITS/i }),
-    ).toBeVisible();
+    await expect(projectsDialog.getByRole('heading', { level: 2, name: /^Ascua/i })).toBeVisible();
   });
 
   test('flujo 7: tema, color de acento y fondo persisten tras recargar la página', async ({

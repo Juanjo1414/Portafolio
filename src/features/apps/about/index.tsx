@@ -17,7 +17,7 @@ import type { AppId } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useWindowStore } from '@/stores/window-store';
-import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { ValleyScene } from '@/shared/ui/valley/ValleyScene';
 import { cn } from '@/shared/lib/cn';
 
 /**
@@ -156,7 +156,7 @@ export default function AboutApp(): ReactNode {
                 <strong className="font-semibold text-[var(--text-primary)]">
                   {resolveLocalized(lang.name, locale)}:
                 </strong>{' '}
-                {lang.level}
+                {resolveLocalized(lang.level, locale)}
               </li>
             ))}
           </ul>

@@ -14,8 +14,9 @@ import Image from 'next/image';
 import { type ReactNode, useEffect, useState } from 'react';
 import { SITE_CONFIG } from '@/config/site';
 import { resolveLocalized } from '@/core/content/selectors';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { useT } from '@/shared/i18n/useT';
-import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { ValleyScene } from '@/shared/ui/valley/ValleyScene';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 
 /** Propiedades recibidas por `LoginScreen`. */
@@ -35,6 +36,7 @@ export interface LoginScreenProps {
 export function LoginScreen({ onEnter, onEnterRecruiterMode }: LoginScreenProps): ReactNode {
   const { locale, t } = useT();
   const { profile } = usePortfolioContent();
+  const prefersReduced = useReducedMotion();
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -76,33 +78,34 @@ export function LoginScreen({ onEnter, onEnterRecruiterMode }: LoginScreenProps)
     <main
       aria-label={SITE_CONFIG.osName}
       data-testid="login-screen"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-between gap-8 overflow-hidden px-6 py-[7vh] text-center"
+      className="short:gap-2 relative flex min-h-dvh w-full flex-col items-center justify-between gap-8 overflow-hidden px-6 py-[4vh] text-center"
     >
-      <ValleyScene animated />
+      <ValleyScene animated={!prefersReduced} headline={timeText} headlineSize="clock" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_34rem_24rem_at_50%_72%,var(--surface-bg)_35%,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_25rem_21rem_at_50%_74%,var(--surface-bg)_30%,transparent)]"
       />
 
-      <div className="relative z-10 min-h-32">
+      <div className="short:min-h-0 relative z-10 min-h-32">
         {timeText && (
           <>
-            <p className="desktop-label text-7xl font-semibold tracking-tight tabular-nums sm:text-8xl">
-              {timeText}
+            {/* La hora se ve gigante detrás de las montañas; aquí queda para lectores de pantalla. */}
+            <p className="sr-only">{timeText}</p>
+            <p className="desktop-label short:sr-only text-lg font-medium first-letter:uppercase">
+              {dateText}
             </p>
-            <p className="desktop-label text-base first-letter:uppercase">{dateText}</p>
           </>
         )}
       </div>
 
-      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-4">
+      <div className="short:max-w-xl short:gap-2.5 relative z-10 flex w-full max-w-sm flex-col items-center gap-4">
         <Image
           src={profile.photo}
           alt={profile.fullName}
           width={112}
           height={112}
           unoptimized={isSvg}
-          className="h-28 w-28 rounded-full object-cover shadow-2xl ring-4 ring-white/20"
+          className="short:h-16 short:w-16 h-28 w-28 rounded-full object-cover shadow-2xl ring-4 ring-white/20"
         />
         <div className="space-y-1">
           <h1 className="desktop-label text-2xl font-semibold tracking-tight">
@@ -113,24 +116,26 @@ export function LoginScreen({ onEnter, onEnterRecruiterMode }: LoginScreenProps)
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onEnter}
-          className="inline-flex min-h-12 w-56 items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-base font-semibold text-[var(--accent-contrast)] shadow-xl transition-opacity hover:opacity-90"
-        >
-          <span>{t('login.enter')}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        <div className="short:flex-row short:gap-3 flex flex-col items-center gap-4">
+          <button
+            type="button"
+            onClick={onEnter}
+            className="inline-flex min-h-12 w-56 items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-base font-semibold text-[var(--accent-contrast)] shadow-xl transition-opacity hover:opacity-90"
+          >
+            <span>{t('login.enter')}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
 
-        <button
-          type="button"
-          data-testid="login-recruiter-btn"
-          onClick={onEnterRecruiterMode}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-window)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-        >
-          <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span>{t('login.recruiterCta')}</span>
-        </button>
+          <button
+            type="button"
+            data-testid="login-recruiter-btn"
+            onClick={onEnterRecruiterMode}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-window)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+          >
+            <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            <span>{t('login.recruiterCta')}</span>
+          </button>
+        </div>
 
         <p className="desktop-label text-xs">{t('login.noPasswordNote')}</p>
       </div>

@@ -9,7 +9,8 @@
 
 import type { ReactNode } from 'react';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
-import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { usePortfolioContent } from '@/shared/ui/ContentProvider';
+import { ValleyScene } from '@/shared/ui/valley/ValleyScene';
 import { useSettingsStore } from '@/stores/settings-store';
 
 const AURORA_GRADIENT =
@@ -21,6 +22,7 @@ const AURORA_GRADIENT =
  * @returns Capa decorativa (`aria-hidden="true"`) detrás del escritorio.
  */
 export function DesktopBackground(): ReactNode {
+  const { profile } = usePortfolioContent();
   const systemReduced = useReducedMotion();
   const manualReduced = useSettingsStore((s) => s.reducedMotion);
   const wallpaper = useSettingsStore((s) => s.wallpaper);
@@ -32,7 +34,9 @@ export function DesktopBackground(): ReactNode {
       className="pointer-events-none absolute inset-0 bg-[var(--surface-bg)]"
       style={wallpaper === 'aurora' ? { backgroundImage: AURORA_GRADIENT } : undefined}
     >
-      {wallpaper === 'valley' && <ValleyScene animated={!systemReduced && !manualReduced} />}
+      {wallpaper === 'valley' && (
+        <ValleyScene animated={!systemReduced && !manualReduced} headline={profile.shortName} />
+      )}
     </div>
   );
 }

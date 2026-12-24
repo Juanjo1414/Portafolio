@@ -19,14 +19,16 @@ import { type ReactNode, useCallback, useEffect, useRef } from 'react';
 import { getAppById, getDesktopApps, getDockApps, toWindowAppSpec } from '@/config/apps';
 import { resolveLocalized } from '@/core/content/selectors';
 import type { AppId, WindowState } from '@/core/window-manager/types';
+import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
+import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
 import { MobileAppView } from './MobileAppView';
 import { AppTile } from '@/shared/ui/AppTile';
-import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { ValleyScene } from '@/shared/ui/valley/ValleyScene';
 
 /**
  * Formatea la fecha actual en español o inglés según el idioma activo.
@@ -67,7 +69,10 @@ function resolveActiveMobileWindow(
  */
 export function MobileShell(): ReactNode {
   const { locale, t } = useT();
+  const unlockAchievement = useUnlockAchievement();
   const { profile } = usePortfolioContent();
+  const prefersReduced = useReducedMotion();
+  const manualReduced = useSettingsStore((state) => state.reducedMotion);
   const windows = useWindowStore((s) => s.windows);
   const focusedId = useWindowStore((s) => s.focusedId);
   const openApp = useWindowStore((s) => s.openApp);
@@ -150,7 +155,7 @@ export function MobileShell(): ReactNode {
   const isLight = theme === 'light';
   const toggleTheme = (): void => {
     setTheme(isLight ? 'dark' : 'light');
-    window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'theme-changed' }));
+    unlockAchievement('theme-changed');
   };
   const toggleLocale = (): void => setLocale(locale === 'es' ? 'en' : 'es');
   const dateLabel = formatMobileDate(locale);
@@ -171,7 +176,7 @@ export function MobileShell(): ReactNode {
       data-testid="mobile-shell"
       className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--surface-bg)] text-[var(--text-primary)]"
     >
-      <ValleyScene />
+      <ValleyScene animated={!prefersReduced && !manualReduced} headline={profile.shortName} />
 
       <header className="relative z-10 flex shrink-0 items-center justify-between gap-2 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
         <p

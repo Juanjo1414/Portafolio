@@ -18,6 +18,19 @@ import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 type CopyStatus = 'idle' | 'copied' | 'error';
 
 /**
+ * Arma un enlace que abre el correo del visitante con lo que ya escribió.
+ *
+ * @param email    Correo de destino.
+ * @param name     Nombre que escribió el visitante.
+ * @param message  Mensaje que escribió el visitante.
+ * @returns Enlace `mailto:` con asunto y cuerpo.
+ */
+function buildMailtoHref(email: string, name: string, message: string): string {
+  const subject = encodeURIComponent(name);
+  return `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+}
+
+/**
  * Componente principal de la app Contacto.
  *
  * @returns Panel de canales directos de comunicación sin formularios bloqueantes.
@@ -166,7 +179,7 @@ export default function ContactApp(): ReactNode {
         <p
           role="status"
           aria-live="polite"
-          className="min-h-4 text-xs text-[var(--text-secondary)]"
+          className="text-xs text-[var(--text-secondary)] empty:sr-only"
         >
           {copyStatus === 'copied' && t('contact.copiedEmail')}
           {copyStatus === 'error' && t('contact.copyError')}
@@ -283,6 +296,16 @@ export default function ContactApp(): ReactNode {
             <p role="status" aria-live="polite" className="text-xs text-[var(--text-secondary)]">
               {formFeedback}
             </p>
+          )}
+
+          {formState === 'error' && (
+            <a
+              href={buildMailtoHref(profile.email, name, message)}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{t('contact.formSendByEmail')}</span>
+            </a>
           )}
         </form>
       </section>

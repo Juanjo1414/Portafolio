@@ -8,6 +8,7 @@
  * por `AppId` (carga perezosa real) y las renderiza dentro de `WindowFrame`.
  */
 
+import { AnimatePresence } from 'motion/react';
 import { type ComponentType, lazy, type ReactNode, Suspense } from 'react';
 import { type AppComponentProps, getAppById } from '@/config/apps';
 import type { AppId } from '@/core/window-manager/types';
@@ -87,43 +88,45 @@ export function WindowLayer({ isTablet = false }: WindowLayerProps = {}): ReactN
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
-      {visibleWindows.map((win) => {
-        const app = getAppById(win.appId);
-        const AppComponent = getLazyAppComponent(win.appId);
-        if (!app || !AppComponent) {
-          return null;
-        }
+      <AnimatePresence>
+        {visibleWindows.map((win) => {
+          const app = getAppById(win.appId);
+          const AppComponent = getLazyAppComponent(win.appId);
+          if (!app || !AppComponent) {
+            return null;
+          }
 
-        return (
-          <WindowFrame
-            key={win.id}
-            win={win}
-            icon={app.icon}
-            isFocused={focusedId === win.id}
-            disableMotion={reducedMotion}
-            disableResize={isTablet}
-            onFocus={() => focusWindow(win.id)}
-            onMinimize={() => minimizeWindow(win.id)}
-            onToggleMaximize={() => toggleMaximize(win.id)}
-            onClose={() => closeWindow(win.id)}
-            onMove={(pos) => moveWindow(win.id, pos)}
-            onResize={(size) => resizeWindow(win.id, size)}
-          >
-            <Suspense
-              fallback={
-                <div
-                  role="status"
-                  className="flex h-full items-center justify-center p-6 text-sm text-[var(--text-secondary)]"
-                >
-                  {t('window.loading')}
-                </div>
-              }
+          return (
+            <WindowFrame
+              key={win.id}
+              win={win}
+              icon={app.icon}
+              isFocused={focusedId === win.id}
+              disableMotion={reducedMotion}
+              disableResize={isTablet}
+              onFocus={() => focusWindow(win.id)}
+              onMinimize={() => minimizeWindow(win.id)}
+              onToggleMaximize={() => toggleMaximize(win.id)}
+              onClose={() => closeWindow(win.id)}
+              onMove={(pos) => moveWindow(win.id, pos)}
+              onResize={(size) => resizeWindow(win.id, size)}
             >
-              <AppComponent windowId={win.id} props={win.props} />
-            </Suspense>
-          </WindowFrame>
-        );
-      })}
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    className="flex h-full items-center justify-center p-6 text-sm text-[var(--text-secondary)]"
+                  >
+                    {t('window.loading')}
+                  </div>
+                }
+              >
+                <AppComponent windowId={win.id} props={win.props} />
+              </Suspense>
+            </WindowFrame>
+          );
+        })}
+      </AnimatePresence>
     </div>
   );
 }

@@ -21,6 +21,7 @@ import type { AppId } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
 import { useWindowStore } from '@/stores/window-store';
+import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
 import { SafeMarkdown } from './SafeMarkdown';
 
 const SUGGESTION_KEYS = [
@@ -47,6 +48,7 @@ export interface AssistantAppProps {
  */
 export default function AssistantApp(): ReactNode {
   const { locale, t } = useT();
+  const unlockAchievement = useUnlockAchievement();
   const openApp = useWindowStore((s) => s.openApp);
 
   const [messages, setMessages] = useState<UiMessage[]>([]);
@@ -56,6 +58,10 @@ export default function AssistantApp(): ReactNode {
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
   const seqRef = useRef(1);
+  const requestRef = useRef<AbortController | null>(null);
+
+  // Al cerrar la ventana se cancela la respuesta en curso: nadie la va a leer.
+  useEffect(() => () => requestRef.current?.abort(), []);
 
   useEffect(() => {
     if (typeof endRef.current?.scrollIntoView === 'function') {
@@ -90,6 +96,8 @@ export default function AssistantApp(): ReactNode {
     setMessages([...nextHistory, { id: assistantId, role: 'assistant', content: '' }]);
     setInput('');
     setIsLoading(true);
+    const request = new AbortController();
+    requestRef.current = request;
 
     try {
       const payloadMessages = toRequestHistory(nextHistory);
@@ -98,6 +106,7 @@ export default function AssistantApp(): ReactNode {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ messages: payloadMessages }),
+        signal: request.signal,
       });
 
       if (!response.ok) {
@@ -139,8 +148,9 @@ export default function AssistantApp(): ReactNode {
       for (const action of finalParsed.actions) {
         handleOpenApp(action.appId, action.props);
       }
-      window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'ai-chatted' }));
+      unlockAchievement('ai-chatted');
     } catch (error) {
+      if (request.signal.aborted) return;
       setMessages((prev) => prev.filter((msg) => msg.id !== assistantId));
       setErrorMsg(error instanceof Error ? error.message : t('assistant.errorGeneric'));
       setLastFailedPrompt(trimmed);

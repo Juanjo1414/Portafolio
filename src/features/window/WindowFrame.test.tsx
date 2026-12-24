@@ -139,7 +139,10 @@ describe('WindowLayer', () => {
 
     // Alt+M minimiza la ventana enfocada
     await user.keyboard('{Alt>}m{/Alt}');
-    expect(screen.queryByRole('dialog', { name: 'Sobre mí' })).not.toBeInTheDocument();
+    // La ventana sale con una animación corta antes de desaparecer.
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Sobre mí' })).not.toBeInTheDocument(),
+    );
 
     // Restaurar y cerrar con Alt+W
     const winId = useWindowStore.getState().windows[0]!.id;

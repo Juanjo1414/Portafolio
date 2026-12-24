@@ -13,7 +13,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { SITE_CONFIG } from '@/config/site';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { useT } from '@/shared/i18n/useT';
-import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { ValleyScene } from '@/shared/ui/valley/ValleyScene';
 
 /** Propiedades recibidas por `BootScreen`. */
 export interface BootScreenProps {
@@ -61,10 +61,10 @@ export function BootScreen({ onComplete, durationMs = 1400 }: BootScreenProps): 
       data-testid="boot-screen"
       className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-6 text-center"
     >
-      <ValleyScene />
+      <ValleyScene powerOn={!prefersReduced} />
 
       <div className="relative z-10 flex w-full max-w-xs flex-col items-center gap-5">
-        <h1 className="desktop-label text-4xl font-semibold tracking-tight">
+        <h1 className="desktop-label font-display text-8xl leading-none font-black uppercase">
           {SITE_CONFIG.osName}
         </h1>
 

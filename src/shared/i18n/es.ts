@@ -187,6 +187,15 @@ export const ES_MESSAGES = {
   'contact.linkedinLabel': 'LinkedIn',
   'contact.websiteLabel': 'Sitio web',
   'contact.openExternal': 'Abrir enlace',
+
+  'mobile.regionLabel': 'Inicio móvil de JuanjoOS',
+  'mobile.backHome': 'Inicio',
+  'mobile.backHomeAria': 'Volver al inicio',
+  'mobile.appsHeading': 'Explorar',
+  'mobile.dockLabel': 'Accesos principales',
+  'mobile.viewResume': 'Ver hoja de vida',
+  'mobile.helpAria': 'Abrir ayuda',
+  'mobile.dateLabel': 'Fecha actual',
 } as const;
 
 /** Claves tipadas disponibles para el traductor de interfaz. */

@@ -16,6 +16,7 @@ import type { PortfolioContent } from '@/core/content/types';
 import { BootScreen } from '@/features/boot';
 import { Desktop } from '@/features/desktop';
 import { LoginScreen } from '@/features/login';
+import { MobileShell } from '@/features/mobile-shell';
 import { NotificationCenter } from '@/features/notifications';
 import { GuidedTour } from '@/features/onboarding';
 import { StartMenu } from '@/features/start-menu';
@@ -91,6 +92,7 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
   const enterDesktop = useSessionStore((s) => s.enterDesktop);
   const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
   const openApp = useWindowStore((s) => s.openApp);
+  const setPreferMaximized = useWindowStore((s) => s.setPreferMaximized);
 
   useEffect(() => {
     const storage = new BrowserStorage();
@@ -102,6 +104,11 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
 
     hydrateSession(storage, { skipIntro, bootCompletedInSession });
   }, [hydrateSession, hydrateSettings]);
+
+  // Sincroniza el modo tablet para que toda app nueva se abra maximizada por defecto.
+  useEffect(() => {
+    setPreferMaximized(shellMode === 'tablet');
+  }, [setPreferMaximized, shellMode]);
 
   useEffect(() => {
     const applyAppearance = (): void => {
@@ -154,10 +161,17 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
           />
         )}
         {phase === 'desktop' && shellMode === null && <BootScreen onComplete={finishBoot} />}
-        {phase === 'desktop' && shellMode !== null && (
+        {phase === 'desktop' && shellMode === 'mobile' && (
+          <>
+            <MobileShell />
+            <GuidedTour />
+            <NotificationCenter />
+          </>
+        )}
+        {phase === 'desktop' && (shellMode === 'tablet' || shellMode === 'desktop') && (
           <>
             <Desktop />
-            <WindowLayer />
+            <WindowLayer isTablet={shellMode === 'tablet'} />
             <StartMenu />
             <GuidedTour />
             <Taskbar />

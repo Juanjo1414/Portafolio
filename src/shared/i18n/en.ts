@@ -186,4 +186,13 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'contact.linkedinLabel': 'LinkedIn',
   'contact.websiteLabel': 'Website',
   'contact.openExternal': 'Open link',
+
+  'mobile.regionLabel': 'JuanjoOS mobile home',
+  'mobile.backHome': 'Home',
+  'mobile.backHomeAria': 'Back to home',
+  'mobile.appsHeading': 'Explore',
+  'mobile.dockLabel': 'Quick dock',
+  'mobile.viewResume': 'View resume',
+  'mobile.helpAria': 'Open help',
+  'mobile.dateLabel': 'Current date',
 };

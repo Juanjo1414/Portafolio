@@ -10,25 +10,36 @@ import { z } from 'zod';
 /** Máximo de mensajes permitidos en una petición de conversación. */
 export const MAX_CHAT_HISTORY = 12;
 
-/** Máximo de caracteres permitidos por mensaje individual. */
+/** Máximo de caracteres permitidos en un mensaje escrito por la persona. */
 export const MAX_CHAT_MESSAGE_LENGTH = 800;
+
+/**
+ * Máximo para las respuestas que el cliente reenvía como historial. Es mayor
+ * porque el modelo puede generar hasta unos 2000 caracteres por respuesta.
+ */
+export const MAX_ASSISTANT_MESSAGE_LENGTH = 4000;
 
 /**
  * Esquema Zod para validar un mensaje individual de chat.
  */
-export const ChatMessageSchema = z.object({
-  role: z.enum(['user', 'assistant'], {
-    message: 'Solo se permiten los roles user y assistant.',
-  }),
-  content: z
-    .string()
-    .trim()
-    .min(1, 'El mensaje no puede estar vacío.')
-    .max(
-      MAX_CHAT_MESSAGE_LENGTH,
-      `Cada mensaje puede tener máximo ${MAX_CHAT_MESSAGE_LENGTH} caracteres.`,
-    ),
-});
+export const ChatMessageSchema = z
+  .object({
+    role: z.enum(['user', 'assistant'], {
+      message: 'Solo se permiten los roles user y assistant.',
+    }),
+    content: z.string().trim().min(1, 'El mensaje no puede estar vacío.'),
+  })
+  .superRefine((message, context) => {
+    const limit =
+      message.role === 'assistant' ? MAX_ASSISTANT_MESSAGE_LENGTH : MAX_CHAT_MESSAGE_LENGTH;
+    if (message.content.length > limit) {
+      context.addIssue({
+        code: 'custom',
+        path: ['content'],
+        message: `Cada mensaje puede tener máximo ${limit} caracteres.`,
+      });
+    }
+  });
 
 /**
  * Esquema Zod para validar el cuerpo completo enviado a `/api/chat`.

@@ -15,7 +15,8 @@ import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'rea
 import { getAppById, toWindowAppSpec } from '@/config/apps';
 import { parseAssistantActions } from '@/core/chat/system-prompt';
 import type { ChatMessage } from '@/core/chat/types';
-import { MAX_CHAT_HISTORY, MAX_CHAT_MESSAGE_LENGTH } from '@/core/chat/validation';
+import { toRequestHistory } from '@/core/chat/history';
+import { MAX_CHAT_MESSAGE_LENGTH } from '@/core/chat/validation';
 import type { AppId } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
@@ -91,9 +92,7 @@ export default function AssistantApp(): ReactNode {
     setIsLoading(true);
 
     try {
-      const payloadMessages: ChatMessage[] = nextHistory
-        .slice(-MAX_CHAT_HISTORY)
-        .map(({ role, content }) => ({ role, content }));
+      const payloadMessages = toRequestHistory(nextHistory);
 
       const response = await fetch('/api/chat', {
         method: 'POST',

@@ -90,6 +90,7 @@ export function MobileShell(): ReactNode {
   const resetDesktop = useWindowStore((s) => s.resetDesktop);
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const setLocale = useSettingsStore((s) => s.setLocale);
   const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
 
   const activeWindow = resolveActiveMobileWindow(windows, focusedId);
@@ -161,7 +162,11 @@ export function MobileShell(): ReactNode {
   const desktopApps = getDesktopApps();
   const dockApps = getDockApps();
   const isLight = theme === 'light';
-  const toggleTheme = (): void => setTheme(isLight ? 'dark' : 'light');
+  const toggleTheme = (): void => {
+    setTheme(isLight ? 'dark' : 'light');
+    window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'theme-changed' }));
+  };
+  const toggleLocale = (): void => setLocale(locale === 'es' ? 'en' : 'es');
   const dateLabel = formatMobileDate(locale);
   const isSvgPhoto = profile.photo.toLowerCase().endsWith('.svg');
 
@@ -202,7 +207,18 @@ export function MobileShell(): ReactNode {
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            title={t('taskbar.langToggle')}
+            aria-label={`${locale.toUpperCase()} — ${t('taskbar.langToggle')}`}
+            data-testid="mobile-lang-toggle"
+            onClick={toggleLocale}
+            className="flex h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 font-mono text-xs font-semibold text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-[var(--accent)]"
+          >
+            {locale.toUpperCase()}
+          </button>
+
           <button
             type="button"
             title={t('taskbar.helpShortcut')}

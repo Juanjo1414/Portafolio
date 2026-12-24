@@ -10,7 +10,7 @@
  */
 
 import { Briefcase, Check, Code2, Copy, ExternalLink, Globe, Mail, MapPin } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
 import { resolveLocalized } from '@/core/content/selectors';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
@@ -26,6 +26,41 @@ export default function ContactApp(): ReactNode {
   const { locale, t } = useT();
   const { profile } = usePortfolioContent();
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
+  const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [formFeedback, setFormFeedback] = useState('');
+  const [name, setName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+    event.preventDefault();
+    if (formState === 'sending') return;
+    setFormState('sending');
+    setFormFeedback('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, email: senderEmail, message, website: honeypot }),
+      });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        setFormState('error');
+        setFormFeedback(data.error ?? t('contact.formError'));
+        return;
+      }
+      setFormState('success');
+      setFormFeedback(t('contact.formSuccess'));
+      setName('');
+      setSenderEmail('');
+      setMessage('');
+    } catch {
+      setFormState('error');
+      setFormFeedback(t('contact.formError'));
+    }
+  };
 
   useEffect(() => {
     if (copyStatus === 'idle') return;
@@ -175,6 +210,81 @@ export default function ContactApp(): ReactNode {
             </a>
           ))}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="contact-form-heading"
+        className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5"
+      >
+        <div className="space-y-1">
+          <h3
+            id="contact-form-heading"
+            className="text-sm font-semibold text-[var(--text-primary)]"
+          >
+            {t('contact.formHeading')}
+          </h3>
+          <p className="text-xs text-[var(--text-muted)]">{t('contact.formSubtitle')}</p>
+        </div>
+
+        <form onSubmit={handleFormSubmit} className="space-y-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <input
+              type="text"
+              required
+              minLength={2}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              aria-label={t('contact.formName')}
+              placeholder={t('contact.formName')}
+              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            />
+            <input
+              type="email"
+              required
+              value={senderEmail}
+              onChange={(event) => setSenderEmail(event.target.value)}
+              aria-label={t('contact.formEmail')}
+              placeholder={t('contact.formEmail')}
+              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+
+          <textarea
+            required
+            minLength={10}
+            rows={3}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            aria-label={t('contact.formMessage')}
+            placeholder={t('contact.formMessage')}
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+          />
+
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+            className="sr-only"
+          />
+
+          <button
+            type="submit"
+            disabled={formState === 'sending'}
+            className="inline-flex min-h-11 items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90 disabled:opacity-60"
+          >
+            {formState === 'sending' ? t('contact.formSending') : t('contact.formSubmit')}
+          </button>
+
+          {formFeedback && (
+            <p role="status" aria-live="polite" className="text-xs text-[var(--text-secondary)]">
+              {formFeedback}
+            </p>
+          )}
+        </form>
       </section>
 
       {profile.availability.note && (

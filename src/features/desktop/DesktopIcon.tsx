@@ -51,7 +51,7 @@ export function DesktopIcon({ app, isOpen, onOpen }: DesktopIconProps): ReactNod
       onClick={onOpen}
       data-testid={`desktop-icon-${app.id}`}
       className={cn(
-        'group flex min-h-14 w-44 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-all',
+        'group flex min-h-14 w-44 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-[border-color,box-shadow,transform]',
         'border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md',
         'hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-lg',
       )}

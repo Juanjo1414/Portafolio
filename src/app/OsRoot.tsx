@@ -19,13 +19,16 @@ import { LoginScreen } from '@/features/login';
 import { MobileShell } from '@/features/mobile-shell';
 import { NotificationCenter } from '@/features/notifications';
 import { GuidedTour } from '@/features/onboarding';
+import { RecruiterView } from '@/features/recruiter';
 import { StartMenu } from '@/features/start-menu';
 import { Taskbar } from '@/features/taskbar';
 import { WindowLayer } from '@/features/window';
+import type { AchievementEvent } from '@/core/achievements/definitions';
 import { BrowserStorage } from '@/infrastructure/storage/browser-storage';
 import { useShellMode } from '@/shared/hooks/useShellMode';
 import { LocaleProvider, translate } from '@/shared/i18n/useT';
 import { PortfolioContentProvider } from '@/shared/ui/ContentProvider';
+import { useAchievementsStore } from '@/stores/achievements-store';
 import { useNotificationsStore } from '@/stores/notifications-store';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
@@ -87,23 +90,63 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
   const shellMode = useShellMode();
 
   const phase = useSessionStore((s) => s.phase);
+  const recruiterMode = useSessionStore((s) => s.recruiterMode);
+  const setRecruiterMode = useSessionStore((s) => s.setRecruiterMode);
   const hydrateSession = useSessionStore((s) => s.hydrateSession);
   const finishBoot = useSessionStore((s) => s.finishBoot);
   const enterDesktop = useSessionStore((s) => s.enterDesktop);
   const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
   const openApp = useWindowStore((s) => s.openApp);
+  const windows = useWindowStore((s) => s.windows);
   const setPreferMaximized = useWindowStore((s) => s.setPreferMaximized);
+  const hydrateAchievements = useAchievementsStore((s) => s.hydrate);
+  const emitAchievement = useAchievementsStore((s) => s.emit);
+  const recordAppOpened = useAchievementsStore((s) => s.recordAppOpened);
 
   useEffect(() => {
     const storage = new BrowserStorage();
     hydrateSettings(storage);
+    hydrateAchievements(storage);
 
     const params = new URLSearchParams(window.location.search);
     const skipIntro = params.get('skip') === '1';
     const bootCompletedInSession = readBootCompletedInSession();
 
     hydrateSession(storage, { skipIntro, bootCompletedInSession });
-  }, [hydrateSession, hydrateSettings]);
+  }, [hydrateAchievements, hydrateSession, hydrateSettings]);
+
+  const notifyUnlocked = useCallback(
+    (unlocked: ReturnType<typeof emitAchievement>): void => {
+      for (const item of unlocked) {
+        useNotificationsStore.getState().notify({
+          title: `${translate('achievements.toastPrefix', locale)}: ${item.title[locale]}`,
+          body: `${item.description[locale]} (+${item.xp} XP)`,
+          tone: 'success',
+          durationMs: 5000,
+        });
+      }
+    },
+    [locale],
+  );
+
+  // Escucha eventos de logros disparados por apps desacopladas (Asistente, Terminal).
+  useEffect(() => {
+    const handleEvent = (event: Event): void => {
+      const detail = (event as CustomEvent<AchievementEvent>).detail;
+      if (detail) {
+        notifyUnlocked(emitAchievement(detail));
+      }
+    };
+    window.addEventListener('juanjo-os:achievement', handleEvent);
+    return () => window.removeEventListener('juanjo-os:achievement', handleEvent);
+  }, [emitAchievement, notifyUnlocked]);
+
+  // Registra las apps abiertas para desbloquear "Curioso" al explorar 3 distintas.
+  useEffect(() => {
+    for (const win of windows) {
+      notifyUnlocked(recordAppOpened(win.appId));
+    }
+  }, [notifyUnlocked, recordAppOpened, windows]);
 
   // Sincroniza el modo tablet para que toda app nueva se abra maximizada por defecto.
   useEffect(() => {
@@ -132,23 +175,34 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
   const handleEnterDesktop = useCallback((): void => {
     markBootCompletedInSession();
     enterDesktop();
+    notifyUnlocked(emitAchievement('entered-desktop'));
     useNotificationsStore.getState().notify({
       title: translate('notifications.welcomeTitle', locale),
       body: translate('notifications.welcomeBody', locale),
       tone: 'info',
       durationMs: 6000,
     });
-  }, [enterDesktop, locale]);
+  }, [emitAchievement, enterDesktop, locale, notifyUnlocked]);
 
   const handleEnterRecruiterMode = useCallback((): void => {
     markBootCompletedInSession();
     enterDesktop();
     markWelcomeSeen();
+    setRecruiterMode(true);
+    notifyUnlocked(emitAchievement('recruiter-mode'));
     const resumeApp = getAppById('resume');
     if (resumeApp) {
       openApp(toWindowAppSpec(resumeApp, locale), { maximized: true });
     }
-  }, [enterDesktop, locale, markWelcomeSeen, openApp]);
+  }, [
+    emitAchievement,
+    enterDesktop,
+    locale,
+    markWelcomeSeen,
+    notifyUnlocked,
+    openApp,
+    setRecruiterMode,
+  ]);
 
   return (
     <LocaleProvider locale={locale}>
@@ -160,24 +214,34 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
             onEnterRecruiterMode={handleEnterRecruiterMode}
           />
         )}
-        {phase === 'desktop' && shellMode === null && <BootScreen onComplete={finishBoot} />}
-        {phase === 'desktop' && shellMode === 'mobile' && (
+        {phase === 'desktop' && recruiterMode && (
+          <>
+            <RecruiterView onExit={() => setRecruiterMode(false)} />
+            <NotificationCenter />
+          </>
+        )}
+        {phase === 'desktop' && !recruiterMode && shellMode === null && (
+          <BootScreen onComplete={finishBoot} />
+        )}
+        {phase === 'desktop' && !recruiterMode && shellMode === 'mobile' && (
           <>
             <MobileShell />
             <GuidedTour />
             <NotificationCenter />
           </>
         )}
-        {phase === 'desktop' && (shellMode === 'tablet' || shellMode === 'desktop') && (
-          <>
-            <Desktop />
-            <WindowLayer isTablet={shellMode === 'tablet'} />
-            <StartMenu />
-            <GuidedTour />
-            <Taskbar />
-            <NotificationCenter />
-          </>
-        )}
+        {phase === 'desktop' &&
+          !recruiterMode &&
+          (shellMode === 'tablet' || shellMode === 'desktop') && (
+            <>
+              <Desktop />
+              <WindowLayer isTablet={shellMode === 'tablet'} />
+              <StartMenu />
+              <GuidedTour />
+              <Taskbar />
+              <NotificationCenter />
+            </>
+          )}
       </PortfolioContentProvider>
     </LocaleProvider>
   );

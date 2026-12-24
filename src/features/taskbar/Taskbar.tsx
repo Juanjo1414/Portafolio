@@ -49,6 +49,7 @@ export function Taskbar(): ReactNode {
   const toggleFromTaskbar = useWindowStore((s) => s.toggleFromTaskbar);
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const setLocale = useSettingsStore((s) => s.setLocale);
   const startMenuOpen = useSessionStore((s) => s.startMenuOpen);
   const toggleStartMenu = useSessionStore((s) => s.toggleStartMenu);
   const setStartMenuOpen = useSessionStore((s) => s.setStartMenuOpen);
@@ -80,7 +81,11 @@ export function Taskbar(): ReactNode {
   };
 
   const isLight = theme === 'light';
-  const toggleTheme = (): void => setTheme(isLight ? 'dark' : 'light');
+  const toggleTheme = (): void => {
+    setTheme(isLight ? 'dark' : 'light');
+    window.dispatchEvent(new CustomEvent('juanjo-os:achievement', { detail: 'theme-changed' }));
+  };
+  const toggleLocale = (): void => setLocale(locale === 'es' ? 'en' : 'es');
 
   return (
     <footer
@@ -156,6 +161,17 @@ export function Taskbar(): ReactNode {
           className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
         >
           <HelpCircle className="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          title={t('taskbar.langToggle')}
+          aria-label={`${locale.toUpperCase()} — ${t('taskbar.langToggle')}`}
+          data-testid="taskbar-lang-toggle"
+          onClick={toggleLocale}
+          className="hidden h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] sm:flex"
+        >
+          {locale.toUpperCase()}
         </button>
 
         <button

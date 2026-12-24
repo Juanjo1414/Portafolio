@@ -196,6 +196,59 @@ export const ES_MESSAGES = {
   'mobile.viewResume': 'Ver hoja de vida',
   'mobile.helpAria': 'Abrir ayuda',
   'mobile.dateLabel': 'Fecha actual',
+
+  'assistant.disclaimer':
+    'Las respuestas las genera una IA a partir del portafolio oficial. Para algo importante, escríbele a Juan.',
+  'assistant.greetingTitle': 'Pregúntame sobre Juan o sobre este sitio',
+  'assistant.greetingBody':
+    'Puedo resumir proyectos, tecnologías, formación o cómo moverte por JuanjoOS. También puedo abrir secciones si me lo pides.',
+  'assistant.suggestion.projects': '¿Qué proyectos ha hecho?',
+  'assistant.suggestion.stack': '¿Cuál es su stack?',
+  'assistant.suggestion.contact': '¿Cómo lo contacto?',
+  'assistant.suggestion.site': '¿Cómo se construyó este sitio?',
+  'assistant.inputLabel': 'Escribe tu pregunta',
+  'assistant.inputPlaceholder': 'Pregunta sobre proyectos, habilidades o cómo usar el sitio…',
+  'assistant.send': 'Enviar',
+  'assistant.thinking': 'Escribiendo respuesta…',
+  'assistant.retry': 'Reintentar',
+  'assistant.errorTooLong':
+    'Tu mensaje es demasiado largo (máximo 800 caracteres). Resume un poco tu pregunta e intenta de nuevo.',
+  'assistant.errorGeneric':
+    'No pude responder en este momento. Puedes reintentar, ver la Hoja de vida o ir a Contacto.',
+
+  'recruiter.banner': 'Modo reclutador · Vista rápida',
+  'recruiter.backToOs': 'Volver al escritorio',
+  'recruiter.openStandalone': 'Abrir versión imprimible (/cv)',
+  'recruiter.print': 'Imprimir / Guardar PDF',
+  'recruiter.downloadPdf': 'Descargar PDF',
+
+  'terminal.subtitle':
+    'Consola interactiva opcional para perfiles técnicos. Escribe help para ver los comandos disponibles.',
+  'terminal.inputLabel': 'Comando de terminal',
+  'terminal.placeholder': 'Escribe un comando (ej. help, ls projects, open resume)…',
+  'terminal.run': 'Ejecutar',
+  'terminal.quickHeading': 'Comandos rápidos',
+
+  'achievements.heading': 'Logros de exploración',
+  'achievements.subtitle':
+    'Descubre funciones ocultas de JuanjoOS mientras exploras el portafolio.',
+  'achievements.xpLabel': 'XP acumulado',
+  'achievements.unlocked': 'Desbloqueado',
+  'achievements.locked': 'Por descubrir',
+  'achievements.toastPrefix': 'Logro desbloqueado',
+
+  'contact.formHeading': 'Enviar un mensaje directo',
+  'contact.formSubtitle':
+    'También puedes escribirme desde aquí. Si el servicio de correo no está configurado en local, usa el enlace de correo directo arriba.',
+  'contact.formName': 'Tu nombre',
+  'contact.formEmail': 'Tu correo',
+  'contact.formMessage': 'Mensaje',
+  'contact.formSubmit': 'Enviar mensaje',
+  'contact.formSending': 'Enviando…',
+  'contact.formSuccess': '¡Gracias! Tu mensaje fue enviado correctamente.',
+  'contact.formError': 'No se pudo enviar el mensaje. Prueba usando «Abrir en mi correo».',
+
+  'taskbar.langToggle': 'Cambiar idioma',
 } as const;
 
 /** Claves tipadas disponibles para el traductor de interfaz. */

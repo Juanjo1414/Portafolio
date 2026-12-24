@@ -3,19 +3,19 @@
   "fullName": "Juan José Jaramillo Mora",
   "shortName": "Juan José",
   "headline": {
-    "es": "Estudiante de Ingeniería de Sistemas y Computación. Agentes de IA, datos y desarrollo full-stack",
-    "en": "Systems and Computer Engineering student. AI agents, data and full-stack development"
+    "es": "Estudiante de Ingeniería de Sistemas, apasionado por la IA, los datos y la nube",
+    "en": "Systems Engineering student passionate about AI, data and the cloud"
   },
   "summary": {
-    "es": "Estudiante de sexto semestre de Ingeniería de Sistemas y Computación en la Universidad EIA, becado por BecaTech+ y fellow de Makers Fellowship, un programa de IA aplicada. Construyo agentes de IA que conectan modelos de lenguaje con herramientas externas mediante el Model Context Protocol (MCP), desarrollo aplicaciones full-stack y trabajo con datos: extracción, modelado en SQL, análisis exploratorio y modelos predictivos. Me gusta explicar lo técnico en lenguaje claro, algo que practico como mentor de otros estudiantes.",
-    "en": "Sixth-semester Systems and Computer Engineering student at Universidad EIA, BecaTech+ scholar and fellow at Makers Fellowship, an applied AI program. I build AI agents that connect language models with external tools through the Model Context Protocol (MCP), develop full-stack applications and work with data: extraction, SQL modeling, exploratory analysis and predictive models. I enjoy explaining technical ideas in plain language, which I practice as a peer mentor."
+    "es": "Estudio séptimo semestre de Ingeniería de Sistemas y Computación en la Universidad EIA, con beca BecaTech+, y soy fellow de Makers Fellowship, un programa de IA aplicada. Me apasiona la inteligencia artificial: construyo agentes que conectan modelos de lenguaje con herramientas reales mediante el Model Context Protocol (MCP). Me interesa el camino completo de una idea, desde la ingeniería de datos que la alimenta hasta la aplicación que la gente usa y la nube donde se publica. También soy mentor de otros estudiantes, y ahí practico algo que disfruto: explicar lo técnico en lenguaje claro.",
+    "en": "I am a seventh-semester Systems and Computer Engineering student at Universidad EIA, a BecaTech+ scholar and a fellow at Makers Fellowship, an applied AI program. Artificial intelligence is my passion: I build agents that connect language models with real tools through the Model Context Protocol (MCP). I care about the whole path of an idea, from the data engineering that feeds it to the application people use and the cloud where it ships. I also mentor other students, where I practice something I enjoy: explaining technical ideas in plain language."
   },
   "location": "Medellín, Colombia",
   "availability": {
     "open": true,
     "note": {
-      "es": "Abierto a prácticas profesionales y proyectos de software, datos e inteligencia artificial.",
-      "en": "Open to internships and to software, data and artificial intelligence projects."
+      "es": "Abierto a prácticas profesionales y proyectos de inteligencia artificial, datos, nube y software.",
+      "en": "Open to internships and to artificial intelligence, data, cloud and software projects."
     }
   },
   "photo": "/images/juan-jose-jaramillo.webp",
@@ -50,8 +50,8 @@
     {
       "id": "agentes-ia",
       "title": {
-        "es": "Agentes de IA y automatización",
-        "en": "AI agents and automation"
+        "es": "Inteligencia artificial",
+        "en": "Artificial intelligence"
       },
       "description": {
         "es": "Agentes que conectan modelos de lenguaje con herramientas externas y convierten tareas en flujos que funcionan solos.",
@@ -62,8 +62,8 @@
     {
       "id": "datos",
       "title": {
-        "es": "Análisis e ingeniería de datos",
-        "en": "Data analysis and engineering"
+        "es": "Ingeniería de datos",
+        "en": "Data engineering"
       },
       "description": {
         "es": "Extracción desde la web y APIs, modelado en SQL, análisis exploratorio y modelos predictivos.",
@@ -72,14 +72,26 @@
       "stack": ["Python", "SQL", "pandas", "scikit-learn", "LightGBM"]
     },
     {
-      "id": "software-fullstack",
+      "id": "devops-nube",
       "title": {
-        "es": "Desarrollo full-stack",
-        "en": "Full-stack development"
+        "es": "DevOps y nube",
+        "en": "DevOps and cloud"
       },
       "description": {
-        "es": "Aplicaciones web completas: interfaz, API, base de datos, seguridad por roles y despliegue en contenedores.",
-        "en": "Complete web applications: interface, API, database, role-based security and containerized deployment."
+        "es": "Aplicaciones en contenedores, revisiones automáticas en cada cambio y publicación en la nube.",
+        "en": "Containerized applications, automated checks on every change and cloud deployment."
+      },
+      "stack": ["Docker", "GitHub Actions", "Cloudflare Workers"]
+    },
+    {
+      "id": "software-fullstack",
+      "title": {
+        "es": "Aplicaciones de principio a fin",
+        "en": "Applications from end to end"
+      },
+      "description": {
+        "es": "Desarrollo full-stack: interfaz, API, base de datos y seguridad por roles en un mismo producto.",
+        "en": "Full-stack development: interface, API, database and role-based security in one product."
       },
       "stack": ["TypeScript", "React", "NestJS", "Spring Boot", "PostgreSQL"]
     }

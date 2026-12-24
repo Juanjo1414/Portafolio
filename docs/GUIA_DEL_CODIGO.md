@@ -1,12 +1,12 @@
 # Guía de recorrido del código
 
-Este documento explica **por dónde empezar a leer** el repositorio según lo que quieras entender. Se actualiza a medida que se completan las fases del plan.
+Este documento explica **por dónde empezar a leer** el repositorio según lo que quieras entender.
 
 ## 1. Configuración global y arranque de Next.js
 
 1. [`src/config/site.ts`](../src/config/site.ts) — Identidad centralizada del sistema operativo (`JuanjoOS`, versión, URL e idioma por defecto).
 2. [`next.config.ts`](../next.config.ts) — Cabeceras de seguridad HTTP (CSP, anti-clickjacking, HSTS, permisos).
-3. [`src/app/layout.tsx`](../src/app/layout.tsx) — Fuentes tipográficas (`Plus Jakarta Sans` y `JetBrains Mono`), metadatos base y viewport móvil.
+3. [`src/app/layout.tsx`](../src/app/layout.tsx) — Fuentes tipográficas (`Plus Jakarta Sans`, `JetBrains Mono` y `Big Shoulders` para el nombre gigante), metadatos base y viewport móvil.
 4. [`src/app/globals.css`](../src/app/globals.css) — Tokens CSS base de superficies, texto y acentos.
 5. [`src/app/page.tsx`](../src/app/page.tsx) — Punto de entrada de la ruta principal `/`.
 
@@ -21,7 +21,7 @@ Este documento explica **por dónde empezar a leer** el repositorio según lo qu
 1. [`content/*.json`](../content/README.md) — Fuente única de verdad (perfil, proyectos, experiencia, educación, habilidades, certificaciones y guía del sitio).
 2. [`src/core/content/schemas.ts`](../src/core/content/schemas.ts) y [`src/core/content/types.ts`](../src/core/content/types.ts) — Esquemas Zod y tipos TypeScript inferidos automáticamente.
 3. [`src/core/content/content-repository.ts`](../src/core/content/content-repository.ts) y [`src/core/content/selectors.ts`](../src/core/content/selectors.ts) — Contrato `ContentRepository` y funciones puras de ordenamiento, filtrado e idioma.
-4. [`src/infrastructure/content/json-content-repository.ts`](../src/infrastructure/content/json-content-repository.ts) — Lectura desde disco con validación Zod y caché en memoria.
+4. [`src/infrastructure/content/json-content-repository.ts`](../src/infrastructure/content/json-content-repository.ts) — Archivos incluidos en el build, con validación Zod y caché en memoria.
 5. [`scripts/generate-schemas.ts`](../scripts/generate-schemas.ts) y [`scripts/validate-content.ts`](../scripts/validate-content.ts) — Generación de JSON Schema para VS Code y validación completa de datos + activos en `public/`.
 6. [`src/test/factories.ts`](../src/test/factories.ts) — Datos sintéticos y repositorio falso para que ninguna prueba dependa del CV real.
 
@@ -60,7 +60,7 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 ## 8. Asistente IA (Fase 6)
 
 1. [`src/core/chat/`](../src/core/chat/) — Tipos, esquemas Zod (`MAX_CHAT_HISTORY = 12`, `MAX_CHAT_MESSAGE_LENGTH = 800`), contratos `ChatModel` / `RateLimiter`, `buildKnowledgeBase` (con snapshot), `buildSystemPrompt` (7 reglas + acciones `[[OPEN_APP:...]]`) y `ChatService`.
-2. [`src/infrastructure/chat/`](../src/infrastructure/chat/) y [`src/infrastructure/rate-limit/`](../src/infrastructure/rate-limit/) — `FakeChatModel`, `AnthropicChatModel` (SSE con `fetch`), `MemoryRateLimiter`, `UpstashRateLimiter` (REST) y fábrica `createChatService`.
+2. [`src/infrastructure/chat/`](../src/infrastructure/chat/) y [`src/infrastructure/rate-limit/`](../src/infrastructure/rate-limit/) — `FakeChatModel`, `AnthropicChatModel` (SSE con `fetch`), `MemoryRateLimiter`, `DurableObjectRateLimiter` (REST) y fábrica `createChatService`.
 3. [`src/app/api/chat/route.ts`](../src/app/api/chat/route.ts) — Endpoint `POST /api/chat` en streaming con códigos `200`, `400`, `429` (`Retry-After`) y `500`.
 4. [`src/features/apps/assistant/`](../src/features/apps/assistant/README.md) — UI con chips sugeridos, `SafeMarkdown` (sin HTML crudo), `aria-live="polite"`, reintentos y ejecución segura de acciones `open_app`.
 5. [`evals/run-evals.ts`](../evals/run-evals.ts) y [ADR 0003](adr/0003-chatbot-contexto.md).
@@ -72,3 +72,17 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 3. [`src/core/terminal/`](../src/core/terminal/) y [`src/features/apps/terminal/`](../src/features/apps/terminal/README.md) — Comandos extensibles (OCP), historial y autocompletado.
 4. [`src/core/achievements/`](../src/core/achievements/), [`src/stores/achievements-store.ts`](../src/stores/achievements-store.ts) y [`src/features/apps/achievements/`](../src/features/apps/achievements/README.md) — Motor puro de logros y XP.
 5. [`src/app/api/contact/route.ts`](../src/app/api/contact/route.ts) — Endpoint opcional de contacto con Zod, honeypot y rate limit.
+
+## El fondo de Medellín
+
+1. [`src/shared/ui/valley/ValleyScene.tsx`](../src/shared/ui/valley/ValleyScene.tsx) — Une los planos de la escena: cielo, texto gigante, montañas, centro y metro.
+2. [`src/shared/ui/valley/valley-geometry.ts`](../src/shared/ui/valley/valley-geometry.ts) — Montañas, barrios y edificios calculados con una semilla fija.
+3. [`src/shared/lib/medellin-moment.ts`](../src/shared/lib/medellin-moment.ts) — Traduce la hora de Colombia a amanecer, día, atardecer o noche.
+4. [`src/app/globals.css`](../src/app/globals.css) — Colores de cada momento, movimiento y ajustes por proporción de pantalla.
+
+## Cloudflare
+
+1. [`worker/index.ts`](../worker/index.ts) — Entrada del Worker.
+2. [`src/core/rate-limit/`](../src/core/rate-limit/) y [`worker/rate-limit-counter.ts`](../worker/rate-limit-counter.ts) — La regla de los límites y el contador global que la aplica.
+3. [`src/infrastructure/http/request-guards.ts`](../src/infrastructure/http/request-guards.ts) — Protecciones de los endpoints.
+4. [`docs/DESPLIEGUE.md`](DESPLIEGUE.md) — Cómo se publica.

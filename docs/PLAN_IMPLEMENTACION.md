@@ -112,24 +112,22 @@ Un clic abre una vista enfocada: resumen, experiencia, stack, 3 proyectos destac
 
 | Capa | Herramienta | Por qué |
 |---|---|---|
-| Framework | **Next.js (App Router) + React** | SSR para `/cv` y SEO, Route Handlers para el chatbot sin backend aparte, deploy nativo en Vercel |
+| Framework | **Next.js (App Router) + React** | SSR para `/cv` y SEO, Route Handlers para el chatbot sin backend aparte, despliegue en Cloudflare Workers con OpenNext |
 | Lenguaje | **TypeScript** en modo `strict` | Tipos fuertes, contenido validado |
 | Estilos | **Tailwind CSS** + variables CSS (tokens) | Temas y color de acento cambiando variables |
 | Estado | **Zustand** | Simple, sin boilerplate, fácil de testear |
 | Animación | **Motion** (antes Framer Motion) | Animaciones de ventanas y respeto de `prefers-reduced-motion` |
 | Validación | **Zod** | Esquemas del contenido y de la API. Genera JSON Schema para autocompletado en VS Code |
 | IA | **Anthropic SDK** (`@anthropic-ai/sdk`) | Asistente del portafolio |
-| Rate limit | **Upstash Redis** + `@upstash/ratelimit` | Funciona en serverless. En desarrollo se usa memoria |
+| Rate limit | **Durable Object** de Cloudflare | Conteo global exacto. En desarrollo se usa memoria |
 | PDF | **@react-pdf/renderer** | Genera el CV en PDF desde el mismo contenido |
 | Pruebas unitarias | **Vitest** + **Testing Library** + `jsdom` | Rápido, compatible con TS |
 | E2E | **Playwright** + `@axe-core/playwright` | Flujos reales en desktop y móvil, más accesibilidad |
-| Auditoría | **Lighthouse CI** (`@lhci/cli`) | Presupuestos de rendimiento, SEO y accesibilidad |
 | Calidad | ESLint (flat config), Prettier, `eslint-plugin-boundaries` | Estilo uniforme y reglas de arquitectura |
 | Git hooks | Husky + lint-staged + commitlint | Nada roto llega al remoto |
 | Paquetes | **pnpm** | Rápido y estricto |
 | Runtime | Node.js **LTS** (fijado en `.nvmrc`) | Igual en local y en CI |
-| Deploy | **Vercel** (vía GitHub Actions) | Preview para `dev/Juanjo`, producción para `main` |
-| Versionado | **release-please** | CHANGELOG y tags semánticos automáticos |
+| Deploy | **Cloudflare Workers** (vía GitHub Actions) | Producción desde `main` (ADR 0005) |
 
 ---
 
@@ -140,7 +138,7 @@ Un clic abre una vista enfocada: resumen, experiencia, stack, 3 proyectos destac
 ```mermaid
 flowchart TD
     APP["src/app<br/>(rutas Next.js · composition root)"] --> FEAT["src/features<br/>(UI por funcionalidad)"]
-    APP --> INFRA["src/infrastructure<br/>(Anthropic, Upstash, localStorage, JSON)"]
+    APP --> INFRA["src/infrastructure<br/>(Anthropic, Durable Objects, localStorage, JSON)"]
     FEAT --> STORES["src/stores<br/>(Zustand: adaptadores)"]
     FEAT --> SHARED["src/shared<br/>(UI base, hooks, i18n)"]
     STORES --> CORE["src/core<br/>(dominio puro: tipos, reglas, interfaces)"]
@@ -172,7 +170,7 @@ Otros principios: **DRY** con el contenido como fuente única, **KISS** sin abst
 ```
 .
 ├─ .github/
-│  ├─ workflows/            ci.yml · deploy.yml · release-please.yml · chat-evals.yml
+│  ├─ workflows/            ci.yml · deploy.yml · codeql.yml · chat-evals.yml
 │  ├─ ISSUE_TEMPLATE/       bug.yml · feature.yml
 │  ├─ pull_request_template.md
 │  ├─ dependabot.yml
@@ -218,7 +216,7 @@ Otros principios: **DRY** con el contenido como fuente única, **KISS** sin abst
 │  ├─ infrastructure/
 │  │  ├─ content/      json-content-repository.ts
 │  │  ├─ chat/         anthropic-chat-model.ts · fake-chat-model.ts
-│  │  ├─ rate-limit/   upstash-rate-limiter.ts · memory-rate-limiter.ts
+│  │  ├─ rate-limit/   durable-object-rate-limiter.ts · memory-rate-limiter.ts
 │  │  └─ storage/      browser-storage.ts · memory-storage.ts
 │  ├─ stores/          window-store.ts · settings-store.ts · session-store.ts · achievements-store.ts
 │  ├─ features/
@@ -233,7 +231,7 @@ Otros principios: **DRY** con el contenido como fuente única, **KISS** sin abst
 │  └─ test/            setup.ts · factories.ts · render.tsx
 ├─ AGENTS.md · CLAUDE.md · README.md · CHANGELOG.md
 ├─ .nvmrc · .gitattributes · .editorconfig · .env.example
-└─ vitest.config.ts · playwright.config.ts · lighthouserc.json · eslint.config.mjs · commitlint.config.mjs
+└─ vitest.config.ts · playwright.config.ts · eslint.config.mjs · commitlint.config.mjs
 ```
 
 Las pruebas unitarias van **junto al archivo** (`window-manager.test.ts` al lado de `window-manager.ts`).
@@ -592,7 +590,6 @@ Una herramienta (*tool use*) `open_app({ appId, props })` permite al bot abrir v
 | Contenido | Script + Vitest | `content/` válido, imágenes existentes, slugs únicos | `pnpm content:validate` |
 | E2E | Playwright | Flujos reales en **Desktop Chrome** y **Pixel 7 / iPhone** | `e2e/` |
 | Accesibilidad | axe + Playwright | Sin violaciones graves en escritorio, cada app, móvil y `/cv` | `e2e/a11y.spec.ts` |
-| Rendimiento/SEO | Lighthouse CI | Presupuestos de la sección 1.3 en `/` y `/cv` | `lighthouserc.json` |
 | Visual (opcional) | Playwright screenshots | Escritorio, ventana abierta, móvil. Solo en Linux (CI) | `e2e/visual.spec.ts` |
 | Smoke post-deploy | Playwright | La URL desplegada carga, abre una app y el PDF responde 200 | `e2e/smoke/` |
 | Evals IA | Script | Calidad de respuestas del bot | `evals/` |
@@ -630,7 +627,6 @@ Una herramienta (*tool use*) `open_app({ appId, props })` permite al bot abrir v
 dev/Juanjo  ──commit──commit──push (CI + preview)──┐
                                                    ├─► PR a main (todos los checks verdes) ─► merge ─► deploy producción + smoke test
 main  ◄────────────────────────────────────────────┘
-       └─► release-please abre el PR de versión → al fusionarlo: tag vX.Y.Z + CHANGELOG
 ```
 
 **Importante, estrategia de merge:** como `dev/Juanjo` es una rama de larga vida, el PR a `main` se fusiona con **"Create a merge commit"**, no con *squash*. Un *squash* deja la historia de `dev/Juanjo` divergente y el siguiente PR mostraría commits viejos y conflictos falsos. Después de cada merge o release, se sincroniza: `git checkout dev/Juanjo && git pull origin main`.
@@ -657,137 +653,14 @@ Los mensajes van en **inglés**, como es habitual en repos públicos. La documen
 
 ## 12. CI/CD
 
-### 12.1 Workflows
+Los workflows viven en `.github/workflows/` y cada uno explica en su cabecera qué hace. La puesta en marcha está en [`DESPLIEGUE.md`](DESPLIEGUE.md).
 
-| Workflow | Disparador | Qué hace |
-|---|---|---|
-| `ci.yml` | push a `dev/Juanjo` y `main`, PR a `main` | Calidad → pruebas → build → E2E (desktop y móvil) → Lighthouse |
-| `deploy.yml` | Cuando `CI` termina **con éxito** en `dev/Juanjo` o `main` | `dev/Juanjo` → *preview*. `main` → **producción** y luego smoke test |
-| `release-please.yml` | push a `main` | PR de versión, CHANGELOG y tag |
-| `chat-evals.yml` | manual y semanal | Evals del asistente con el modelo real |
-| CodeQL | Activar el "Default setup" en *Settings → Code security* | Análisis de seguridad |
-| Dependabot | semanal | PRs de dependencias **hacia `dev/Juanjo`** |
-
-### 12.2 `ci.yml` (base que los agentes deben implementar y ajustar)
-
-```yaml
-name: CI
-
-on:
-  push:
-    branches: [main, dev/Juanjo]
-  pull_request:
-    branches: [main]
-
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-
-env:
-  CHAT_PROVIDER: fake
-  NEXT_TELEMETRY_DISABLED: 1
-
-jobs:
-  quality:
-    name: Calidad (lint, tipos, formato, contenido)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm content:validate
-      - run: pnpm docs:check
-
-  test:
-    name: Pruebas unitarias e integración
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test:coverage
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: coverage, path: coverage/ }
-
-  build:
-    name: Build
-    needs: [quality, test]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-
-  e2e:
-    name: E2E (${{ matrix.project }})
-    needs: build
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [desktop, mobile]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps
-      - run: pnpm build
-      - run: pnpm test:e2e --project=${{ matrix.project }}
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with: { name: playwright-report-${{ matrix.project }}, path: playwright-report/ }
-
-  lighthouse:
-    name: Lighthouse
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm exec lhci autorun
-```
-
-> **Checks obligatorios** en la protección de `main`: `Calidad…`, `Pruebas…`, `Build`, `E2E (desktop)`, `E2E (mobile)`, `Lighthouse`.
-
-### 12.3 `deploy.yml` (resumen del diseño)
-- Disparador: `workflow_run` del workflow `CI`, tipo `completed`, ramas `[main, dev/Juanjo]`, y condición `github.event.workflow_run.conclusion == 'success'`.
-- **Hacer checkout de `github.event.workflow_run.head_sha`**, porque `workflow_run` por defecto usa la rama por defecto.
-- Con Vercel CLI: `vercel pull`, luego `vercel build` (`--prod` en `main`) y `vercel deploy --prebuilt`.
-- Se usan *environments* de GitHub: `preview` y `production`. Producción puede requerir tu aprobación manual si quieres un control extra.
-- En `main`, tras desplegar: smoke test de Playwright contra la URL de producción.
-- En `vercel.json`: `"git": { "deploymentEnabled": false }`, para que **solo** GitHub Actions despliegue y nunca se publique algo que no pasó el CI.
-
-### 12.4 Secretos y variables
-| Nombre | Dónde | Uso |
-|---|---|---|
-| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | GitHub Secrets | Deploy |
-| `ANTHROPIC_API_KEY` | Vercel (Production y Preview) y GitHub Secret (solo para evals) | Asistente |
-| `ANTHROPIC_MODEL` | Vercel | Modelo del asistente |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Vercel | Rate limit |
-| `CHAT_DAILY_LIMIT` | Vercel | Tope diario de mensajes |
-| `NEXT_PUBLIC_SITE_URL` | Vercel | URLs canónicas, OG, sitemap |
-
-`.env.example` lista todas las variables **sin valores**. `.env.local` está en `.gitignore`.
+| Workflow | Cuándo corre | Qué hace |
+| --- | --- | --- |
+| `ci.yml` | push a `dev/Juanjo` y pull requests | Calidad, pruebas, E2E en escritorio y móvil, build de Cloudflare y seguridad. El trabajo **Todo en verde** es el control obligatorio de `main` |
+| `deploy.yml` | push a `main` | Publica en Cloudflare, comprueba el sitio y vuelve atrás si falla |
+| `codeql.yml` | pull requests a `main` y cada semana | Análisis estático de seguridad |
+| `chat-evals.yml` | solo a mano | Evalúa el asistente con la API real (tiene costo) |
 
 ---
 
@@ -810,7 +683,7 @@ jobs:
 - Fondo en canvas con FPS limitado y pausa en segundo plano.
 - `metadata` completa, Open Graph con imagen generada (`opengraph-image.tsx`), `sitemap.ts`, `robots.ts` y **JSON-LD `Person`** generado desde `profile.json`.
 - `/cv` renderizada en el servidor y sin depender de JavaScript: es lo que indexan los buscadores y lo que se imprime.
-- Presupuesto de JS inicial: ≤ 170 KB gzip (se vigila con Lighthouse).
+- Presupuesto de JS inicial: ≤ 170 KB gzip.
 
 ---
 
@@ -829,7 +702,7 @@ jobs:
   *Aceptación:* un commit con mensaje inválido es rechazado.
 - **F0-T5 · CI.** Implementar `ci.yml` (sección 12.2), plantilla de PR, plantillas de issues, `dependabot.yml` apuntando a `dev/Juanjo`, y `CODEOWNERS`.
   *Aceptación:* el push a `dev/Juanjo` deja todos los jobs en verde.
-- **F0-T6 · CD.** `deploy.yml`, `vercel.json`, `release-please.yml` y un smoke test inicial.
+- **F0-T6 · CD.** `deploy.yml` y un smoke test inicial.
   *Aceptación:* el push a `dev/Juanjo` genera *preview*. El merge a `main` publica en producción.
 - **F0-T7 · Documentación base.** README inicial con mapa del repo, `README.md` en cada carpeta principal, `docs/adr/0001-stack.md` con las versiones reales, `docs/ARQUITECTURA.md`, y los esqueletos de `docs/GUIA_DEL_CODIGO.md` y `docs/RECETAS.md` (se completan a medida que avanzan las fases).
   *Aceptación:* alguien que no conoce el proyecto puede clonarlo y ejecutarlo siguiendo solo el README.
@@ -884,7 +757,7 @@ jobs:
 ### Fase 6 — Asistente IA
 - **F6-T1** Interfaces `ChatModel` y `RateLimiter`, validación Zod de la petición, y `ChatService` con pruebas (fakes).
 - **F6-T2** `knowledge-base.ts` (con snapshot) y `system-prompt.ts`. Agregar `content/site-guide.json`.
-- **F6-T3** `AnthropicChatModel` (streaming), `FakeChatModel`, `UpstashRateLimiter`, `MemoryRateLimiter` y selección por variables en el composition root.
+- **F6-T3** `AnthropicChatModel` (streaming), `FakeChatModel`, `DurableObjectRateLimiter`, `MemoryRateLimiter` y selección por variables en el composition root.
 - **F6-T4** `app/api/chat/route.ts` con streaming, pruebas de 200, 400, 429 y 500, y tope diario global.
 - **F6-T5** App Asistente: chips, streaming, errores, reintento, `aria-live` y aviso.
 - **F6-T6** `evals/` y `chat-evals.yml`. ADR `0003-chatbot-contexto.md`.
@@ -896,8 +769,7 @@ jobs:
 - **F7-T2** Vista "Modo reclutador" dentro del SO, que reutiliza los componentes de `/cv`.
 - **F7-T3** `generate-cv-pdf.tsx` en `prebuild` y modo manual opcional.
 - **F7-T4** Metadatos, OG, `sitemap`, `robots`, JSON-LD y cabeceras de seguridad.
-- **F7-T5** `lighthouserc.json` con presupuestos y ajustes hasta cumplirlos.
-- **🚀 Release v1.0.0:** PR a `main`, merge y release-please.
+- **🚀 Release v1.0.0:** PR a `main` y merge.
 
 ### Fase 8 — Extras (v1.x)
 - **F8-T1 · Terminal:** comandos `help`, `whoami`, `ls projects`, `cat <proyecto>`, `open <app>`, `skills`, `contact`, `theme <claro|oscuro>`, `clear` y `history`, con autocompletado (Tab) e historial (↑ ↓). Cada comando es un módulo registrado (OCP) y tiene su prueba.
@@ -947,32 +819,4 @@ jobs:
 
 ## 18. Configuración manual (la hace Juan, una sola vez)
 
-En **PowerShell**, dentro de la carpeta del proyecto:
-
-```powershell
-# 1. Repo y rama de trabajo
-git init
-git add .
-git commit -m "chore: initial commit"
-git branch -M main
-git remote add origin https://github.com/Juanjo1414/<nombre-del-repo>.git
-git push -u origin main
-git checkout -b dev/Juanjo
-git push -u origin dev/Juanjo
-
-# 2. Vincular Vercel (instala la CLI si no la tienes)
-pnpm dlx vercel login
-pnpm dlx vercel link        # crea .vercel/project.json con orgId y projectId
-```
-
-**En GitHub (Settings):**
-1. *Rules → Rulesets → New branch ruleset* para `main`: exigir PR (0 aprobaciones, porque trabajas solo), exigir los checks de la sección 12.2, exigir rama actualizada, bloquear *force push* y borrado, y exigir resolver las conversaciones.
-2. *General → Pull Requests:* dejar activo **solo "Allow merge commits"** y mantener **desactivado** "Automatically delete head branches", porque borraría `dev/Juanjo` después de cada merge. Como protección extra, crea otro ruleset para `dev/Juanjo` que solo bloquee su borrado.
-3. *Actions → General:* activar "Allow GitHub Actions to create and approve pull requests" (lo necesita release-please).
-4. *Code security:* CodeQL "Default setup", Dependabot alerts, secret scanning y push protection.
-5. *Secrets and variables → Actions:* `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` y `ANTHROPIC_API_KEY` (solo para evals).
-6. *Environments:* crear `preview` y `production`.
-
-**En Vercel:** variables de la sección 12.4 para *Production* y *Preview*.
-**En Upstash:** crear una base Redis gratuita y copiar la URL y el token REST.
-**En la consola de Anthropic:** crear la API key y fijar un **límite mensual de gasto**.
+Ver [`DESPLIEGUE.md`](DESPLIEGUE.md).

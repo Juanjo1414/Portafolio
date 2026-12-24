@@ -61,6 +61,8 @@ pnpm content:validate     # valida content/*.json
 pnpm docs:check           # verifica comentarios de cabecera y README por carpeta
 pnpm content:schemas      # regenera content/schemas/*.json
 pnpm cv:pdf               # genera el PDF del CV
+pnpm cf:build             # build para Cloudflare Workers (OpenNext)
+pnpm cf:preview           # sirve ese build en local, como en producción
 pnpm evals                # evals del chatbot (usa la API real; cuesta dinero: solo si Juan lo pide)
 ```
 
@@ -70,7 +72,8 @@ pnpm evals                # evals del chatbot (usa la API real; cuesta dinero: s
 src/app            → rutas Next.js. Composition root: aquí se eligen implementaciones concretas.
 src/config         → site.ts (nombre del SO, URL), apps.ts (registro de apps).
 src/core           → dominio PURO en TypeScript. Sin React, sin Next, sin fetch, sin window.
-src/infrastructure → implementaciones de interfaces de core (Anthropic, Upstash, storage, JSON).
+src/infrastructure → implementaciones de interfaces de core (Anthropic, Durable Objects, storage, JSON).
+worker/            → entrada del Worker de Cloudflare y su contador de límites.
 src/stores         → Zustand como adaptadores delgados sobre la lógica de core.
 src/features       → UI por funcionalidad (desktop, taskbar, window, apps/*, mobile-shell…).
 src/shared         → UI base, hooks e i18n reutilizables.

@@ -20,8 +20,8 @@ En JuanjoOS **nunca necesitas tocar componentes React ni código TypeScript** pa
 
 ### 2. Agrega tus imágenes (si añadiste un proyecto o foto nueva)
 
-- **Foto de perfil:** guárdala en `public/images/` (preferiblemente `.webp`) y actualiza `"photo"` en `content/profile.json`.
-- **Imágenes de proyectos:** créalas en `public/projects/<slug>/cover.webp` (y capturas adicionales en `gallery`) y referencia esas rutas empezando por `/` (por ejemplo, `"/projects/ascua-pits/cover.webp"`).
+- **Foto de perfil:** guárdala en `public/images/` en `.webp`, cuadrada y de unos 400 × 400 px, y actualiza `"photo"` en `content/profile.json`.
+- **Imágenes de proyectos:** créalas en `public/projects/<slug>/cover.webp` (1280 × 800 px; capturas adicionales en `gallery`) y referencia esas rutas empezando por `/` (por ejemplo, `"/projects/ascua/cover.webp"`).
 
 ### 3. Valida los datos antes de previsualizar
 
@@ -31,9 +31,11 @@ pnpm content:validate
 
 El validador verifica:
 
-- Que el JSON esté bien formado y cumpla el esquema Zod (correos, URLs, formato `AAAA-MM`, `endDate >= startDate`, slugs únicos).
+- Que el JSON esté bien formado y cumpla el esquema Zod (correos, URLs, fechas `AAAA-MM` o solo `AAAA`, `endDate >= startDate`, slugs únicos).
 - Que todas las imágenes referenciadas existan en `public/`.
-- Qué marcadores `TODO(juan)` siguen pendientes por completar.
+- Qué marcadores `TODO(juan)` siguen pendientes y qué textos no tienen versión en inglés.
+
+> **Dos idiomas:** la hoja de vida se lee en español (`/cv`) y en inglés (`/cv?lang=en`), y hay un PDF de cada una. Escribe siempre `"es"` y `"en"`. Los nombres propios, como `"Docker"`, pueden ir como texto simple. El CI rechaza textos sin traducir.
 
 ### 4. Revisa el resultado en local
 
@@ -41,7 +43,7 @@ El validador verifica:
 pnpm dev
 ```
 
-Abre `http://localhost:3000/?skip=1` (y `/cv` cuando esté disponible en la Fase 7) para comprobar que los textos, fechas e imágenes se vean exactamente como quieres.
+Abre `http://localhost:3000/?skip=1`, `/cv` y `/cv?lang=en` para comprobar que los textos, fechas e imágenes se vean exactamente como quieres.
 
 ### 5. Haz commit en `dev/Juanjo` y abre PR a `main`
 

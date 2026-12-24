@@ -7,7 +7,7 @@ JuanjoOS sigue una **arquitectura por capas** inspirada en Clean Architecture y 
 ```mermaid
 flowchart TD
     APP["src/app<br/>(rutas Next.js · composition root)"] --> FEAT["src/features<br/>(UI aislada por funcionalidad)"]
-    APP --> INFRA["src/infrastructure<br/>(JSON, storage, Anthropic, Upstash)"]
+    APP --> INFRA["src/infrastructure<br/>(JSON, storage, Anthropic, Durable Objects)"]
     APP --> CFG["src/config<br/>(site.ts · registro de apps)"]
     FEAT --> STORES["src/stores<br/>(Zustand: adaptadores delgados)"]
     FEAT --> SHARED["src/shared<br/>(UI base, hooks, i18n)"]

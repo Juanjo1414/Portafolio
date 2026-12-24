@@ -4,16 +4,18 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** Todas las fases técnicas (0–9) implementadas ✅
-- **Tarea en curso:** ninguna (lista para pruebas de usabilidad con usuarios reales y completar datos `TODO(juan)`)
-- **Siguiente tarea:** Completar los 14 `TODO(juan)` en `content/*.json` y ejecutar `F4-T11` / `F9-T5` (pruebas presenciales)
-- **Último agente / fecha:** Antigravity · 2026-12-23
+- **Fase:** fases técnicas 0–9 implementadas ✅ · contenido real en español e inglés ✅ · rediseño «Valle de Aburrá» ✅
+- **Tarea en curso:** ninguna
+- **Siguiente tarea:** publicar en la cuenta personal de Cloudflare (ver abajo) y hacer las pruebas de usabilidad `F4-T11` / `F9-T5`
+- **Última actualización:** 2026-12-24
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
-> Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
+> Escribe aquí, con detalle, lo que debe hacer la próxima sesión (archivo, función, qué falta y cómo verificarlo).
 
-Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `dev/Juanjo`. Pendientes manuales para Juan: completar los 14 marcadores `TODO(juan)` en `content/*.json`, correr `pnpm evals` con `ANTHROPIC_API_KEY` real cuando configure la API, hacer pruebas presenciales de usabilidad (`F4-T11`, `F9-T5`) y revisar/subir PR `dev/Juanjo → main`.
+1. Juan crea el token y los secretos de su cuenta **personal** de Cloudflare siguiendo `docs/DESPLIEGUE.md`.
+2. Juan revisa y fusiona el pull request `dev/Juanjo → main`. Al fusionar se publica el sitio.
+3. Con la clave de Anthropic puesta, ejecutar `pnpm evals` una vez: el modelo por defecto pasó a `claude-haiku-5-5` y las evaluaciones no se han corrido con él.
 
 ## Checklist por fase
 
@@ -23,7 +25,7 @@ Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `
 - ✅ F0-T3 Pruebas (Vitest, Playwright)
 - ✅ F0-T4 Hooks (Husky, lint-staged, commitlint)
 - ✅ F0-T5 CI (`ci.yml`, plantillas, Dependabot)
-- ✅ F0-T6 CD (`deploy.yml`, Vercel, release-please)
+- ✅ F0-T6 CD (`deploy.yml`, Cloudflare Workers)
 - ✅ F0-T7 Documentación base (README raíz y por carpeta, ADR 0001, ARQUITECTURA, GUIA_DEL_CODIGO, RECETAS)
 
 ### Fase 1 — Contenido como datos
@@ -102,20 +104,23 @@ Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `
 - ⬜ F9-T5 Prueba de usabilidad final (≥ 5 personas) *(pendiente presencial por Juan)*
 - ⬜ F9-T6 Revisión de documentación "de ojos nuevos" *(opcional)*
 
-## Datos que Juan debe completar (`TODO(juan)`)
-- [x] Nombre definitivo del SO (confirmado: JuanjoOS)
-- [ ] Foto de perfil
-- [ ] Proyectos a mostrar, orden y capturas
-- [ ] Correo de contacto público
-- [ ] URL de LinkedIn
+## Datos que Juan debe confirmar
+- [ ] Fecha del certificado *Fundamentals of Deep Learning* (NVIDIA): no está en el CV y se muestra sin fecha.
+- [ ] Capturas reales de Workmeld y Brushy AI: hoy tienen una ilustración.
+- [ ] Repositorio público de Workmeld, si lo habrá.
 
 ## Pendientes detectados
 > Problemas o mejoras encontrados fuera del alcance de la tarea en curso.
 
-—
+- Aviso moderado de `terser`, que llega por OpenNext. Solo se usa al compilar y no viaja al sitio. Se corrige cuando OpenNext actualice.
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-24 (parte 3)
+- Hecho: paso a Cloudflare Workers (ADR 0005), límites con Durable Objects, protecciones de la API, errores reales del asistente antes de responder, contenido real en dos idiomas con capturas de los proyectos, PDF en ambos idiomas, fondo de Medellín con hora real y ajustes para todos los tamaños de pantalla.
+- Hecho: CI con acciones fijadas por SHA, búsqueda de secretos en todo el historial, auditoría de dependencias que bloquea, CodeQL y `SECURITY.md`.
+- Eliminado: Vercel, Upstash, Lighthouse CI, release-please, portadas de texto, `AppPlaceholder` y `AUDITORIA.md` (sus hallazgos quedaron corregidos).
 
 ### 2026-12-23 (parte 5) · Antigravity
 - Tareas: Fases 6, 7, 8 y 9 técnicas (`F6-T1`–`F6-T7`, `F7-T1`–`F7-T5`, `F8-T1`–`F8-T5`, `F9-T1`, `F9-T2`, `F9-T4`) ✅

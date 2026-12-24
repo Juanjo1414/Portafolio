@@ -8,10 +8,13 @@
 
 Portafolio profesional de **Juan José Jaramillo Mora** (Ingeniería de Sistemas y Computación, Universidad EIA — Medellín, Colombia) con experiencia de sistema operativo de escritorio en el navegador, shell móvil nativo, ruta `/cv` imprimible en SSR y asistente IA con streaming.
 
+![Escritorio de JuanjoOS al atardecer: el nombre Juan José asoma detrás de las montañas de Medellín](public/projects/juanjo-os/cover.webp)
+
 > **Principio rector:** el sitio se entiende solo para visitantes no técnicos y el código se entiende solo para entrevistadores e ingenieros.
 
 ## Características principales
 
+- **Medellín como fondo:** el Valle de Aburrá con el Coltejer, el metrocable y el metro, dibujado en SVG. El cielo cambia con la hora real de la ciudad y el nombre asoma detrás de las montañas.
 - **Escritorio interactivo (`JuanjoOS`):** arranque saltable (una vez por sesión), login de invitado sin contraseña, ventanas arrastrables/redimensionables acotadas al viewport, barra de tareas con nombres visibles, menú de inicio con buscador rápido (`Ctrl + K`), notificaciones y guía de primera visita + app **Ayuda**.
 - **Shell móvil y modo tablet:** `< 768 px` activa `MobileShell` (cuadrícula táctil, dock inferior de 4 apps, vistas a pantalla completa e integración con el botón atrás del navegador); `768–1023 px` abre ventanas maximizadas sin tirador de redimensionamiento y con controles de `44 × 44 px`.
 - **Apps conectadas 100 % a `content/*.json`:** Sobre mí, Proyectos (filtros, buscador y detalle por `slug`), Hoja de vida (con descarga PDF real), Contacto (copia rápida, `mailto:` y formulario opcional con honeypot), Asistente IA, Ayuda, Configuración, **Terminal** interactiva (`help`, `whoami`, `ls projects`, `cat <slug>`, `open`, `skills`, `contact`, `theme`, `history`, `clear`) y **Logros / XP**.
@@ -24,7 +27,7 @@ Portafolio profesional de **Juan José Jaramillo Mora** (Ingeniería de Sistemas
 ```mermaid
 flowchart TD
   App["src/app (Next.js App Router + Composition Root)"] --> Features["src/features (UI por dominio y apps perezosas)"]
-  App --> Infra["src/infrastructure (JSON, Storage, Anthropic/Fake, Upstash/Memory)"]
+  App --> Infra["src/infrastructure (JSON, Storage, Anthropic/Fake, Durable Objects/Memory)"]
   Features --> Stores["src/stores (Zustand delgado)"]
   Features --> Shared["src/shared (i18n, hooks, UI base)"]
   Stores --> Core["src/core (Dominio puro TS sin React/Next)"]
@@ -38,6 +41,8 @@ flowchart TD
   - [ADR 0001: Stack tecnológico](docs/adr/0001-stack.md)
   - [ADR 0002: Contenido como datos](docs/adr/0002-contenido-como-datos.md)
   - [ADR 0003: Contexto y seguridad del Asistente IA](docs/adr/0003-chatbot-contexto.md)
+  - [ADR 0004: Identidad visual «Valle de Aburrá»](docs/adr/0004-identidad-visual-valle.md)
+  - [ADR 0005: Cloudflare Workers con OpenNext](docs/adr/0005-cloudflare-workers.md)
 
 ## Cómo ejecutarlo localmente
 
@@ -58,7 +63,8 @@ pnpm content:validate # valida content/*.json y activos en public/
 pnpm docs:check       # valida cabeceras y README.md por carpeta
 pnpm build            # genera PDFs del CV y build de producción
 pnpm test:e2e         # Playwright en escritorio + móvil + axe-core
-pnpm evals            # evals golden del asistente (usa fake si falta API key)
+pnpm evals            # evals del asistente con la API real (tiene costo)
+pnpm cf:preview       # corre el build de Cloudflare en local (antes: pnpm cf:build)
 ```
 
 ## Documentación útil
@@ -66,5 +72,7 @@ pnpm evals            # evals golden del asistente (usa fake si falta API key)
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
 - [docs/GUIA_DEL_CODIGO.md](docs/GUIA_DEL_CODIGO.md)
 - [docs/ACTUALIZAR_CV.md](docs/ACTUALIZAR_CV.md)
+- [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)
 - [docs/RECETAS.md](docs/RECETAS.md)
 - [docs/PROGRESS.md](docs/PROGRESS.md)
+- [SECURITY.md](SECURITY.md)

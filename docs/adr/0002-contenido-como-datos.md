@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-23
-- **Autor:** Juan José Jaramillo Mora (con asistencia de Antigravity)
+- **Autor:** Juan José Jaramillo Mora
 
 ## Contexto
 

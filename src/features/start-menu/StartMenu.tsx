@@ -42,6 +42,7 @@ export function StartMenu(): ReactNode {
   const { profile, projects, skills } = usePortfolioContent();
   const open = useSessionStore((s) => s.startMenuOpen);
   const setStartMenuOpen = useSessionStore((s) => s.setStartMenuOpen);
+  const setRecruiterMode = useSessionStore((s) => s.setRecruiterMode);
   const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
   const openApp = useWindowStore((s) => s.openApp);
 
@@ -260,7 +261,12 @@ export function StartMenu(): ReactNode {
             </a>
             <button
               type="button"
-              onClick={() => handleOpenApp('resume', { maximized: true })}
+              onClick={() => {
+                setRecruiterMode(true);
+                window.dispatchEvent(
+                  new CustomEvent('juanjo-os:achievement', { detail: 'recruiter-mode' }),
+                );
+              }}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)]"
             >
               <FileText className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />

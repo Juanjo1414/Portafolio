@@ -165,3 +165,28 @@
     linear-gradient(to bottom, var(--surface-grid) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+@media print {
+  html,
+  body,
+  .cv-scroll-container {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

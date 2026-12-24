@@ -69,9 +69,7 @@ describe('StartMenu', () => {
     expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     await user.click(screen.getByRole('button', { name: /Modo reclutador/i }));
-    const resumeWin = useWindowStore.getState().windows[0];
-    expect(resumeWin?.appId).toBe('resume');
-    expect(resumeWin?.status).toBe('maximized');
+    expect(useSessionStore.getState().recruiterMode).toBe(true);
     expect(useSessionStore.getState().startMenuOpen).toBe(false);
 
     useSessionStore.getState().setStartMenuOpen(true);

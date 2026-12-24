@@ -27,6 +27,8 @@ export interface SessionStoreState {
   phase: SessionPhase;
   /** Indica si el menú de inicio está desplegado. */
   startMenuOpen: boolean;
+  /** Indica si la vista rápida de Modo reclutador (`/cv` integrado) está activa. */
+  recruiterMode: boolean;
   /** Indica si el visitante ya vio o cerró la tarjeta de Bienvenida. */
   welcomeSeen: boolean;
   /** Indica si el recorrido guiado está activo. */
@@ -48,6 +50,8 @@ export interface SessionStoreState {
   setStartMenuOpen: (open: boolean) => void;
   /** Alterna el estado abierto/cerrado del menú de inicio. */
   toggleStartMenu: () => void;
+  /** Activa o desactiva la vista rápida de Modo reclutador. */
+  setRecruiterMode: (active: boolean) => void;
   /** Marca la Bienvenida como vista y la persiste en `KeyValueStorage`. */
   markWelcomeSeen: () => void;
   /** Inicia o reinicia el recorrido guiado desde el paso 0. */
@@ -70,6 +74,7 @@ let sessionStorageAdapter: KeyValueStorage | null = null;
 export const useSessionStore = create<SessionStoreState>((set, get) => ({
   phase: 'desktop',
   startMenuOpen: false,
+  recruiterMode: false,
   welcomeSeen: false,
   tourActive: false,
   tourStep: 0,
@@ -98,6 +103,8 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
   setStartMenuOpen: (open) => set({ startMenuOpen: open }),
 
   toggleStartMenu: () => set((state) => ({ startMenuOpen: !state.startMenuOpen })),
+
+  setRecruiterMode: (active) => set({ recruiterMode: active, startMenuOpen: false }),
 
   markWelcomeSeen: () => {
     set({ welcomeSeen: true });
@@ -132,6 +139,7 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
     set({
       phase: 'desktop',
       startMenuOpen: false,
+      recruiterMode: false,
       welcomeSeen: false,
       tourActive: false,
       tourStep: 0,

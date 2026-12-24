@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 3 — Apps principales
-- **Tarea en curso:** ninguna (Fase 2 recién cerrada)
-- **Siguiente tarea:** F3-T1 · Sobre mí (`src/features/apps/about/`)
+- **Tarea en curso:** F3-T2 · Proyectos
+- **Siguiente tarea:** F3-T2 · App Proyectos (galería, filtros por tecnología, buscador, vista de detalle y apertura por `props.projectSlug`)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fases 0, 1 y 2 completadas al 100 % en `dev/Juanjo`. Empezar `F3-T1` implementando la app real "Sobre mí" en `src/features/apps/about/` (foto, nombre, titular, disponibilidad, resumen, áreas de enfoque con su stack y botones que abren Proyectos, Hoja de vida y Contacto), todo leído desde `usePortfolioContent()` sin datos en código.
+Implementar `F3-T2` (`src/features/apps/projects/`), dividido en componentes pequeños (`ProjectCard.tsx`, `ProjectDetail.tsx`, `index.tsx`) y sus pruebas con factories.
 
 ## Checklist por fase
 
@@ -44,7 +44,7 @@ Fases 0, 1 y 2 completadas al 100 % en `dev/Juanjo`. Empezar `F3-T1` implementan
 - ✅ F2-T7 E2E de ventanas
 
 ### Fase 3 — Apps principales
-- ⬜ F3-T1 Sobre mí
+- ✅ F3-T1 Sobre mí
 - ⬜ F3-T2 Proyectos
 - ⬜ F3-T3 Currículum
 - ⬜ F3-T4 Contacto

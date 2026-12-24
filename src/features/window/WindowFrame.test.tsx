@@ -109,9 +109,9 @@ describe('WindowLayer', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Sobre mí' });
     expect(dialog).toBeInTheDocument();
 
-    // Verifica que el contenido perezoso se montó dentro de Suspense
+    // Verifica que el contenido perezoso de AboutApp se montó dentro de Suspense con datos de factories
     await waitFor(() => {
-      expect(screen.getByText(/En construcción/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 2, name: 'Ada Lovelace' })).toBeInTheDocument();
     });
 
     // Alt+M minimiza la ventana enfocada

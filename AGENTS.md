@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instrucciones para cualquier agente de IA que trabaje en este repositorio (Claude Code, Antigravity u otros).
-**Lee este archivo completo antes de tocar código.** Si algo aquí contradice una petición puntual del usuario, pregunta antes de actuar.
+**Lee este archivo completo antes de tocar código.** Si una petición del usuario contradice las reglas de arquitectura, Git, contenido, asistente o seguridad (secciones 4, 9, 10, 11 y 13), pregunta antes de actuar: son difíciles de revertir o afectan a producción. En lo demás, sigue la petición y avisa qué regla cambia.
 
 ## 1. Qué es este proyecto
 
@@ -156,7 +156,7 @@ Detalle completo en `docs/PLAN_IMPLEMENTACION.md`, sección 3.5. Reglas para cua
 | Componentes | `src/features/**/*.test.tsx` | Vitest + Testing Library |
 | API | `src/app/api/**/*.test.ts` | Vitest con `FakeChatModel` |
 | Flujos completos | `e2e/*.spec.ts` | Playwright (`desktop` y `mobile`) |
-| Accesibilidad | `e2e/a11y.spec.ts` | `@axe-core/playwright` |
+| Accesibilidad | dentro de cada `e2e/*.spec.ts` | `@axe-core/playwright` |
 
 - En pruebas usa `src/test/factories.ts` para crear datos; **no dependas del CV real** (cambia con el tiempo).
 - Selecciona elementos por rol o texto accesible (`getByRole`). Usa `data-testid` solo si no hay alternativa.

@@ -12,7 +12,7 @@ Juan tiene **pocas sesiones semanales** de Claude Code y continúa el trabajo en
 
 ### Al iniciar
 1. Sigue el protocolo de sesión de `AGENTS.md` (sección 2): rama, `docs/PROGRESS.md` y la siguiente tarea.
-2. Resume en 3–5 líneas qué tarea vas a hacer y cómo, y espera confirmación si la tarea toca más de 5 archivos o cambia la arquitectura. Para tareas grandes, usa **plan mode** primero.
+2. Resume brevemente qué tarea vas a hacer y cómo, y continúa. Espera confirmación únicamente en los casos que define `AGENTS.md` (la introducción y la sección 14). Para cambios de arquitectura, usa **plan mode** primero.
 
 ### Durante
 - Prioriza las tareas de **mayor valor estructural** (núcleo, contratos, CI, pruebas). Las tareas repetitivas de UI son buenas candidatas para Antigravity. Si ves que una tarea es más mecánica que de diseño, sugiérelo a Juan.

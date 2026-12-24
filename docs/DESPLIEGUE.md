@@ -1,5 +1,7 @@
 # Despliegue en Cloudflare
 
+Sitio publicado: <https://juanjo.somospits.com.co>
+
 JuanjoOS corre en **Cloudflare Workers** mediante [OpenNext](https://opennext.js.org/cloudflare). La decisión está en el [ADR 0005](adr/0005-cloudflare-workers.md).
 
 - Cada cambio en `main` se publica solo, con [`deploy.yml`](../.github/workflows/deploy.yml).
@@ -19,7 +21,7 @@ En **Settings → Secrets and variables → Actions**, o desde la terminal (el v
 ```powershell
 gh secret set CLOUDFLARE_API_TOKEN --env production
 gh secret set CLOUDFLARE_ACCOUNT_ID --env production
-gh variable set SITE_URL --body "https://juanjo-os.<tu-subdominio>.workers.dev"
+gh variable set SITE_URL --body "https://juanjo.somospits.com.co"
 ```
 
 Mientras `SITE_URL` no exista, el despliegue se omite sin marcar error.
@@ -60,6 +62,16 @@ pnpm exec wrangler deployments list
 pnpm exec wrangler rollback
 ```
 
-## Dominio propio
+## Publicar desde este computador
 
-Agrégalo en **Workers & Pages → juanjo-os → Settings → Domains & Routes** y cambia la variable `SITE_URL`. De ella salen las direcciones canónicas, el mapa del sitio y la imagen para compartir.
+Mientras no existan los secretos de GitHub, el sitio se publica a mano. Comprueba antes la cuenta con `pnpm exec wrangler whoami`; debe ser la que administra el dominio.
+
+```powershell
+$env:NEXT_PUBLIC_SITE_URL = "https://juanjo.somospits.com.co"
+pnpm cf:build
+pnpm cf:deploy
+```
+
+## Cambiar el dominio
+
+La dirección está en `routes`, dentro de [`wrangler.jsonc`](../wrangler.jsonc). El dominio debe estar en la misma cuenta de Cloudflare. Al cambiarla, actualiza también la variable `SITE_URL`: de ella salen las direcciones canónicas, el mapa del sitio y la imagen para compartir.

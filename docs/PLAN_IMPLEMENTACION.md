@@ -636,9 +636,9 @@ main  ◄───────────────────────�
 
 - Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `perf`, `build`, `ci`, `chore`, y `content` (cambios del CV).
 - Alcances sugeridos: `core`, `wm` (gestor de ventanas), `desktop`, `taskbar`, `start-menu`, `mobile`, `about`, `resume`, `projects`, `contact`, `assistant`, `terminal`, `settings`, `content`, `ci`, `deps`.
-- Ejemplos: `feat(wm): add maximize on title bar double click`, `content: add BrushyAI project`, `fix(mobile): close app on browser back`.
+- Ejemplos: `feat(wm): maximiza con doble clic en la barra de título`, `content: agrega el proyecto BrushyAI`, `fix(mobile): cierra la app al volver atrás en el navegador`.
 
-Los mensajes van en **inglés**, como es habitual en repos públicos. La documentación y el contenido van en español.
+La descripción de cada commit y los Pull Requests van en **español**, igual que la documentación y el contenido. El tipo y el alcance se quedan en inglés.
 
 ### 11.4 Hooks locales (Husky)
 - **pre-commit:** lint-staged (ESLint `--fix` y Prettier sobre los archivos en *stage*), más `content:validate` si cambió `content/`.

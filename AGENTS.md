@@ -115,7 +115,7 @@ Si tocaste UI, rutas o flujos: además `pnpm build` y `pnpm test:e2e`.
 - **TypeScript `strict`**. Tipa los retornos de funciones públicas. Prefiere `type` para datos y `interface` para contratos implementables.
 - Los tipos del contenido se **infieren de Zod** (`z.infer<typeof ProjectSchema>`). No dupliques tipos a mano.
 - **Nombres:** archivos en `kebab-case.ts`, componentes React en `PascalCase.tsx`, hooks como `useAlgo.ts`, constantes en `UPPER_SNAKE_CASE`.
-- Código, identificadores y commits en **inglés**. Contenido, UI (vía i18n) y documentación en **español**.
+- Código e identificadores en **inglés**. Comentarios, commits, Pull Requests (título, descripción y respuestas), contenido, UI (vía i18n) y documentación en **español**.
 - Componentes funcionales. Si un componente pasa de unas 150 líneas, divídelo.
 - Estilos con Tailwind y tokens (`var(--accent)`, etc.). Nada de colores sueltos fuera de los tokens.
 - Sin dependencias nuevas sin justificarlas en el commit o en un ADR. Prefiere la plataforma (Pointer Events, `Intl`, `matchMedia`) antes que una librería.
@@ -171,10 +171,10 @@ Detalle completo en `docs/PLAN_IMPLEMENTACION.md`, sección 3.5. Reglas para cua
 - **`main` es producción.** Solo recibe cambios por **Pull Request desde `dev/Juanjo`** con todos los checks en verde. Ningún agente hace commit, push ni merge en `main`, ni aprueba o fusiona PRs, salvo que Juan lo pida explícitamente en la sesión.
 - **Prohibido:** `git push --force` (a cualquier rama compartida), `git reset --hard` sobre trabajo sin respaldo, reescribir historial ya subido, `--no-verify`.
 - El PR `dev/Juanjo → main` se fusiona con **merge commit** (no squash). Después: `git checkout dev/Juanjo && git pull origin main`.
-- **Conventional Commits** en inglés: `tipo(alcance): descripción en imperativo`.
+- **Conventional Commits** con la descripción en español: `tipo(alcance): descripción en imperativo`. El tipo y el alcance se quedan en inglés porque los valida commitlint. Los títulos de los PR siguen el mismo formato.
   - Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `perf`, `build`, `ci`, `chore`, `content`.
   - Alcances: `core`, `wm`, `desktop`, `taskbar`, `start-menu`, `mobile`, `about`, `resume`, `projects`, `contact`, `assistant`, `terminal`, `settings`, `achievements`, `content`, `ci`, `deps`, `docs`.
-  - Ejemplos: `feat(wm): clamp windows to viewport on resize` · `content: update BrushyAI description` · `test(assistant): cover rate limit response`.
+  - Ejemplos: `feat(wm): ajusta las ventanas al cambiar el tamaño de la pantalla` · `content: actualiza la descripción de BrushyAI` · `test(assistant): cubre la respuesta al llegar al límite`.
 - Commits pequeños y atómicos: un commit = un cambio con sentido que deja el repo en verde.
 
 ## 10. Contenido y CV

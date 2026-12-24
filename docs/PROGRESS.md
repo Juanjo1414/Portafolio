@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 3 — Apps principales
-- **Tarea en curso:** F3-T4 · Contacto
-- **Siguiente tarea:** F3-T4 · App Contacto (copia de correo con feedback accesible, `mailto:`, LinkedIn, GitHub) y `F3-T5` (E2E flujo 4 + verificación cero texto quemado)
+- **Tarea en curso:** F3-T5 · E2E de apps y descarga del CV
+- **Siguiente tarea:** F3-T5 · Pruebas E2E del flujo 4 (descarga de PDF válido) y verificación de cero texto del CV quemado en `src/`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F3-T4` (`src/features/apps/contact/`) con pruebas y `F3-T5` (`e2e/apps.spec.ts` cubriendo descarga real del PDF y flujo completo de apps + grep cero hardcoded CV en `src/`).
+Crear `e2e/apps.spec.ts` verificando las 4 apps reales y la descarga de un PDF válido (flujo 4), comprobar con búsqueda en `src/` que no hay nombres de proyectos escritos a mano, y cerrar la Fase 3.
 
 ## Checklist por fase
 
@@ -47,7 +47,7 @@ Implementar `F3-T4` (`src/features/apps/contact/`) con pruebas y `F3-T5` (`e2e/a
 - ✅ F3-T1 Sobre mí
 - ✅ F3-T2 Proyectos
 - ✅ F3-T3 Currículum
-- ⬜ F3-T4 Contacto
+- ✅ F3-T4 Contacto
 - ⬜ F3-T5 Pruebas de apps y E2E de descarga del CV
 
 ### Fase 4 — Experiencia de SO

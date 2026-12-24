@@ -34,12 +34,15 @@ const monoFont = JetBrains_Mono({
   display: 'swap',
 });
 
+/** Título de la pestaña: primero el nombre, que es lo que se alcanza a leer. */
+const SITE_TITLE = `${SITE_CONFIG.authorName} | ${SITE_CONFIG.tagline} · ${SITE_CONFIG.osName}`;
+
 /**
  * Metadatos SEO y sociales base del documento HTML generados desde la configuración central.
  */
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_CONFIG.osName} · ${SITE_CONFIG.authorName}`,
+    default: SITE_TITLE,
     template: `%s · ${SITE_CONFIG.osName}`,
   },
   description: SITE_CONFIG.description,
@@ -49,12 +52,12 @@ export const metadata: Metadata = {
     locale: 'es_CO',
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.osName,
-    title: `${SITE_CONFIG.osName} · ${SITE_CONFIG.authorName}`,
+    title: SITE_TITLE,
     description: SITE_CONFIG.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_CONFIG.osName} · ${SITE_CONFIG.authorName}`,
+    title: SITE_TITLE,
     description: SITE_CONFIG.description,
   },
 };

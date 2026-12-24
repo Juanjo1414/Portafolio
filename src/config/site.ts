@@ -18,6 +18,8 @@ export interface SiteConfig {
   readonly version: string;
   /** Nombre del autor para títulos y metadatos base. */
   readonly authorName: string;
+  /** Temas principales, en pocas palabras, para el título de la pestaña. */
+  readonly tagline: string;
   /** Descripción corta por defecto para buscadores y redes sociales. */
   readonly description: string;
   /** URL pública canónica del sitio. */
@@ -33,8 +35,9 @@ export const SITE_CONFIG: SiteConfig = {
   osName: 'JuanjoOS',
   version: '0.1.0',
   authorName: 'Juan José Jaramillo Mora',
+  tagline: 'IA, datos y nube',
   description:
-    'Portafolio interactivo de Juan José Jaramillo Mora — Ingeniería de Sistemas y Computación, programación, datos, DevOps, nube e inteligencia artificial.',
+    'Portafolio de Juan José Jaramillo Mora, estudiante de Ingeniería de Sistemas y Computación en Medellín: proyectos de inteligencia artificial, datos, nube y desarrollo full-stack, con su hoja de vida.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   defaultLocale: 'es',
 };

@@ -47,7 +47,7 @@ export function buildKnowledgeBase(content: PortfolioContent): string {
   }
 
   lines.push(
-    `- Idiomas: ${profile.languages.map((lang) => `${resolveLocalized(lang.name, 'es')} (${lang.level})`).join(', ')}`,
+    `- Idiomas: ${profile.languages.map((lang) => `${resolveLocalized(lang.name, 'es')} (${resolveLocalized(lang.level, 'es')})`).join(', ')}`,
   );
 
   if (profile.focusAreas.length > 0) {
@@ -78,7 +78,7 @@ export function buildKnowledgeBase(content: PortfolioContent): string {
 
   lines.push('', '# Habilidades técnicas');
   for (const group of skillGroups) {
-    const items = group.items.map((skill) => skill.name).join(', ');
+    const items = group.items.map((skill) => resolveLocalized(skill.name, 'es')).join(', ');
     lines.push(`- ${resolveLocalized(group.name, 'es')}: ${items}`);
   }
 
@@ -96,7 +96,9 @@ export function buildKnowledgeBase(content: PortfolioContent): string {
     lines.push('', '# Certificaciones');
     for (const cert of content.certifications) {
       const summary = cert.summary ? `: ${resolveLocalized(cert.summary, 'es')}` : '';
-      lines.push(`- ${cert.title} — ${cert.issuer}${cert.date ? ` (${cert.date})` : ''}${summary}`);
+      lines.push(
+        `- ${resolveLocalized(cert.title, 'es')} — ${resolveLocalized(cert.issuer, 'es')}${cert.date ? ` (${cert.date})` : ''}${summary}`,
+      );
     }
   }
 

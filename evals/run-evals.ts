@@ -11,9 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ChatService } from '../src/core/chat/chat-service';
 import { parseAssistantActions } from '../src/core/chat/system-prompt';
-import { AnthropicChatModel } from '../src/infrastructure/chat/anthropic-chat-model';
+import { createChatModel } from '../src/infrastructure/chat/factory';
 import { FakeChatModel } from '../src/infrastructure/chat/fake-chat-model';
-import { JsonContentRepository } from '../src/infrastructure/content/json-content-repository';
+import { contentRepository } from '../src/infrastructure/content/json-content-repository';
 import { MemoryRateLimiter } from '../src/infrastructure/rate-limit/memory-rate-limiter';
 
 interface GoldenCase {
@@ -26,15 +26,9 @@ interface GoldenCase {
 async function run(): Promise<void> {
   const goldenPath = path.join(process.cwd(), 'evals', 'chat-golden.json');
   const cases = JSON.parse(fs.readFileSync(goldenPath, 'utf-8')) as GoldenCase[];
-  const content = new JsonContentRepository().getAll();
+  const content = contentRepository.getAll();
 
-  const useFake = process.env.CHAT_PROVIDER === 'fake' || !process.env.ANTHROPIC_API_KEY;
-  const model = useFake
-    ? new FakeChatModel()
-    : new AnthropicChatModel({
-        apiKey: process.env.ANTHROPIC_API_KEY as string,
-        model: process.env.ANTHROPIC_MODEL,
-      });
+  const model = createChatModel();
 
   const service = new ChatService({
     model,
@@ -72,7 +66,7 @@ async function run(): Promise<void> {
   }
 
   process.stdout.write(
-    `\nResultado evals (${useFake ? 'fake' : 'anthropic'}): ${passed}/${cases.length}\n`,
+    `\nResultado evals (${model instanceof FakeChatModel ? 'fake' : 'anthropic'}): ${passed}/${cases.length}\n`,
   );
   if (passed < cases.length) {
     process.exitCode = 1;

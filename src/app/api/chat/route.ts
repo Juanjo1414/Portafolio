@@ -1,104 +1,113 @@
 /**
  * Route Handler `POST /api/chat` con respuestas en streaming.
  *
- * Actúa como *composition root* en el servidor: carga el contenido oficial con
- * `JsonContentRepository`, construye el `ChatService` mediante `createChatService`
- * y traduce los errores controlados de dominio a códigos HTTP claros (`400`,
- * `429`, `500`). Nunca expone claves ni trazas internas.
+ * Actúa como *composition root* en el servidor: carga el contenido oficial,
+ * construye el `ChatService` y traduce los errores controlados a códigos HTTP
+ * claros. Nunca expone claves ni trazas internas.
  */
 
 import { ChatServiceError } from '@/core/chat/chat-service';
 import { createChatService } from '@/infrastructure/chat/factory';
-import { JsonContentRepository } from '@/infrastructure/content/json-content-repository';
+import { contentRepository } from '@/infrastructure/content/json-content-repository';
+import { getClientIp, readJsonBody, RequestGuardError } from '@/infrastructure/http/request-guards';
+
+/** Tiempo máximo para generar una respuesta completa. */
+const RESPONSE_TIMEOUT_MS = 30_000;
+
+const INTERRUPTED_MESSAGE =
+  '\n\nNo pude completar la respuesta en este momento. Puedes intentar de nuevo o escribirle a Juan.';
+
+const UNAVAILABLE_MESSAGE =
+  'El asistente no está disponible ahora mismo. Puedes consultar la Hoja de vida o la sección de Contacto.';
 
 /**
- * Extrae una IP razonable del encabezado `x-forwarded-for` para rate limiting.
+ * Convierte los fragmentos del modelo en el cuerpo de la respuesta HTTP.
  *
- * @param request  Petición HTTP entrante.
- * @returns Primera dirección IP encontrada o `'local'` si no existe cabecera.
+ * @param chunks    Fragmentos de texto del modelo.
+ * @param onCancel  Se llama si la persona cierra la conexión antes de terminar.
+ * @returns Flujo de bytes listo para `Response`.
  */
-function extractClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) return first;
+function toByteStream(
+  chunks: AsyncIterable<string>,
+  onCancel: () => void,
+): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  let cancelled = false;
+
+  return new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        for await (const chunk of chunks) {
+          if (cancelled) return;
+          controller.enqueue(encoder.encode(chunk));
+        }
+      } catch (error) {
+        if (cancelled) return;
+        console.error('La respuesta del asistente se interrumpió', error);
+        controller.enqueue(encoder.encode(INTERRUPTED_MESSAGE));
+      }
+      if (!cancelled) controller.close();
+    },
+    cancel() {
+      cancelled = true;
+      onCancel();
+    },
+  });
+}
+
+/**
+ * Traduce un error a una respuesta JSON con un mensaje seguro.
+ *
+ * @param error  Error capturado al atender la petición.
+ * @returns Respuesta `400`, `403`, `413`, `429` o `500`.
+ */
+function toErrorResponse(error: unknown): Response {
+  if (error instanceof RequestGuardError) {
+    return Response.json({ error: error.message }, { status: error.status });
   }
-  return request.headers.get('x-real-ip')?.trim() || 'local';
+  if (error instanceof ChatServiceError && error.code === 'VALIDATION_ERROR') {
+    return Response.json({ error: error.message }, { status: 400 });
+  }
+  if (
+    error instanceof ChatServiceError &&
+    (error.code === 'RATE_LIMITED' || error.code === 'DAILY_LIMIT_REACHED')
+  ) {
+    const headers = error.retryAfterSeconds
+      ? { 'retry-after': String(error.retryAfterSeconds) }
+      : undefined;
+    return Response.json({ error: error.message }, { status: 429, headers });
+  }
+
+  console.error('El asistente no pudo responder', error);
+  return Response.json({ error: UNAVAILABLE_MESSAGE }, { status: 500 });
 }
 
 /**
  * Maneja una consulta al asistente IA devolviendo texto plano en streaming.
  *
  * @param request  Petición POST con `{ messages: ChatMessage[] }`.
- * @returns Respuesta en streaming (`200`) o JSON de error (`400`, `429`, `500`).
+ * @returns Respuesta en streaming (`200`) o JSON de error.
  */
 export async function POST(request: Request): Promise<Response> {
-  let body: unknown;
   try {
-    body = await request.json();
-  } catch {
-    return Response.json(
-      { error: 'El cuerpo de la petición debe ser JSON válido.' },
-      { status: 400 },
-    );
-  }
+    const body = await readJsonBody(request);
+    const service = createChatService(contentRepository.getAll());
+    const disconnected = new AbortController();
+    const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(RESPONSE_TIMEOUT_MS)]);
+    const chunks = await service.handleMessage(body, getClientIp(request), undefined, signal);
 
-  try {
-    const content = new JsonContentRepository().getAll();
-    const service = createChatService(content);
-    const streamIterable = await service.handleMessage(body, extractClientIp(request));
-
-    const encoder = new TextEncoder();
-    const readable = new ReadableStream<Uint8Array>({
-      async start(controller) {
-        try {
-          for await (const chunk of streamIterable) {
-            controller.enqueue(encoder.encode(chunk));
-          }
-          controller.close();
-        } catch {
-          controller.enqueue(
-            encoder.encode(
-              '\n\nNo pude completar la respuesta en este momento. Puedes intentar de nuevo o escribirle a Juan.',
-            ),
-          );
-          controller.close();
-        }
-      },
-    });
-
-    return new Response(readable, {
-      status: 200,
-      headers: {
-        'content-type': 'text/plain; charset=utf-8',
-        'cache-control': 'no-store',
-        'x-content-type-options': 'nosniff',
-      },
-    });
-  } catch (error) {
-    if (error instanceof ChatServiceError) {
-      if (error.code === 'VALIDATION_ERROR') {
-        return Response.json({ error: error.message }, { status: 400 });
-      }
-      if (error.code === 'RATE_LIMITED' || error.code === 'DAILY_LIMIT_REACHED') {
-        return Response.json(
-          { error: error.message },
-          {
-            status: 429,
-            headers: error.retryAfterSeconds
-              ? { 'retry-after': String(error.retryAfterSeconds) }
-              : undefined,
-          },
-        );
-      }
-    }
-
-    return Response.json(
+    return new Response(
+      toByteStream(chunks, () => disconnected.abort()),
       {
-        error:
-          'El asistente no está disponible ahora mismo. Puedes consultar la Hoja de vida o la sección de Contacto.',
+        status: 200,
+        headers: {
+          'content-type': 'text/plain; charset=utf-8',
+          'cache-control': 'no-store',
+          'x-content-type-options': 'nosniff',
+        },
       },
-      { status: 500 },
     );
+  } catch (error) {
+    return toErrorResponse(error);
   }
 }

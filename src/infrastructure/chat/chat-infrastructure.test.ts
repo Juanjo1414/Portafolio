@@ -1,12 +1,10 @@
 /**
- * Pruebas unitarias de `FakeChatModel`, `AnthropicChatModel`, `MemoryRateLimiter`
- * y `UpstashRateLimiter`.
+ * Pruebas unitarias de los modelos de chat y de la configuración de sus límites.
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MemoryRateLimiter } from '@/infrastructure/rate-limit/memory-rate-limiter';
-import { UpstashRateLimiter } from '@/infrastructure/rate-limit/upstash-rate-limiter';
 import { AnthropicChatModel } from './anthropic-chat-model';
+import { parseDailyLimit } from './factory';
 import { FakeChatModel } from './fake-chat-model';
 
 async function readAll(stream: AsyncIterable<string>): Promise<string> {
@@ -41,7 +39,7 @@ describe('Infraestructura del asistente IA', () => {
         maxTokens: 200,
       }),
     );
-    expect(actionReply).toContain('[[OPEN_APP:projects:ascua-pits]]');
+    expect(actionReply).toContain('[[OPEN_APP:projects:ascua]]');
   });
 
   it('AnthropicChatModel procesa correctamente eventos SSE de streaming', async () => {
@@ -74,28 +72,32 @@ describe('Infraestructura del asistente IA', () => {
     expect(output).toBe('Hola Juanjo');
   });
 
-  it('MemoryRateLimiter bloquea cuando se supera la cuota dentro de la ventana', async () => {
-    const limiter = new MemoryRateLimiter({ maxRequests: 2, windowMs: 60_000 });
-    expect((await limiter.limit('ip:1')).allowed).toBe(true);
-    expect((await limiter.limit('ip:1')).allowed).toBe(true);
-    const blocked = await limiter.limit('ip:1');
-    expect(blocked.allowed).toBe(false);
-    expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
-  });
+  it('AnthropicChatModel apaga el razonamiento y respeta la señal de cancelación', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response('data: [DONE]\n', { status: 200 }));
+    const { signal } = new AbortController();
 
-  it('UpstashRateLimiter interpreta el conteo del pipeline REST', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
-      new Response(JSON.stringify([{ result: 16 }, { result: 1 }]), { status: 200 }),
+    await readAll(
+      new AnthropicChatModel({ apiKey: 'test-key', model: '' }).stream({
+        system: 'sys',
+        messages: [{ role: 'user', content: 'hola' }],
+        maxTokens: 100,
+        signal,
+      }),
     );
 
-    const limiter = new UpstashRateLimiter({
-      url: 'https://redis.example.test',
-      token: 'secret',
-      maxRequests: 15,
-      windowSeconds: 600,
+    const init = fetchMock.mock.calls[0]?.[1];
+    expect(init?.signal).toBe(signal);
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      model: 'claude-haiku-5-5',
+      thinking: { type: 'disabled' },
     });
+  });
 
-    const result = await limiter.limit('ip:2');
-    expect(result).toEqual({ allowed: false, retryAfterSeconds: 600 });
+  it('usa el tope diario por defecto si la variable está vacía o mal escrita', () => {
+    expect(parseDailyLimit(undefined)).toBe(200);
+    expect(parseDailyLimit('doscientos')).toBe(200);
+    expect(parseDailyLimit('50')).toBe(50);
   });
 });

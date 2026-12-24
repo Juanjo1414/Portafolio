@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { makePortfolioContent } from '@/test/factories';
 import type { ChatModel } from './chat-model';
 import { ChatService, ChatServiceError } from './chat-service';
-import type { RateLimiter } from './rate-limiter';
+import type { RateLimiter } from '@/core/rate-limit/rate-limiter';
 import { MAX_CHAT_HISTORY, MAX_CHAT_MESSAGE_LENGTH } from './validation';
 
 function makeFakeModel(chunks: string[], shouldThrow = false): ChatModel {
@@ -121,6 +121,23 @@ describe('ChatService', () => {
   it('traduce fallos del modelo a MODEL_ERROR sin filtrar detalles internos', async () => {
     const service = new ChatService({
       model: makeFakeModel([], true),
+      ipLimiter: makeLimiter(true),
+      dailyLimiter: makeLimiter(true),
+      content: makePortfolioContent(),
+    });
+
+    await expect(
+      service.handleMessage({ messages: [{ role: 'user', content: 'hola' }] }, '10.0.0.2'),
+    ).rejects.toMatchObject({ code: 'MODEL_ERROR' });
+  });
+
+  it('detecta un fallo que ocurre al empezar a generar, antes de responder', async () => {
+    const service = new ChatService({
+      model: {
+        async *stream() {
+          throw new Error('401');
+        },
+      },
       ipLimiter: makeLimiter(true),
       dailyLimiter: makeLimiter(true),
       content: makePortfolioContent(),

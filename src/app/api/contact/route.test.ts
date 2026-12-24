@@ -8,7 +8,7 @@ import { POST } from './route';
 function makeRequest(body: unknown, ip = '203.0.113.5'): Request {
   return new Request('http://localhost:3000/api/contact', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
+    headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip },
     body: JSON.stringify(body),
   });
 }

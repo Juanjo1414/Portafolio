@@ -16,6 +16,8 @@ export interface ChatModelStreamInput {
   messages: ChatMessage[];
   /** Tope estricto de tokens generados por respuesta. */
   maxTokens: number;
+  /** Señal para detener la generación si se agota el tiempo o la persona se va. */
+  signal?: AbortSignal;
 }
 
 /** Contrato que debe cumplir cualquier proveedor de chat en streaming. */

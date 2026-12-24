@@ -10,12 +10,13 @@ import type { ChatModel, ChatModelStreamInput } from '@/core/chat/chat-model';
 
 const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
+const DEFAULT_MODEL = 'claude-haiku-5-5';
 
 /** Opciones de configuración de `AnthropicChatModel`. */
 export interface AnthropicChatModelOptions {
   /** Clave privada `ANTHROPIC_API_KEY` leída solo en el servidor. */
   apiKey: string;
-  /** Identificador del modelo (ej. `claude-haiku-4-5-20251001`). */
+  /** Identificador del modelo (ej. `claude-haiku-5-5`). */
   model?: string;
 }
 
@@ -33,7 +34,7 @@ export class AnthropicChatModel implements ChatModel {
    */
   public constructor(options: AnthropicChatModelOptions) {
     this.apiKey = options.apiKey;
-    this.model = options.model ?? 'claude-haiku-4-5-20251001';
+    this.model = options.model || DEFAULT_MODEL;
   }
 
   /**
@@ -49,6 +50,7 @@ export class AnthropicChatModel implements ChatModel {
     return (async function* () {
       const response = await fetch(ANTHROPIC_MESSAGES_URL, {
         method: 'POST',
+        signal: input.signal,
         headers: {
           'content-type': 'application/json',
           'x-api-key': apiKey,
@@ -58,6 +60,8 @@ export class AnthropicChatModel implements ChatModel {
           model,
           max_tokens: input.maxTokens,
           stream: true,
+          // Sin esto el modelo razona antes de contestar y gasta ahí el tope de tokens.
+          thinking: { type: 'disabled' },
           system: input.system,
           messages: input.messages.map((msg) => ({
             role: msg.role,

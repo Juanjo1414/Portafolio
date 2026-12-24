@@ -18,7 +18,7 @@ describe('System prompt y acciones del asistente', () => {
 
   it('extrae etiquetas OPEN_APP válidas y descarta aplicaciones no permitidas', () => {
     const parsed = parseAssistantActions(
-      'Claro, aquí tienes el proyecto. [[OPEN_APP:projects:ascua-pits]] [[OPEN_APP:evil-shell]]',
+      'Claro, aquí tienes el proyecto. [[OPEN_APP:projects:ascua]] [[OPEN_APP:evil-shell]]',
     );
 
     expect(parsed.cleanText).toBe('Claro, aquí tienes el proyecto.');
@@ -26,7 +26,7 @@ describe('System prompt y acciones del asistente', () => {
       {
         type: 'open_app',
         appId: 'projects',
-        props: { projectSlug: 'ascua-pits' },
+        props: { projectSlug: 'ascua' },
       },
     ]);
   });

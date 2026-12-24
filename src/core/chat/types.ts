@@ -31,6 +31,6 @@ export interface AssistantAction {
   type: 'open_app';
   /** Identificador de app validado contra el registro. */
   appId: AppId;
-  /** Parámetros opcionales (por ejemplo `{ projectSlug: 'ascua-pits' }`). */
+  /** Parámetros opcionales (por ejemplo `{ projectSlug: 'ascua' }`). */
   props?: Record<string, unknown>;
 }

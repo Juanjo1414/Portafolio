@@ -15,7 +15,7 @@ function makeRequest(body: unknown, ip = '198.51.100.10'): Request {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'x-forwarded-for': ip,
+      'cf-connecting-ip': ip,
     },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });

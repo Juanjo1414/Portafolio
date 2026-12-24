@@ -1,27 +1,20 @@
 /**
  * Pruebas de integración de `JsonContentRepository`.
  *
- * Usa un directorio temporal aislado para no depender del CV real, validando
+ * Usa un juego de archivos en memoria para no depender del CV real, validando
  * tanto la carga correcta (con caché) como los mensajes de error claros cuando
  * falta un archivo o falla una regla Zod.
  */
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ContentValidationError, JsonContentRepository } from './json-content-repository';
 
-function writeJson(dir: string, name: string, data: unknown): void {
-  fs.writeFileSync(path.join(dir, name), JSON.stringify(data, null, 2), 'utf8');
-}
-
 describe('JsonContentRepository', () => {
-  let tempDir: string;
+  let files: Record<string, unknown>;
 
   beforeEach(() => {
-    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'juanjo-os-content-'));
-    writeJson(tempDir, 'profile.json', {
+    files = {};
+    files['profile.json'] = {
       fullName: 'Juan José Jaramillo Mora',
       shortName: 'Juanjo',
       headline: { es: 'Ingeniería de Sistemas' },
@@ -34,9 +27,9 @@ describe('JsonContentRepository', () => {
         github: 'https://github.com/Juanjo1414',
         linkedin: 'https://www.linkedin.com/in/example',
       },
-      languages: [{ name: { es: 'Español' }, level: 'Nativo' }],
-    });
-    writeJson(tempDir, 'projects.json', {
+      languages: [{ name: { es: 'Español' }, level: { es: 'Nativo' } }],
+    };
+    files['projects.json'] = {
       items: [
         {
           slug: 'demo-app',
@@ -50,10 +43,10 @@ describe('JsonContentRepository', () => {
           startDate: '2025-05',
         },
       ],
-    });
-    writeJson(tempDir, 'experience.json', { items: [] });
-    writeJson(tempDir, 'education.json', { items: [] });
-    writeJson(tempDir, 'skills.json', {
+    };
+    files['experience.json'] = { items: [] };
+    files['education.json'] = { items: [] };
+    files['skills.json'] = {
       items: [
         {
           id: 'core',
@@ -61,9 +54,9 @@ describe('JsonContentRepository', () => {
           items: [{ name: 'TypeScript', level: 'avanzado', featured: true }],
         },
       ],
-    });
-    writeJson(tempDir, 'certifications.json', { items: [] });
-    writeJson(tempDir, 'site-guide.json', {
+    };
+    files['certifications.json'] = { items: [] };
+    files['site-guide.json'] = {
       items: [
         {
           id: 'como-usar',
@@ -72,15 +65,11 @@ describe('JsonContentRepository', () => {
           answer: { es: 'Haz clic en cualquier ícono.' },
         },
       ],
-    });
-  });
-
-  afterEach(() => {
-    fs.rmSync(tempDir, { recursive: true, force: true });
+    };
   });
 
   it('carga, valida y memoriza todos los archivos de contenido', () => {
-    const repo = new JsonContentRepository(tempDir);
+    const repo = new JsonContentRepository(files);
 
     const first = repo.getAll();
     const second = repo.getAll();
@@ -96,20 +85,20 @@ describe('JsonContentRepository', () => {
   });
 
   it('lanza ContentValidationError indicando el archivo y el campo cuando un dato es inválido', () => {
-    writeJson(tempDir, 'profile.json', {
+    files['profile.json'] = {
       fullName: 'Juan',
       email: 'correo-malo',
-    });
+    };
 
-    const repo = new JsonContentRepository(tempDir);
+    const repo = new JsonContentRepository(files);
 
     expect(() => repo.getProfile()).toThrow(ContentValidationError);
     expect(() => repo.getProfile()).toThrow(/content\/profile\.json/);
   });
 
   it('lanza ContentValidationError claro cuando falta un archivo obligatorio', () => {
-    fs.unlinkSync(path.join(tempDir, 'projects.json'));
-    const repo = new JsonContentRepository(tempDir);
+    delete files['projects.json'];
+    const repo = new JsonContentRepository(files);
 
     expect(() => repo.getProjects()).toThrow(/content\/projects\.json.*no existe/);
   });

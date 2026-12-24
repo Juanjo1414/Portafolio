@@ -34,11 +34,11 @@ function buildFakeReply(rawQuestion: string): string {
   }
 
   if (q.includes('muestrame ascua') || (q.includes('abre') && q.includes('ascua'))) {
-    return 'Claro, te abro el proyecto **Ascua / PITS** para que revises sus detalles, stack y objetivos. [[OPEN_APP:projects:ascua-pits]]';
+    return 'Claro, te abro el proyecto **Ascua** para que revises sus detalles, stack y objetivos. [[OPEN_APP:projects:ascua]]';
   }
 
   if (q.includes('proyecto')) {
-    return 'Juan ha trabajado en proyectos de **IA aplicada, software, datos y automatización**, incluyendo **Ascua / PITS**, menús 3D/AR y herramientas agénticas. Puedes explorarlos todos en la app **Proyectos**.';
+    return 'Juan ha trabajado en proyectos de **IA aplicada, software, datos y automatización**, incluyendo **Ascua**, menús 3D/AR y herramientas agénticas. Puedes explorarlos todos en la app **Proyectos**.';
   }
 
   if (q.includes('stack') || q.includes('tecnolog') || q.includes('habilidad')) {

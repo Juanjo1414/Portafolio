@@ -21,10 +21,11 @@ playwright-report/
 test-results/
 blob-report/
 playwright/.cache/
-.lighthouseci/
 
-# Archivos de Vercel locales
-.vercel/
+# Archivos de Cloudflare (build, estado local y secretos)
+.open-next/
+.wrangler/
+.dev.vars*
 
 # Logs y temporales
 *.log

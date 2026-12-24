@@ -1,15 +1,17 @@
 # `src/infrastructure/` — Implementaciones concretas de infraestructura
 
-Implementa las interfaces definidas en `src/core/` conectándolas con el mundo exterior (sistema de archivos/JSON, `localStorage`, SDK de Anthropic, Upstash Redis o _fakes_ deterministas para pruebas).
+Implementa las interfaces definidas en `src/core/` conectándolas con el mundo exterior (JSON, `localStorage`, SDK de Anthropic, Upstash Redis o _fakes_ deterministas para pruebas).
 
 Solo el _composition root_ (`src/app/`) elige qué implementación concreta se inyecta en cada entorno.
 
-## Módulos planificados
+## Módulos
 
-- `content/` — `JsonContentRepository` que lee y valida los archivos de `content/`.
+- `content/` — `JsonContentRepository` que valida los archivos de `content/`, incluidos en el build.
 - `storage/` — `BrowserStorage` (`localStorage`) y `MemoryStorage` (pruebas y SSR).
 - `chat/` — `AnthropicChatModel` y `FakeChatModel`.
-- `rate-limit/` — `UpstashRateLimiter` y `MemoryRateLimiter`.
+- `rate-limit/` — `DurableObjectRateLimiter` (Cloudflare), `MemoryRateLimiter` (local y pruebas) y la fábrica que elige.
+- `http/` — Protecciones comunes de la API: IP real, tamaño máximo y origen de la petición.
+- `contact/` — Envío del formulario de contacto con Resend.
 
 ## Por dónde empezar
 

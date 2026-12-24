@@ -1,17 +1,22 @@
 /**
  * Implementación concreta de `ContentRepository` respaldada por archivos JSON.
  *
- * Lee los archivos de `content/*.json` desde disco (en el servidor o en scripts
- * de build), los valida con los esquemas Zod de `src/core/content/schemas.ts` y
- * memoriza el resultado para no repetir lecturas ni validaciones innecesarias.
+ * Los archivos de `content/*.json` se importan, así que viajan dentro del build:
+ * en Cloudflare Workers no hay disco del cual leerlos. Se validan con los
+ * esquemas Zod de `src/core/content/schemas.ts` y el resultado se memoriza.
  *
- * Si algún archivo contiene JSON mal formado o no cumple su esquema, lanza un
- * error descriptivo indicando exactamente el archivo y el campo afectado.
+ * Si algún archivo no cumple su esquema, lanza un error que indica el archivo y
+ * el campo afectado.
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
 import type { z } from 'zod';
+import certifications from '@content/certifications.json';
+import education from '@content/education.json';
+import experience from '@content/experience.json';
+import profile from '@content/profile.json';
+import projects from '@content/projects.json';
+import siteGuide from '@content/site-guide.json';
+import skills from '@content/skills.json';
 import type { ContentRepository } from '@/core/content/content-repository';
 import {
   CertificationsFileSchema,
@@ -33,9 +38,21 @@ import type {
   SkillGroup,
 } from '@/core/content/types';
 
+/** Contenido sin validar, indexado por nombre de archivo. */
+export type RawContentFiles = Readonly<Record<string, unknown>>;
+
+const BUNDLED_FILES: RawContentFiles = {
+  'profile.json': profile,
+  'projects.json': projects,
+  'experience.json': experience,
+  'education.json': education,
+  'skills.json': skills,
+  'certifications.json': certifications,
+  'site-guide.json': siteGuide,
+};
+
 /**
- * Error lanzado cuando un archivo de `content/` no existe, tiene JSON inválido
- * o incumple su esquema Zod.
+ * Error lanzado cuando un archivo de `content/` falta o incumple su esquema Zod.
  */
 export class ContentValidationError extends Error {
   /** Nombre del archivo JSON que falló la validación. */
@@ -55,44 +72,31 @@ export class ContentValidationError extends Error {
 }
 
 /**
- * Repositorio de contenido que lee y valida los archivos JSON del directorio `content/`.
+ * Repositorio de contenido que valida los archivos JSON de `content/`.
  */
 export class JsonContentRepository implements ContentRepository {
-  private readonly contentDir: string;
   private cache: PortfolioContent | null = null;
 
   /**
-   * Crea un repositorio apuntando a una carpeta de archivos JSON.
+   * Crea un repositorio sobre un conjunto de archivos JSON ya cargados.
    *
-   * @param contentDir  Ruta absoluta del directorio de contenido. Por defecto usa `<raíz>/content`.
+   * @param files  Contenido por nombre de archivo. Por defecto, el de `content/`.
    */
-  constructor(contentDir: string = path.join(process.cwd(), 'content')) {
-    this.contentDir = contentDir;
-  }
+  constructor(private readonly files: RawContentFiles = BUNDLED_FILES) {}
 
   /**
-   * Lee, analiza y valida un archivo JSON concreto con el esquema Zod indicado.
+   * Valida un archivo JSON concreto con el esquema Zod indicado.
    *
-   * @param fileName  Nombre del archivo dentro de `contentDir`.
+   * @param fileName  Nombre del archivo dentro de `content/`.
    * @param schema    Esquema Zod que valida la estructura esperada.
    * @returns Los datos validados y tipados.
    */
-  private readAndValidate<T>(fileName: string, schema: z.ZodType<T>): T {
-    const filePath = path.join(this.contentDir, fileName);
-    if (!fs.existsSync(filePath)) {
+  private validate<T>(fileName: string, schema: z.ZodType<T>): T {
+    if (!(fileName in this.files)) {
       throw new ContentValidationError(fileName, 'el archivo no existe.');
     }
 
-    let rawJson: unknown;
-    try {
-      const rawText = fs.readFileSync(filePath, 'utf8');
-      rawJson = JSON.parse(rawText);
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : 'JSON inválido';
-      throw new ContentValidationError(fileName, `no se pudo leer como JSON (${reason}).`);
-    }
-
-    const parsed = schema.safeParse(rawJson);
+    const parsed = schema.safeParse(this.files[fileName]);
     if (!parsed.success) {
       const issues = parsed.error.issues
         .map((issue) => {
@@ -116,16 +120,13 @@ export class JsonContentRepository implements ContentRepository {
       return this.cache;
     }
 
-    const profile = this.readAndValidate('profile.json', ProfileSchema);
-    const projects = this.readAndValidate('projects.json', ProjectsFileSchema).items;
-    const experience = this.readAndValidate('experience.json', ExperienceFileSchema).items;
-    const education = this.readAndValidate('education.json', EducationFileSchema).items;
-    const skills = this.readAndValidate('skills.json', SkillsFileSchema).items;
-    const certifications = this.readAndValidate(
-      'certifications.json',
-      CertificationsFileSchema,
-    ).items;
-    const siteGuide = this.readAndValidate('site-guide.json', SiteGuideFileSchema).items;
+    const profile = this.validate('profile.json', ProfileSchema);
+    const projects = this.validate('projects.json', ProjectsFileSchema).items;
+    const experience = this.validate('experience.json', ExperienceFileSchema).items;
+    const education = this.validate('education.json', EducationFileSchema).items;
+    const skills = this.validate('skills.json', SkillsFileSchema).items;
+    const certifications = this.validate('certifications.json', CertificationsFileSchema).items;
+    const siteGuide = this.validate('site-guide.json', SiteGuideFileSchema).items;
 
     this.cache = {
       profile,
@@ -175,3 +176,6 @@ export class JsonContentRepository implements ContentRepository {
     return this.getAll().siteGuide;
   }
 }
+
+/** Repositorio compartido por el servidor: valida el contenido una sola vez por proceso. */
+export const contentRepository = new JsonContentRepository();

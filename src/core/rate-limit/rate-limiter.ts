@@ -1,8 +1,8 @@
 /**
  * Contrato abstracto para limitadores de tasa (`RateLimiter`).
  *
- * Permite proteger `/api/chat` y `/api/contact` usando Upstash Redis en
- * producción o un limitador en memoria en desarrollo y pruebas sin cambiar la
+ * Permite proteger `/api/chat` y `/api/contact` con un contador distribuido en
+ * producción o con uno en memoria en desarrollo y pruebas, sin cambiar la
  * lógica del dominio.
  */
 

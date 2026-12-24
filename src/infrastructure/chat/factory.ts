@@ -1,54 +1,42 @@
 /**
  * Fábrica de servidor para construir `ChatService` según las variables de entorno.
  *
- * Actúa como *composition root* de la infraestructura de chat:
- * - Si `CHAT_PROVIDER === 'fake'` o falta `ANTHROPIC_API_KEY`, usa `FakeChatModel`.
- * - Si existen credenciales de Upstash, usa `UpstashRateLimiter`; en caso contrario,
- *   usa `MemoryRateLimiter` (compartido en el proceso del servidor).
+ * Si `CHAT_PROVIDER === 'fake'` o falta `ANTHROPIC_API_KEY` usa `FakeChatModel`;
+ * en caso contrario, el modelo real de Anthropic. Los límites de uso los elige
+ * `resolveRateLimiter`.
  */
 
+import type { ChatModel } from '@/core/chat/chat-model';
 import { ChatService } from '@/core/chat/chat-service';
-import type { RateLimiter } from '@/core/chat/rate-limiter';
 import type { PortfolioContent } from '@/core/content/types';
-import { MemoryRateLimiter } from '@/infrastructure/rate-limit/memory-rate-limiter';
-import { UpstashRateLimiter } from '@/infrastructure/rate-limit/upstash-rate-limiter';
+import { resolveRateLimiter } from '@/infrastructure/rate-limit/factory';
 import { AnthropicChatModel } from './anthropic-chat-model';
 import { FakeChatModel } from './fake-chat-model';
 
-const IP_LIMIT_MAX = 15;
-const IP_LIMIT_WINDOW_SECONDS = 600; // 10 minutos
+const IP_QUOTA = { maxRequests: 15, windowMs: 10 * 60 * 1000 };
+const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_DAILY_LIMIT = 200;
-const DAY_WINDOW_SECONDS = 86_400;
-
-const sharedIpMemoryLimiter = new MemoryRateLimiter({
-  maxRequests: IP_LIMIT_MAX,
-  windowMs: IP_LIMIT_WINDOW_SECONDS * 1000,
-});
-
-const sharedDailyMemoryLimiter = new MemoryRateLimiter({
-  maxRequests: Number(process.env.CHAT_DAILY_LIMIT ?? DEFAULT_DAILY_LIMIT),
-  windowMs: DAY_WINDOW_SECONDS * 1000,
-});
 
 /**
- * Construye un `RateLimiter` usando Upstash si está configurado, o memoria como respaldo.
+ * Lee el tope diario de respuestas desde `CHAT_DAILY_LIMIT`.
  *
- * @param maxRequests    Peticiones permitidas por ventana.
- * @param windowSeconds  Duración de la ventana en segundos.
- * @param fallback       Limitador en memoria compartido para desarrollo/pruebas.
- * @returns Instancia lista de `RateLimiter`.
+ * @param raw  Valor de la variable de entorno.
+ * @returns El tope configurado, o el valor por defecto si falta o no es un entero válido.
  */
-export function resolveRateLimiter(
-  maxRequests: number,
-  windowSeconds: number,
-  fallback: RateLimiter,
-): RateLimiter {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) {
-    return new UpstashRateLimiter({ url, token, maxRequests, windowSeconds });
-  }
-  return fallback;
+export function parseDailyLimit(raw: string | undefined): number {
+  // Un valor mal escrito daría `NaN`, y comparar contra `NaN` dejaría el gasto sin tope.
+  return raw && /^\d+$/.test(raw.trim()) ? Number(raw) : DEFAULT_DAILY_LIMIT;
+}
+
+/**
+ * Elige el modelo de chat según las variables de entorno.
+ *
+ * @returns Modelo real si hay clave configurada; si no, el simulado.
+ */
+export function createChatModel(): ChatModel {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (process.env.CHAT_PROVIDER === 'fake' || !apiKey) return new FakeChatModel();
+  return new AnthropicChatModel({ apiKey, model: process.env.ANTHROPIC_MODEL });
 }
 
 /**
@@ -58,20 +46,13 @@ export function resolveRateLimiter(
  * @returns Instancia de `ChatService` lista para procesar peticiones en streaming.
  */
 export function createChatService(content: PortfolioContent): ChatService {
-  const useFake = process.env.CHAT_PROVIDER === 'fake' || !process.env.ANTHROPIC_API_KEY;
-  const model = useFake
-    ? new FakeChatModel()
-    : new AnthropicChatModel({
-        apiKey: process.env.ANTHROPIC_API_KEY as string,
-        model: process.env.ANTHROPIC_MODEL,
-      });
-
-  const dailyLimit = Number(process.env.CHAT_DAILY_LIMIT ?? DEFAULT_DAILY_LIMIT);
-
   return new ChatService({
-    model,
-    ipLimiter: resolveRateLimiter(IP_LIMIT_MAX, IP_LIMIT_WINDOW_SECONDS, sharedIpMemoryLimiter),
-    dailyLimiter: resolveRateLimiter(dailyLimit, DAY_WINDOW_SECONDS, sharedDailyMemoryLimiter),
+    model: createChatModel(),
+    ipLimiter: resolveRateLimiter('chat-ip', IP_QUOTA),
+    dailyLimiter: resolveRateLimiter('chat-daily', {
+      maxRequests: parseDailyLimit(process.env.CHAT_DAILY_LIMIT),
+      windowMs: DAY_MS,
+    }),
     content,
   });
 }

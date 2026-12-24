@@ -67,6 +67,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // El servidor de Cloudflare no redimensiona imágenes; ya se guardan en WebP y a su tamaño.
+  images: { unoptimized: true },
   async headers() {
     return [
       {

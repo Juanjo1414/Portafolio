@@ -9,7 +9,7 @@
 import type { PortfolioContent } from '../content/types';
 import type { ChatModel } from './chat-model';
 import { buildKnowledgeBase } from './knowledge-base';
-import type { RateLimiter } from './rate-limiter';
+import type { RateLimiter } from '@/core/rate-limit/rate-limiter';
 import { buildSystemPrompt } from './system-prompt';
 import { ChatRequestSchema } from './validation';
 
@@ -33,13 +33,51 @@ export class ChatServiceError extends Error {
    * @param code               Código semántico del error.
    * @param message            Mensaje legible seguro para mostrar al visitante.
    * @param retryAfterSeconds  Segundos sugeridos antes de reintentar (opcional).
+   * @param options            Error original en `cause`, solo para el registro del servidor.
    */
-  public constructor(code: ChatErrorCode, message: string, retryAfterSeconds?: number) {
-    super(message);
+  public constructor(
+    code: ChatErrorCode,
+    message: string,
+    retryAfterSeconds?: number,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
     this.name = 'ChatServiceError';
     this.code = code;
     this.retryAfterSeconds = retryAfterSeconds;
   }
+}
+
+/**
+ * Espera el primer fragmento antes de entregar el flujo.
+ *
+ * Los generadores no hacen nada hasta que se recorren: sin esta espera, una
+ * clave inválida o una caída del proveedor aparecería cuando la API ya
+ * respondió `200`.
+ *
+ * @param source  Flujo que devuelve el modelo.
+ * @returns El mismo flujo, con la seguridad de que el modelo empezó a responder.
+ */
+async function startStream(source: AsyncIterable<string>): Promise<AsyncIterable<string>> {
+  const iterator = source[Symbol.asyncIterator]();
+  const first = await iterator.next();
+  if (first.done) {
+    throw new Error('El modelo terminó sin generar texto.');
+  }
+
+  return (async function* () {
+    try {
+      yield first.value;
+      while (true) {
+        const next = await iterator.next();
+        if (next.done) return;
+        yield next.value;
+      }
+    } finally {
+      // Libera la conexión con el proveedor aunque quien lee se detenga a la mitad.
+      await iterator.return?.();
+    }
+  })();
 }
 
 /** Dependencias inyectadas en `ChatService`. */
@@ -86,12 +124,15 @@ export class ChatService {
    * @param rawInput  Cuerpo JSON sin validar proveniente de la petición HTTP.
    * @param clientIp  Identificador de cliente (IP) para rate limiting.
    * @param dayKey    Clave de fecha UTC (`AAAA-MM-DD`) para el tope diario global.
+   * @param signal    Señal opcional para cancelar la generación.
    * @returns Flujo asíncrono de fragmentos de texto generados por el modelo.
+   * @throws {ChatServiceError} Si la entrada es inválida, se agotó una cuota o el modelo falla.
    */
   public async handleMessage(
     rawInput: unknown,
     clientIp: string,
     dayKey: string = new Date().toISOString().slice(0, 10),
+    signal?: AbortSignal,
   ): Promise<AsyncIterable<string>> {
     const parsed = ChatRequestSchema.safeParse(rawInput);
     if (!parsed.success) {
@@ -118,15 +159,20 @@ export class ChatService {
     }
 
     try {
-      return this.model.stream({
-        system: this.systemPrompt,
-        messages: parsed.data.messages,
-        maxTokens: this.maxTokens,
-      });
-    } catch {
+      return await startStream(
+        this.model.stream({
+          system: this.systemPrompt,
+          messages: parsed.data.messages,
+          maxTokens: this.maxTokens,
+          signal,
+        }),
+      );
+    } catch (cause) {
       throw new ChatServiceError(
         'MODEL_ERROR',
         'No pude responder en este momento. Intenta de nuevo o visita la sección de Contacto.',
+        undefined,
+        { cause },
       );
     }
   }

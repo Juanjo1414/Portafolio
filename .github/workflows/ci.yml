@@ -1,10 +1,14 @@
+# Controles que debe pasar todo cambio antes de llegar a `main`.
+#
+# Las acciones externas se fijan por SHA: una etiqueta como `v4` la puede mover
+# quien controle ese repositorio; un SHA, no.
 name: CI
 
 on:
   push:
-    branches: [main, dev/Juanjo]
+    branches: [dev/Juanjo]
   pull_request:
-    branches: [main]
+    branches: [main, dev/Juanjo]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,172 +18,109 @@ permissions:
   contents: read
 
 env:
+  # Las pruebas nunca llaman a la API real de Claude.
   CHAT_PROVIDER: fake
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
   quality:
-    name: Calidad (lint, tipos, formato, contenido)
+    name: Calidad
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Verificar formato (Prettier)
-        run: pnpm format:check
-
-      - name: Verificar lint y arquitectura (ESLint)
-        run: pnpm lint
-
-      - name: Verificar tipos (TypeScript)
-        run: pnpm typecheck
-
-      - name: Validar contenido (Zod)
-        run: |
-          if [ -f scripts/validate-content.ts ]; then
-            pnpm content:validate
-          else
-            echo "Validador de contenido aún no creado (se agrega en Fase 1)."
-          fi
-
-      - name: Verificar documentación del código
-        run: pnpm docs:check
-
-      - name: Auditoría de dependencias (advertencia)
-        continue-on-error: true
-        run: pnpm audit --audit-level=high
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm content:validate --strict
+      - run: pnpm docs:check
 
   test:
-    name: Pruebas unitarias e integración
+    name: Pruebas
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Ejecutar pruebas con cobertura
-        run: pnpm test:coverage
-
-      - name: Subir reporte de cobertura
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage
-          path: coverage/
-
-  build:
-    name: Build
-    needs: [quality, test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Compilar aplicación de producción
-        run: pnpm build
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm test:coverage
 
   e2e:
     name: E2E (${{ matrix.project }})
-    needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         project: [desktop, mobile]
     steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Instalar Chromium para Playwright
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: Compilar aplicación de producción
-        run: pnpm build
-
-      - name: Ejecutar pruebas E2E
-        run: pnpm test:e2e --project=${{ matrix.project }}
-
-      - name: Subir reporte de Playwright si falla
-        uses: actions/upload-artifact@v4
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm test:e2e --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report/
+          retention-days: 7
 
-  lighthouse:
-    name: Lighthouse
-    needs: build
+  worker:
+    name: Build de Cloudflare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm cf:build
+      - name: Empaquetar sin publicar
+        run: pnpm exec wrangler deploy --dry-run
+
+  security:
+    name: Seguridad
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Todo el historial: un secreto borrado después sigue siendo público.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Buscar vulnerabilidades conocidas en las dependencias
+        run: pnpm audit --audit-level=high
+      - name: Buscar secretos en el historial
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner .
+
+  # Único control obligatorio en la protección de `main`. Así, agregar o renombrar
+  # trabajos no obliga a cambiar la configuración del repositorio.
+  summary:
+    name: Todo en verde
+    if: always()
+    needs: [quality, test, e2e, worker, security]
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Compilar aplicación de producción
-        run: pnpm build
-
-      - name: Ejecutar Lighthouse CI
+      - name: Comprobar que todos los controles pasaron
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          if [ -f lighthouserc.json ]; then
-            pnpm exec lhci autorun
-          else
-            echo "lighthouserc.json pendiente de Fase 7 (F7-T5); omitiendo por ahora."
-          fi
+          echo "Resultados: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done

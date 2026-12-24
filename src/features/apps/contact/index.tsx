@@ -76,7 +76,7 @@ export default function ContactApp(): ReactNode {
   ];
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-5 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <header className="space-y-1.5">
         <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
           {t('contact.heading')}

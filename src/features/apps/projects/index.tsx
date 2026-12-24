@@ -87,7 +87,7 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
   const hasActiveFilters = Boolean(query.trim() || selectedTech);
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-5 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
@@ -116,7 +116,7 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
               type="button"
               aria-label="Limpiar búsqueda"
               onClick={() => setQuery('')}
-              className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -133,7 +133,7 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
             aria-pressed={selectedTech === ''}
             onClick={() => setSelectedTech('')}
             className={cn(
-              'min-h-9 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
+              'min-h-11 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors sm:min-h-9',
               selectedTech === ''
                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
@@ -151,7 +151,7 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
                 aria-pressed={active}
                 onClick={() => setSelectedTech(active ? '' : tech)}
                 className={cn(
-                  'min-h-9 shrink-0 rounded-lg border px-3 py-1 font-mono text-xs transition-colors',
+                  'min-h-11 shrink-0 rounded-lg border px-3 py-1 font-mono text-xs transition-colors sm:min-h-9',
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
                     : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',

@@ -37,6 +37,8 @@ const DEFAULT_VIEWPORT: Size = { width: 1440, height: 900 };
 export interface WindowStoreState extends WindowsState {
   /** Dimensiones actuales del navegador usadas para acotar ventanas. */
   viewport: Size;
+  /** Cuando es `true` (tablet), toda app nueva se abre maximizada por defecto. */
+  preferMaximized: boolean;
   /** Abre una app o enfoca/restaura su instancia existente si es singleton. */
   openApp: (
     app: WindowAppSpec,
@@ -58,6 +60,8 @@ export interface WindowStoreState extends WindowsState {
   resizeWindow: (windowId: string, size: Size, position?: Position) => void;
   /** Registra un nuevo tamaño del viewport y acota todas las ventanas abiertas. */
   setViewport: (viewport: Size) => void;
+  /** Configura si las ventanas nuevas deben abrir maximizadas por defecto (ej. modo tablet). */
+  setPreferMaximized: (preferMaximized: boolean) => void;
   /** Cierra todas las ventanas abiertas ("Restablecer escritorio"). */
   resetDesktop: () => void;
 }
@@ -82,10 +86,14 @@ function extractCoreState(state: WindowStoreState): WindowsState {
 export const useWindowStore = create<WindowStoreState>((set) => ({
   ...createInitialWindowsState(),
   viewport: DEFAULT_VIEWPORT,
+  preferMaximized: false,
 
   openApp: (app, options) =>
     set((state) => ({
-      ...openWindow(extractCoreState(state), app, getConstraints(state.viewport), options),
+      ...openWindow(extractCoreState(state), app, getConstraints(state.viewport), {
+        props: options?.props,
+        maximized: options?.maximized ?? state.preferMaximized,
+      }),
     })),
 
   closeWindow: (windowId) =>
@@ -134,6 +142,8 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
       viewport,
       ...clampAllWindowsToViewport(extractCoreState(state), getConstraints(viewport)),
     })),
+
+  setPreferMaximized: (preferMaximized) => set({ preferMaximized }),
 
   resetDesktop: () =>
     set(() => ({

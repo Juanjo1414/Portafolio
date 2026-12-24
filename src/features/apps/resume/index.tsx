@@ -42,9 +42,9 @@ export default function ResumeApp(): ReactNode {
   const skillGroups = getSkillsByGroup(content.skills);
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <header className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 sm:flex-row sm:items-center">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
             {profile.fullName}
           </h2>

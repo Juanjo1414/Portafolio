@@ -41,13 +41,20 @@ function getLazyAppComponent(appId: AppId): ComponentType<AppComponentProps> | n
   return LazyComponent;
 }
 
+/** Propiedades opcionales recibidas por `WindowLayer`. */
+export interface WindowLayerProps {
+  /** Activa adaptaciones táctiles de tablet (sin tirador de redimensionamiento). */
+  isTablet?: boolean;
+}
+
 /**
  * Renderiza todas las ventanas visibles (no minimizadas) y conecta los atajos
  * de teclado globales de ventana (`Alt + W` cerrar, `Alt + M` minimizar).
  *
+ * @param props  Configuración opcional del modo tablet.
  * @returns Capa superpuesta con todas las ventanas abiertas.
  */
-export function WindowLayer(): ReactNode {
+export function WindowLayer({ isTablet = false }: WindowLayerProps = {}): ReactNode {
   const { t } = useT();
   const windows = useWindowStore((s) => s.windows);
   const focusedId = useWindowStore((s) => s.focusedId);
@@ -94,6 +101,7 @@ export function WindowLayer(): ReactNode {
             icon={app.icon}
             isFocused={focusedId === win.id}
             disableMotion={reducedMotion}
+            disableResize={isTablet}
             onFocus={() => focusWindow(win.id)}
             onMinimize={() => minimizeWindow(win.id)}
             onToggleMaximize={() => toggleMaximize(win.id)}

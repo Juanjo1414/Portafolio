@@ -92,6 +92,29 @@ describe('WindowFrame', () => {
     expect(screen.getByRole('button', { name: /Tamaño normal Sobre mí/i })).toBeInTheDocument();
     expect(screen.queryByTestId('window-resize-about')).not.toBeInTheDocument();
   });
+
+  it('oculta el tirador y amplía botones a 44 px cuando disableResize está activo en tablet', () => {
+    renderWithProviders(
+      <WindowFrame
+        win={SAMPLE_WINDOW}
+        icon="user"
+        isFocused={true}
+        disableMotion={true}
+        disableResize={true}
+        onFocus={vi.fn()}
+        onMinimize={vi.fn()}
+        onToggleMaximize={vi.fn()}
+        onClose={vi.fn()}
+        onMove={vi.fn()}
+        onResize={vi.fn()}
+      >
+        <p>Modo tablet</p>
+      </WindowFrame>,
+    );
+
+    expect(screen.queryByTestId('window-resize-about')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Cerrar Sobre mí/i })).toHaveClass('h-11', 'w-11');
+  });
 });
 
 describe('WindowLayer', () => {

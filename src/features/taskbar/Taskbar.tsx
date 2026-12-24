@@ -124,7 +124,7 @@ export function Taskbar(): ReactNode {
               aria-pressed={isActive}
               onClick={() => toggleFromTaskbar(win.id)}
               className={cn(
-                'inline-flex min-h-10 max-w-48 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm transition-colors',
+                'inline-flex min-h-11 max-w-48 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm transition-colors',
                 isActive
                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--text-primary)]'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',

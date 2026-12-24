@@ -37,7 +37,7 @@ export default function AboutApp(): ReactNode {
   const isSvgPhoto = profile.photo.toLowerCase().endsWith('.svg');
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <section className="flex flex-col gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 sm:flex-row sm:items-center">
         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-active)] bg-[var(--surface-bg)]">
           <Image

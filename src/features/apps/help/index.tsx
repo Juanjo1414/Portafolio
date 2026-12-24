@@ -66,7 +66,7 @@ export default function HelpApp(): ReactNode {
   };
 
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-5 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <header className="space-y-1">
         <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
           {t('help.heading')}
@@ -117,7 +117,7 @@ export default function HelpApp(): ReactNode {
               aria-pressed={active}
               onClick={() => setCategory(option.value)}
               className={cn(
-                'min-h-9 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
+                'min-h-11 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors sm:min-h-9',
                 active
                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',

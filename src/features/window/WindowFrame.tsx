@@ -31,6 +31,8 @@ export interface WindowFrameProps {
   isFocused: boolean;
   /** Desactiva la animación si el usuario eligió reducir movimiento en Configuración. */
   disableMotion?: boolean;
+  /** Oculta el tirador de redimensionamiento y amplía controles táctiles (modo tablet). */
+  disableResize?: boolean;
   /** Callback para traer esta ventana al frente. */
   onFocus: () => void;
   /** Callback para minimizar la ventana hacia la barra de tareas. */
@@ -58,6 +60,7 @@ export function WindowFrame({
   icon,
   isFocused,
   disableMotion = false,
+  disableResize = false,
   onFocus,
   onMinimize,
   onToggleMaximize,
@@ -82,7 +85,7 @@ export function WindowFrame({
 
   const { onPointerDown: handleResizePointerDown } = useResizable({
     size: win.size,
-    disabled: isMaximized,
+    disabled: isMaximized || disableResize,
     onResizeStart: onFocus,
     onResize,
   });
@@ -159,7 +162,10 @@ export function WindowFrame({
             title={t('window.minimize')}
             aria-label={`${t('window.minimize')} ${win.title}`}
             onClick={onMinimize}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className={cn(
+              'flex items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]',
+              disableResize ? 'h-11 w-11' : 'h-9 w-9',
+            )}
           >
             <Minus className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -169,7 +175,10 @@ export function WindowFrame({
             title={maximizeLabel}
             aria-label={`${maximizeLabel} ${win.title}`}
             onClick={onToggleMaximize}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className={cn(
+              'flex items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]',
+              disableResize ? 'h-11 w-11' : 'h-9 w-9',
+            )}
           >
             {isMaximized ? (
               <Minimize2 className="h-4 w-4" aria-hidden="true" />
@@ -183,7 +192,10 @@ export function WindowFrame({
             title={t('window.close')}
             aria-label={`${t('window.close')} ${win.title}`}
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/12 text-rose-400 transition-colors hover:bg-rose-500 hover:text-white"
+            className={cn(
+              'flex items-center justify-center rounded-lg bg-rose-500/12 text-rose-400 transition-colors hover:bg-rose-500 hover:text-white',
+              disableResize ? 'h-11 w-11' : 'h-9 w-9',
+            )}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -194,7 +206,7 @@ export function WindowFrame({
         {children}
       </div>
 
-      {!isMaximized && (
+      {!isMaximized && !disableResize && (
         <div
           role="presentation"
           title={t('window.resizeHint')}

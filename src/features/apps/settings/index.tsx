@@ -77,7 +77,7 @@ export default function SettingsApp(): ReactNode {
   const resetDesktop = useWindowStore((s) => s.resetDesktop);
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+    <div className="flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
       <div>
         <h2 className="text-lg font-semibold text-[var(--text-primary)]">
           {t('settings.appearanceHeading')}

@@ -122,7 +122,7 @@
 - Hecho: el PDF de la hoja de vida usa formato ATS en los dos idiomas, con la estructura del CV de Juan (una columna, palabras clave, letra Times y enlaces que se pueden pulsar).
 - Hecho: icono de la pestaña (cabina del Metrocable) y título con el nombre primero.
 - Hecho: Ascua describe el producto real de PITS; se agregan App de carta y Claude Wrapped. Los repositorios de PITS son privados, así que esos proyectos enlazan solo al sitio publicado.
-- Hecho: nube (nivel básico), DevOps y las materias Big Data e Implementación e Integración de Software en habilidades y estudios.
+- Hecho: nube (nivel básico), DevOps, pruebas, arquitectura y MLOps en habilidades y estudios. Se muestran los conocimientos, sin nombrar las materias.
 - Decisiones: el teléfono no se publica en el sitio ni en el PDF.
 - Siguiente paso: publicar los cambios con `pnpm cf:deploy` cuando el PR esté en `main`.
 

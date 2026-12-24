@@ -34,12 +34,32 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'window.loading': 'Opening app…',
   'window.resizeHint': 'Drag to resize window',
 
+  'boot.status': 'Preparing portfolio…',
+  'boot.skip': 'Skip',
+
+  'login.enter': 'Enter',
+  'login.enterHint': 'Click Enter or press the Enter key to explore the desktop',
+  'login.recruiterCta': 'View resume (Recruiter mode)',
+  'login.noPasswordNote': 'Open guest access · No password required',
+
   'taskbar.start': 'Start',
   'taskbar.resumeShortcut': 'Resume',
   'taskbar.helpShortcut': 'Help',
   'taskbar.themeToggleDark': 'Switch to light mode',
   'taskbar.themeToggleLight': 'Switch to dark mode',
   'taskbar.regionLabel': 'JuanjoOS taskbar',
+
+  'startMenu.regionLabel': 'JuanjoOS start menu',
+  'startMenu.searchLabel': 'Search JuanjoOS',
+  'startMenu.searchPlaceholder': 'Search apps, projects or skills… (Ctrl + K)',
+  'startMenu.appsHeading': 'Applications',
+  'startMenu.resultsHeading': 'Results',
+  'startMenu.noResults': 'No matches found for your search.',
+  'startMenu.downloadCv': 'Download resume',
+  'startMenu.recruiterMode': 'Recruiter mode',
+  'startMenu.kind.app': 'App',
+  'startMenu.kind.project': 'Project',
+  'startMenu.kind.skill': 'Skill',
 
   'desktop.regionLabel': 'JuanjoOS desktop',
   'desktop.emptyTitle': 'Looking for something?',
@@ -50,6 +70,72 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'desktop.placeholderBadge': 'In progress · Next phase',
   'desktop.placeholderHint':
     'This app is already wired into the lazy-loaded window manager. Its full view will be built in the next phase.',
+
+  'welcome.greeting': 'Hi, I am',
+  'welcome.subtitle':
+    'This is my portfolio, designed like a simple desktop. Click any option below to get started:',
+  'welcome.ctaResume': 'View my resume',
+  'welcome.ctaProjects': 'Explore projects',
+  'welcome.ctaAssistant': 'Ask the AI assistant',
+  'welcome.ctaExplore': 'Explore on my own',
+  'welcome.startTour': 'First time here? Take a quick tour',
+
+  'tour.stepLabel': 'Step',
+  'tour.next': 'Next',
+  'tour.finish': 'Got it, start',
+  'tour.skip': 'Skip tour',
+  'tour.step1.title': 'One click opens any section',
+  'tour.step1.body':
+    'On the left you will find the main icons (About me, Projects, Resume, Contact). A single click opens each one.',
+  'tour.step2.title': 'Easy-to-control windows',
+  'tour.step2.body':
+    'The bottom bar displays the name of every open window. If you minimize one, click its name to bring it back.',
+  'tour.step3.title': 'Start menu and quick search',
+  'tour.step3.body':
+    'Click Start or press Ctrl + K anytime to search projects, skills, or jump straight to the resume.',
+  'tour.step4.title': 'Resume and Help always visible',
+  'tour.step4.body':
+    'In the bottom right corner you always have quick access to the Resume and the Help (?) guide.',
+
+  'hint.inactivity': 'Click here to meet me',
+  'hint.dismiss': 'Dismiss hint',
+
+  'help.heading': 'How to use this portfolio?',
+  'help.subtitle': 'Quick answers in plain language so you can navigate effortlessly.',
+  'help.allCategories': 'All',
+  'help.category.navegacion': 'Navigation',
+  'help.category.cv': 'Resume',
+  'help.category.proyectos': 'Projects',
+  'help.category.asistente': 'Assistant',
+  'help.category.accesibilidad': 'Accessibility',
+  'help.repeatTour': 'Replay guided tour',
+  'help.resetDesktop': 'Reset desktop',
+  'help.openAssistant': 'Ask the AI assistant',
+
+  'notifications.regionLabel': 'Notifications',
+  'notifications.close': 'Dismiss notification',
+  'notifications.welcomeTitle': 'Welcome to JuanjoOS!',
+  'notifications.welcomeBody':
+    'Click any icon once or press Ctrl + K to search projects and skills.',
+
+  'settings.appearanceHeading': 'Appearance & experience',
+  'settings.appearanceSubtitle':
+    'Customize theme, accent color, wallpaper, animations and language. Changes save automatically.',
+  'settings.themeHeading': 'Theme',
+  'settings.theme.dark': 'Dark',
+  'settings.theme.light': 'Light',
+  'settings.theme.system': 'System',
+  'settings.accentHeading': 'Accent color',
+  'settings.wallpaperHeading': 'Desktop wallpaper',
+  'settings.wallpaper.telemetry': 'Data topology',
+  'settings.wallpaper.aurora': 'Tech aurora',
+  'settings.wallpaper.minimal': 'Clean grid',
+  'settings.motionHeading': 'Animations',
+  'settings.motionToggle': 'Reduce animations and background motion',
+  'settings.languageHeading': 'Language',
+  'settings.actionsHeading': 'Quick actions',
+  'settings.repeatTour': 'Replay guided tour',
+  'settings.resetDesktop': 'Reset desktop (close windows)',
 
   'about.available': 'Available',
   'about.unavailable': 'Currently busy',

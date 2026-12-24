@@ -35,12 +35,32 @@ export const ES_MESSAGES = {
   'window.loading': 'Abriendo aplicación…',
   'window.resizeHint': 'Arrastra para cambiar el tamaño de la ventana',
 
+  'boot.status': 'Preparando el portafolio…',
+  'boot.skip': 'Saltar',
+
+  'login.enter': 'Entrar',
+  'login.enterHint': 'Pulsa Entrar o la tecla Enter para explorar el escritorio',
+  'login.recruiterCta': 'Ver hoja de vida (Modo reclutador)',
+  'login.noPasswordNote': 'Acceso abierto como visitante · No requiere contraseña',
+
   'taskbar.start': 'Inicio',
   'taskbar.resumeShortcut': 'Hoja de vida',
   'taskbar.helpShortcut': 'Ayuda',
   'taskbar.themeToggleDark': 'Cambiar a modo claro',
   'taskbar.themeToggleLight': 'Cambiar a modo oscuro',
   'taskbar.regionLabel': 'Barra de tareas de JuanjoOS',
+
+  'startMenu.regionLabel': 'Menú de inicio de JuanjoOS',
+  'startMenu.searchLabel': 'Buscar en JuanjoOS',
+  'startMenu.searchPlaceholder': 'Buscar apps, proyectos o tecnologías… (Ctrl + K)',
+  'startMenu.appsHeading': 'Aplicaciones',
+  'startMenu.resultsHeading': 'Resultados',
+  'startMenu.noResults': 'No encontramos coincidencias para esa búsqueda.',
+  'startMenu.downloadCv': 'Descargar hoja de vida',
+  'startMenu.recruiterMode': 'Modo reclutador',
+  'startMenu.kind.app': 'App',
+  'startMenu.kind.project': 'Proyecto',
+  'startMenu.kind.skill': 'Habilidad',
 
   'desktop.regionLabel': 'Escritorio de JuanjoOS',
   'desktop.emptyTitle': '¿Buscas algo?',
@@ -51,6 +71,72 @@ export const ES_MESSAGES = {
   'desktop.placeholderBadge': 'En construcción · Próxima fase',
   'desktop.placeholderHint':
     'Esta aplicación ya está conectada al gestor de ventanas con carga perezosa. Su vista completa se implementará en la siguiente fase.',
+
+  'welcome.greeting': 'Hola, soy',
+  'welcome.subtitle':
+    'Este es mi portafolio, diseñado como un escritorio sencillo. Haz un solo clic en cualquiera de estas opciones para empezar:',
+  'welcome.ctaResume': 'Ver mi hoja de vida',
+  'welcome.ctaProjects': 'Ver mis proyectos',
+  'welcome.ctaAssistant': 'Preguntarle al asistente',
+  'welcome.ctaExplore': 'Explorar por mi cuenta',
+  'welcome.startTour': '¿Primera vez aquí? Te muestro cómo funciona',
+
+  'tour.stepLabel': 'Paso',
+  'tour.next': 'Siguiente',
+  'tour.finish': 'Entendido, empezar',
+  'tour.skip': 'Saltar recorrido',
+  'tour.step1.title': 'Un solo clic abre cada sección',
+  'tour.step1.body':
+    'A la izquierda tienes los íconos principales (Sobre mí, Proyectos, Hoja de vida, Contacto). Solo necesitas hacer un clic para abrirlos.',
+  'tour.step2.title': 'Ventanas fáciles de controlar',
+  'tour.step2.body':
+    'En la barra inferior verás el nombre de cada ventana abierta. Si minimizas una, vuelve a aparecer con un clic en su nombre.',
+  'tour.step3.title': 'Menú de inicio y buscador rápido',
+  'tour.step3.body':
+    'Pulsa «Inicio» o presiona Ctrl + K en cualquier momento para buscar proyectos, habilidades o abrir la hoja de vida.',
+  'tour.step4.title': 'Hoja de vida y Ayuda siempre visibles',
+  'tour.step4.body':
+    'En la esquina inferior derecha siempre tienes el acceso directo a la Hoja de vida y el botón de Ayuda (?) por si necesitas orientación.',
+
+  'hint.inactivity': 'Toca aquí para conocerme',
+  'hint.dismiss': 'Cerrar sugerencia',
+
+  'help.heading': '¿Cómo usar este portafolio?',
+  'help.subtitle': 'Respuestas rápidas en lenguaje cotidiano para moverte sin complicaciones.',
+  'help.allCategories': 'Todas',
+  'help.category.navegacion': 'Navegación',
+  'help.category.cv': 'Hoja de vida',
+  'help.category.proyectos': 'Proyectos',
+  'help.category.asistente': 'Asistente',
+  'help.category.accesibilidad': 'Accesibilidad',
+  'help.repeatTour': 'Repetir recorrido guiado',
+  'help.resetDesktop': 'Restablecer escritorio',
+  'help.openAssistant': 'Preguntarle al asistente',
+
+  'notifications.regionLabel': 'Notificaciones',
+  'notifications.close': 'Cerrar notificación',
+  'notifications.welcomeTitle': '¡Bienvenido a JuanjoOS!',
+  'notifications.welcomeBody':
+    'Haz un clic en cualquier ícono o usa Ctrl + K para buscar proyectos y habilidades.',
+
+  'settings.appearanceHeading': 'Apariencia y experiencia',
+  'settings.appearanceSubtitle':
+    'Personaliza tema, color de acento, fondo, animaciones e idioma. Tus cambios se guardan automáticamente.',
+  'settings.themeHeading': 'Tema visual',
+  'settings.theme.dark': 'Oscuro',
+  'settings.theme.light': 'Claro',
+  'settings.theme.system': 'Sistema',
+  'settings.accentHeading': 'Color de acento',
+  'settings.wallpaperHeading': 'Fondo del escritorio',
+  'settings.wallpaper.telemetry': 'Topología de datos',
+  'settings.wallpaper.aurora': 'Aurora técnica',
+  'settings.wallpaper.minimal': 'Retícula limpia',
+  'settings.motionHeading': 'Animaciones',
+  'settings.motionToggle': 'Reducir animaciones y movimiento del fondo',
+  'settings.languageHeading': 'Idioma',
+  'settings.actionsHeading': 'Acciones rápidas',
+  'settings.repeatTour': 'Repetir recorrido guiado',
+  'settings.resetDesktop': 'Restablecer escritorio (cerrar ventanas)',
 
   'about.available': 'Disponible',
   'about.unavailable': 'Ocupado actualmente',

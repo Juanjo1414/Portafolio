@@ -80,7 +80,7 @@
         "en": "Digital menu for restaurants: diners see each dish in 3D and life-size on their own table."
       },
       "description": {
-        "es": "El comensal escanea un código QR, abre la carta en su celular y, con un toque, el plato aparece sobre la mesa en realidad aumentada, sin instalar nada. Una sola plantilla sirve a varios restaurantes y cada uno tiene su contenido aislado.",
+        "es": "El comensal escanea un código QR, abre la carta en su celular y visualiza el plato sobre la mesa en realidad aumentada, sin instalar aplicaciones. Una sola plantilla sirve a varios restaurantes y cada uno tiene su contenido aislado.",
         "en": "Diners scan a QR code, open the menu on their phone and, with one tap, the dish appears on the table in augmented reality with nothing to install. A single template serves several restaurants, each with its own isolated content."
       },
       "role": {
@@ -148,8 +148,8 @@
       "slug": "prediccion-abandono-clientes",
       "title": "Telco Churn",
       "summary": {
-        "es": "Modelos que ordenan a los clientes de telecomunicaciones por su riesgo de irse, para saber a quién llamar primero.",
-        "en": "Models that rank telecom customers by their risk of leaving, to know whom to call first."
+        "es": "Modelos que ordenan a los clientes de telecomunicaciones según su riesgo de abandono, para priorizar a quién contactar.",
+        "en": "Models that rank telecom customers by churn risk, to prioritize whom to contact."
       },
       "description": {
         "es": "Proceso completo de machine learning sobre un conjunto de datos público de telecomunicaciones: doce modelos comparados, cuatro estrategias de balanceo, explicación de las variables con SHAP y una app web en Gradio. Proyecto de equipo del curso Fundamentos de IA.",
@@ -239,8 +239,8 @@
       "slug": "juanjo-os",
       "title": "JuanjoOS",
       "summary": {
-        "es": "El sitio que estás viendo: un portafolio que se usa como un computador, con hoja de vida y asistente de IA.",
-        "en": "The site you are looking at: a portfolio that works like a computer, with a resume and an AI assistant."
+        "es": "Este sitio: un portafolio que se usa como un computador, con hoja de vida y asistente de IA.",
+        "en": "This site: a portfolio that works like a computer, with a resume and an AI assistant."
       },
       "description": {
         "es": "Aplicación en Next.js con arquitectura por capas verificada automáticamente. Todo el contenido vive en archivos JSON validados que alimentan el escritorio, la hoja de vida, el PDF y el asistente. Corre en Cloudflare Workers.",

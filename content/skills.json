@@ -8,8 +8,8 @@
         "en": "AI and automation"
       },
       "description": {
-        "es": "Agentes que usan herramientas y flujos que se ejecutan solos.",
-        "en": "Agents that use tools and workflows that run on their own."
+        "es": "Agentes que utilizan herramientas y flujos automatizados.",
+        "en": "Agents that use tools and automated workflows."
       },
       "order": 1,
       "items": [
@@ -176,8 +176,8 @@
         "en": "Databases and infrastructure"
       },
       "description": {
-        "es": "Dónde viven los datos y cómo se publica el software.",
-        "en": "Where data lives and how software ships."
+        "es": "Almacenamiento de datos y publicación del software.",
+        "en": "Data storage and software delivery."
       },
       "order": 5,
       "items": [

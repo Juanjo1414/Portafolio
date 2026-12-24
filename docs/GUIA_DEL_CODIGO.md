@@ -25,7 +25,15 @@ Este documento explica **por dónde empezar a leer** el repositorio según lo qu
 5. [`scripts/generate-schemas.ts`](../scripts/generate-schemas.ts) y [`scripts/validate-content.ts`](../scripts/validate-content.ts) — Generación de JSON Schema para VS Code y validación completa de datos + activos en `public/`.
 6. [`src/test/factories.ts`](../src/test/factories.ts) — Datos sintéticos y repositorio falso para que ninguna prueba dependa del CV real.
 
-## 4. Próximos recorridos (se completarán en fases siguientes)
+## 4. Ciclo de vida de una ventana y escritorio (Fase 2)
 
-- **Ciclo de vida de una ventana** (Fase 2): clic en ícono → `window-store.ts` → `window-manager.ts` → `WindowLayer` y `WindowFrame`.
+1. [`src/core/window-manager/types.ts`](../src/core/window-manager/types.ts), [`layout.ts`](../src/core/window-manager/layout.ts) y [`window-manager.ts`](../src/core/window-manager/window-manager.ts) — Lógica pura de apilamiento (`zIndex`), cascada, acotamiento al viewport y singleton (sin React).
+2. [`src/stores/window-store.ts`](../src/stores/window-store.ts) y [`src/stores/settings-store.ts`](../src/stores/settings-store.ts) — Adaptadores delgados de Zustand; las preferencias visuales persisten mediante `KeyValueStorage` (`BrowserStorage` en cliente, `MemoryStorage` en pruebas).
+3. [`src/config/apps.ts`](../src/config/apps.ts) — Registro abierto/cerrado (OCP) de aplicaciones con carga perezosa `import()`.
+4. [`src/features/desktop/`](../src/features/desktop/README.md), [`src/features/window/`](../src/features/window/README.md) y [`src/features/taskbar/`](../src/features/taskbar/README.md) — Escritorio con fondo de topología en `<canvas>`, marcos de ventana accesibles con Pointer Events y barra de tareas con nombres visibles.
+5. [`src/app/page.tsx`](../src/app/page.tsx) y [`src/app/OsRoot.tsx`](../src/app/OsRoot.tsx) — _Composition root_ que carga el contenido en el servidor, inyecta `BrowserStorage` y sincroniza `data-theme`, `data-accent` y `lang`.
+
+## 5. Próximos recorridos (se completarán en fases siguientes)
+
+- **Apps principales de contenido** (Fase 3): Sobre mí, Proyectos filtrables, Hoja de vida y Contacto.
 - **Flujo del asistente IA** (Fase 6): mensaje → `/api/chat` → validación Zod → `ChatService` → `RateLimiter` + `KnowledgeBase` + `ChatModel` → streaming.

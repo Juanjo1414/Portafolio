@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 2 — Núcleo del SO
-- **Tarea en curso:** F2-T7 · E2E de ventanas
-- **Siguiente tarea:** F2-T7 · Pruebas E2E del flujo 2 (abrir, enfocar, minimizar, restaurar, maximizar, arrastrar dentro de pantalla y cerrar)
+- **Fase:** 3 — Apps principales
+- **Tarea en curso:** ninguna (Fase 2 recién cerrada)
+- **Siguiente tarea:** F3-T1 · Sobre mí (`src/features/apps/about/`)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `e2e/windows.spec.ts` (`F2-T7`), ejecutar `pnpm build` + `pnpm test:e2e` en desktop y mobile, y cerrar la Fase 2.
+Fases 0, 1 y 2 completadas al 100 % en `dev/Juanjo`. Empezar `F3-T1` implementando la app real "Sobre mí" en `src/features/apps/about/` (foto, nombre, titular, disponibilidad, resumen, áreas de enfoque con su stack y botones que abren Proyectos, Hoja de vida y Contacto), todo leído desde `usePortfolioContent()` sin datos en código.
 
 ## Checklist por fase
 
@@ -41,7 +41,7 @@ Implementar `e2e/windows.spec.ts` (`F2-T7`), ejecutar `pnpm build` + `pnpm test:
 - ✅ F2-T4 useDraggable, useResizable y WindowFrame
 - ✅ F2-T5 Desktop, Taskbar y WindowLayer
 - ✅ F2-T6 Tokens de diseño y temas
-- ⬜ F2-T7 E2E de ventanas
+- ✅ F2-T7 E2E de ventanas
 
 ### Fase 3 — Apps principales
 - ⬜ F3-T1 Sobre mí
@@ -116,6 +116,13 @@ Implementar `e2e/windows.spec.ts` (`F2-T7`), ejecutar `pnpm build` + `pnpm test:
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-23 · Antigravity
+- Tareas: Fase 0 (`F0-T1` a `F0-T7`) ✅, Fase 1 (`F1-T1` a `F1-T6`) ✅, Fase 2 (`F2-T1` a `F2-T7`) ✅
+- Hecho: Inicialización de Git local (`main` + `dev/Juanjo`, ignorando video `.mp4`), scaffold Next.js 16 + TS 5.9 strict + Tailwind v4 + cabeceras de seguridad, ESLint flat config con `eslint-plugin-boundaries` v7 y `eslint-plugin-jsdoc`, `scripts/check-docs.ts`, Vitest con cobertura ≥ 80 % y Playwright (`desktop` + `mobile` + axe-core), Husky/lint-staged/commitlint, CI/CD (`ci.yml`, `deploy.yml`, `release-please.yml`, smoke tests), documentación base + ADR 0001 y ADR 0002, esquemas Zod + `ContentRepository` + selectores puros + generador JSON Schema + validador de contenido + contenido semilla + factories, gestor de ventanas puro con TDD, `KeyValueStorage` + stores Zustand, registro OCP de apps perezosas, `WindowFrame`/`WindowLayer`, `Desktop` con fondo de topología en `<canvas>`, `Taskbar`, sistema de temas claro/oscuro + 5 acentos AA y E2E de ventanas.
+- Decisiones: TypeScript `^5.9.3` por compatibilidad de peer deps con `eslint-config-next@16.5.3` (documentado en `docs/adr/0001-stack.md`); `z.toJSONSchema()` nativo de Zod v4 para los esquemas de `content/schemas/` (`docs/adr/0002-contenido-como-datos.md`); estética propia "Obsidian Telemetry / Editorial Studio" con grafo de datos y nube en canvas.
+- Problemas: 14 marcadores `TODO(juan)` abiertos en `content/*.json` para datos personales pendientes de confirmar por Juan (correo público, LinkedIn, nivel Aptis, fechas exactas y enlaces de proyectos).
+- Siguiente paso: Iniciar Fase 3 (`F3-T1` · app Sobre mí).
 
 <!--
 ### AAAA-MM-DD · Claude Code | Antigravity

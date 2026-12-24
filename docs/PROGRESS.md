@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 2 — Núcleo del SO
-- **Tarea en curso:** F2-T5 y F2-T6 · Desktop, Taskbar y Tokens de diseño/temas
-- **Siguiente tarea:** F2-T5 · `Desktop`, `Taskbar` y tokens de diseño claro/oscuro + acentos (`F2-T6`)
+- **Tarea en curso:** F2-T7 · E2E de ventanas
+- **Siguiente tarea:** F2-T7 · Pruebas E2E del flujo 2 (abrir, enfocar, minimizar, restaurar, maximizar, arrastrar dentro de pantalla y cerrar)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `Desktop` (fondo técnico de telemetría/constelación de datos, íconos de un solo clic con texto siempre visible, estado vacío amable), `Taskbar` (Inicio, apps abiertas con nombre, botón "Hoja de vida" y "?" siempre visibles, cambio rápido de tema y reloj) y tokens claro/oscuro + 5 acentos en `globals.css`, conectados en `src/app/page.tsx`, más E2E `F2-T7`.
+Implementar `e2e/windows.spec.ts` (`F2-T7`), ejecutar `pnpm build` + `pnpm test:e2e` en desktop y mobile, y cerrar la Fase 2.
 
 ## Checklist por fase
 
@@ -39,8 +39,8 @@ Implementar `Desktop` (fondo técnico de telemetría/constelación de datos, íc
 - ✅ F2-T2 window-store y KeyValueStorage
 - ✅ F2-T3 Registro de apps
 - ✅ F2-T4 useDraggable, useResizable y WindowFrame
-- ⬜ F2-T5 Desktop, Taskbar y WindowLayer
-- ⬜ F2-T6 Tokens de diseño y temas
+- ✅ F2-T5 Desktop, Taskbar y WindowLayer
+- ✅ F2-T6 Tokens de diseño y temas
 - ⬜ F2-T7 E2E de ventanas
 
 ### Fase 3 — Apps principales

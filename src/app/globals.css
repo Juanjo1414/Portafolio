@@ -1,24 +1,139 @@
 @import 'tailwindcss';
 
 /**
- * Tokens visuales base de JuanjoOS.
+ * Sistema de tokens de diseño de JuanjoOS (`F2-T6`).
  *
- * La paleta principal combina profundidad obsidiana-pizarra con acentos cian y
- * esmeralda inspirados en infraestructura en la nube, grafos de datos y sistemas
- * modernos. Los temas completo (claro/oscuro) y colores de acento se expandirán
- * en la Fase 2 (F2-T6).
+ * Estética propia inspirada en ingeniería de sistemas, grafos de datos y nube:
+ * - Tema oscuro ("Obsidian Telemetry"): superficies pizarra profundas, cristal
+ *   esmerilado de alto contraste y líneas de retícula sutiles.
+ * - Tema claro ("Editorial Studio"): porcelana limpia con sombras suaves y
+ *   tinta profunda garantizando contraste WCAG AA en todos los acentos.
  */
-:root {
-  --surface-bg: #070b14;
-  --surface-panel: rgba(13, 19, 33, 0.84);
-  --surface-border: rgba(148, 163, 184, 0.18);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-bg: #050811;
+  --surface-grid: rgba(148, 163, 184, 0.06);
+  --surface-window: rgba(10, 16, 30, 0.88);
+  --surface-window-body: rgba(8, 13, 25, 0.74);
+  --surface-titlebar: rgba(15, 23, 42, 0.92);
+  --surface-taskbar: rgba(10, 16, 30, 0.84);
+  --surface-elevated: rgba(15, 23, 42, 0.68);
+  --surface-hover: rgba(148, 163, 184, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-window: 0 24px 64px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --radius-window: 16px;
+  --radius-control: 10px;
+
+  /* Acento por defecto: cian */
   --accent: #38bdf8;
   --accent-strong: #0ea5e9;
-  --accent-contrast: #04131f;
-  --radius-window: 14px;
-  --radius-control: 10px;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-ring: rgba(56, 189, 248, 0.35);
+  --accent-contrast: #031524;
+  --border-active: rgba(56, 189, 248, 0.55);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --surface-bg: #eef2f7;
+  --surface-grid: rgba(15, 23, 42, 0.06);
+  --surface-window: rgba(255, 255, 255, 0.92);
+  --surface-window-body: rgba(248, 250, 252, 0.88);
+  --surface-titlebar: rgba(241, 245, 249, 0.96);
+  --surface-taskbar: rgba(255, 255, 255, 0.88);
+  --surface-elevated: rgba(255, 255, 255, 0.85);
+  --surface-hover: rgba(15, 23, 42, 0.07);
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --shadow-window: 0 22px 54px -16px rgba(15, 23, 42, 0.22), 0 2px 10px rgba(15, 23, 42, 0.08);
+
+  --accent: #0369a1;
+  --accent-strong: #075985;
+  --accent-soft: rgba(3, 105, 161, 0.12);
+  --accent-ring: rgba(3, 105, 161, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(3, 105, 161, 0.55);
+}
+
+/* Paletas de color de acento calibradas para contraste AA en oscuro y claro */
+[data-theme='dark'][data-accent='emerald'] {
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-ring: rgba(52, 211, 153, 0.35);
+  --accent-contrast: #032217;
+  --border-active: rgba(52, 211, 153, 0.55);
+}
+
+[data-theme='light'][data-accent='emerald'] {
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: rgba(4, 120, 87, 0.12);
+  --accent-ring: rgba(4, 120, 87, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(4, 120, 87, 0.55);
+}
+
+[data-theme='dark'][data-accent='indigo'] {
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-ring: rgba(129, 140, 248, 0.38);
+  --accent-contrast: #0c0a29;
+  --border-active: rgba(129, 140, 248, 0.58);
+}
+
+[data-theme='light'][data-accent='indigo'] {
+  --accent: #4338ca;
+  --accent-strong: #3730a3;
+  --accent-soft: rgba(67, 56, 202, 0.12);
+  --accent-ring: rgba(67, 56, 202, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(67, 56, 202, 0.55);
+}
+
+[data-theme='dark'][data-accent='amber'] {
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-ring: rgba(251, 191, 36, 0.36);
+  --accent-contrast: #241502;
+  --border-active: rgba(251, 191, 36, 0.55);
+}
+
+[data-theme='light'][data-accent='amber'] {
+  --accent: #b45309;
+  --accent-strong: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-ring: rgba(180, 83, 9, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(180, 83, 9, 0.55);
+}
+
+[data-theme='dark'][data-accent='rose'] {
+  --accent: #fb7185;
+  --accent-strong: #f43f5e;
+  --accent-soft: rgba(251, 113, 133, 0.15);
+  --accent-ring: rgba(251, 113, 133, 0.38);
+  --accent-contrast: #29040b;
+  --border-active: rgba(251, 113, 133, 0.55);
+}
+
+[data-theme='light'][data-accent='rose'] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-soft: rgba(190, 18, 60, 0.12);
+  --accent-ring: rgba(190, 18, 60, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(190, 18, 60, 0.55);
 }
 
 @layer base {
@@ -35,10 +150,18 @@
       sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+}
+
+.desktop-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--surface-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
 }

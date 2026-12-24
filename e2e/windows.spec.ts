@@ -16,6 +16,7 @@ test.describe('Gestor de ventanas en escritorio', () => {
     page,
     isMobile,
   }) => {
+    test.skip(isMobile, 'En móvil se usa MobileShell (cubierto en e2e/mobile.spec.ts).');
     await page.goto('');
 
     // Abrir "Sobre mí" con un solo clic

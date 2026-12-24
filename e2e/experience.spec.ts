@@ -15,6 +15,7 @@ import { expect, test } from '@playwright/test';
 test.describe('Experiencia completa de JuanjoOS', () => {
   test('flujo 1: arranque, login sin contraseña y entrada al escritorio con notificación', async ({
     page,
+    isMobile,
   }) => {
     // Navegar sin `?skip=1` para probar el ciclo completo de bienvenida inicial.
     await page.goto('/');
@@ -28,13 +29,19 @@ test.describe('Experiencia completa de JuanjoOS', () => {
     await expect(loginScreen.locator('input[type="password"]')).toHaveCount(0);
 
     await loginScreen.getByRole('button', { name: 'Entrar' }).click();
-    await expect(page.getByRole('main', { name: 'Escritorio de JuanjoOS' })).toBeVisible();
+    if (isMobile) {
+      await expect(page.getByRole('main', { name: 'Inicio móvil de JuanjoOS' })).toBeVisible();
+    } else {
+      await expect(page.getByRole('main', { name: 'Escritorio de JuanjoOS' })).toBeVisible();
+    }
     await expect(page.getByTestId('notification-toast')).toBeVisible();
   });
 
   test('flujo 3: menú de inicio busca un proyecto y lo abre directamente en su detalle', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'El menú de inicio y buscador rápido pertenecen al shell de escritorio.');
     await page.goto('');
 
     const taskbar = page.getByRole('region', { name: 'Barra de tareas de JuanjoOS' });
@@ -58,7 +65,9 @@ test.describe('Experiencia completa de JuanjoOS', () => {
 
   test('flujo 7: tema, color de acento y fondo persisten tras recargar la página', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'En móvil el tema se verifica en e2e/mobile.spec.ts.');
     await page.goto('');
 
     await page.getByTestId('desktop-icon-settings').click();
@@ -81,7 +90,9 @@ test.describe('Experiencia completa de JuanjoOS', () => {
 
   test('flujo 10: primera visita muestra Bienvenida, permite saltar recorrido y no se repite', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'La tarjeta de Bienvenida del escritorio aplica a tablet y desktop.');
     await page.goto('');
 
     const welcomeCard = page.getByTestId('welcome-card');
@@ -101,7 +112,9 @@ test.describe('Experiencia completa de JuanjoOS', () => {
 
   test('flujo 10b: botón de hoja de vida en la Bienvenida abre el CV en un clic', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'La tarjeta de Bienvenida del escritorio aplica a tablet y desktop.');
     await page.goto('');
 
     const welcomeCard = page.getByTestId('welcome-card');
@@ -113,7 +126,9 @@ test.describe('Experiencia completa de JuanjoOS', () => {
 
   test('flujo 11: botón de Ayuda abre las preguntas frecuentes, repite el recorrido y cumple axe', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'En móvil la app Ayuda se verifica en e2e/mobile.spec.ts.');
     await page.goto('');
 
     const taskbar = page.getByRole('region', { name: 'Barra de tareas de JuanjoOS' });

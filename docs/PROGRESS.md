@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 5 — Responsive y móvil
-- **Tarea en curso:** ninguna (Fase 4 completada; falta prueba presencial F4-T11 con usuarios reales)
-- **Siguiente tarea:** F5-T1 · Selección de shell (`useMediaQuery` sin *hydration mismatch*)
+- **Fase:** 6 — Asistente IA
+- **Tarea en curso:** ninguna (Fase 5 completada en `dev/Juanjo`)
+- **Siguiente tarea:** F6-T1 · Interfaces (`ChatModel`, `RateLimiter`), validación Zod y `ChatService`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fases 0, 1, 2, 3 y 4 (código y E2E) completadas en `dev/Juanjo`. Empezar Fase 5 con `F5-T1` (`useMediaQuery` y selección de shell móvil `< 768 px`, tablet `768–1023 px` con ventanas maximizadas y escritorio `≥ 1024 px`). `F4-T11` queda pendiente para que Juan realice la prueba presencial de usabilidad con ≥ 3 personas no técnicas.
+Fases 0, 1, 2, 3, 4 (código y E2E) y 5 completadas en `dev/Juanjo`. Empezar Fase 6 con `F6-T1` (interfaces `ChatModel` y `RateLimiter`, esquemas Zod de peticiones y `ChatService` probado con fakes). `F4-T11` queda pendiente para que Juan realice la prueba presencial de usabilidad con ≥ 3 personas no técnicas.
 
 ## Checklist por fase
 
@@ -64,11 +64,11 @@ Fases 0, 1, 2, 3 y 4 (código y E2E) completadas en `dev/Juanjo`. Empezar Fase 5
 - ⬜ F4-T11 Primera prueba de usabilidad (≥ 3 personas) *(pendiente de validación presencial por Juan)*
 
 ### Fase 5 — Responsive y móvil
-- ⬜ F5-T1 Selección de shell
-- ⬜ F5-T2 MobileShell
-- ⬜ F5-T3 Tablet
-- ⬜ F5-T4 Revisión en todos los anchos
-- ⬜ F5-T5 E2E móvil y axe
+- ✅ F5-T1 Selección de shell
+- ✅ F5-T2 MobileShell
+- ✅ F5-T3 Tablet
+- ✅ F5-T4 Revisión en todos los anchos
+- ✅ F5-T5 E2E móvil y axe
 
 ### Fase 6 — Asistente IA
 - ⬜ F6-T1 Interfaces, validación y ChatService
@@ -116,6 +116,13 @@ Fases 0, 1, 2, 3 y 4 (código y E2E) completadas en `dev/Juanjo`. Empezar Fase 5
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-23 (parte 4) · Antigravity
+- Tareas: Fase 5 (`F5-T1` a `F5-T5`) ✅
+- Hecho: Implementados `shell-mode.ts` puro (`resolveShellMode`), `useMediaQuery` y `useShellMode` basados en `useSyncExternalStore` (sin *hydration mismatch*, mostrando `BootScreen` mientras monta en cliente), `MobileShell` y `MobileAppView` (cabecera con fecha, ayuda y tema, tarjeta de perfil con botón CV, cuadrícula de apps, dock inferior de 4 apps, apps a pantalla completa con carga perezosa e integración de `window.history` para botón atrás), modo tablet (`preferMaximized` en `window-store.ts`, `disableResize` y botones de 44×44 px en `WindowFrame`), pulido responsive (`overflow-x-hidden` y chips táctiles en `ProjectsApp`/`HelpApp`, `min-h-11` en pestañas de `Taskbar`), suite E2E `e2e/mobile.spec.ts` (Flujo 8, PDF válido, 360/390/768 px sin overflow y axe-core) y adaptación de `e2e/windows.spec.ts`, `e2e/apps.spec.ts` y `e2e/experience.spec.ts`.
+- Decisiones: `useSyncExternalStore` para cumplir `react-hooks/set-state-in-effect` en React 19 y evitar *flash* de hidratación; `window.history.pushState` preserva el estado existente de Next.js App Router (`...window.history.state`).
+- Problemas: Ninguno bloqueante. Siguen los 14 `TODO(juan)` en `content/*.json` y `F4-T11` (prueba presencial).
+- Siguiente paso: Iniciar Fase 6 (`F6-T1` · interfaces `ChatModel`/`RateLimiter`, validación Zod y `ChatService`).
 
 ### 2026-12-23 (parte 3) · Antigravity
 - Tareas: Fase 4 (`F4-T1` a `F4-T10`) ✅ (`F4-T11` pendiente de prueba presencial con usuarios reales)

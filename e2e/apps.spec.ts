@@ -15,7 +15,9 @@ test.describe('Apps principales y descarga del CV', () => {
   test('recorre Sobre mí, Proyectos, Hoja de vida (PDF válido) y Contacto sin violaciones axe', async ({
     page,
     request,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'En móvil las apps se prueban sobre MobileShell en e2e/mobile.spec.ts.');
     await page.goto('');
 
     // 1. Abrir Sobre mí y navegar a Proyectos desde su botón directo

@@ -50,7 +50,13 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 4. [`src/features/onboarding/`](../src/features/onboarding/README.md) y [`src/features/apps/help/`](../src/features/apps/help/README.md) — Tarjeta de Bienvenida de primera visita con 4 botones grandes, recorrido guiado saltable/repetible, pista por inactividad y app Ayuda alimentada desde `content/site-guide.json`.
 5. [`src/features/apps/settings/index.tsx`](../src/features/apps/settings/index.tsx) y [`src/features/desktop/DesktopBackground.tsx`](../src/features/desktop/DesktopBackground.tsx) — Tema claro/oscuro/sistema, 5 acentos AA, 3 fondos (`telemetry`, `aurora`, `minimal`), interruptor de animaciones, idioma y acciones rápidas.
 
-## 7. Próximos recorridos (se completarán en fases siguientes)
+## 7. Responsive, shell móvil y modo tablet (Fase 5)
 
-- **Responsive y shell móvil nativo** (Fase 5): `useMediaQuery`, `MobileShell` con dock e historial (`history`).
+1. [`src/core/window-manager/shell-mode.ts`](../src/core/window-manager/shell-mode.ts) — Regla pura `resolveShellMode(width, isCoarsePointer)` que decide entre `'mobile'`, `'tablet'` y `'desktop'`.
+2. [`src/shared/hooks/useMediaQuery.ts`](../src/shared/hooks/useMediaQuery.ts) y [`src/shared/hooks/useShellMode.ts`](../src/shared/hooks/useShellMode.ts) — Hooks con `useSyncExternalStore` que evitan _hydration mismatch_ devolviendo `null` antes de montar en cliente.
+3. [`src/features/mobile-shell/`](../src/features/mobile-shell/README.md) — Shell móvil dedicado con cabecera (fecha, ayuda «?» y tema), tarjeta de perfil, cuadrícula de apps, dock inferior fijo de 4 apps y vistas a pantalla completa con integración de `window.history` (botón atrás).
+4. [`src/stores/window-store.ts`](../src/stores/window-store.ts), [`src/features/window/WindowLayer.tsx`](../src/features/window/WindowLayer.tsx) y [`src/features/window/WindowFrame.tsx`](../src/features/window/WindowFrame.tsx) — En modo tablet (`768–1023 px`, o `1024 px` táctil) las ventanas abren maximizadas por defecto (`preferMaximized`), se oculta el tirador de redimensionamiento y los controles suben a `44 × 44 px`.
+
+## 8. Próximos recorridos (se completarán en fases siguientes)
+
 - **Flujo del asistente IA** (Fase 6): mensaje → `/api/chat` → validación Zod → `ChatService` → `RateLimiter` + `KnowledgeBase` + `ChatModel` → streaming.

@@ -5,15 +5,15 @@
 
 ## Estado actual
 - **Fase:** 3 — Apps principales
-- **Tarea en curso:** F3-T2 · Proyectos
-- **Siguiente tarea:** F3-T2 · App Proyectos (galería, filtros por tecnología, buscador, vista de detalle y apertura por `props.projectSlug`)
+- **Tarea en curso:** F3-T3 · Currículum (Hoja de vida)
+- **Siguiente tarea:** F3-T3 · App Hoja de vida (`src/features/apps/resume/`) y generación inicial del PDF descargable desde `content/`
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Implementar `F3-T2` (`src/features/apps/projects/`), dividido en componentes pequeños (`ProjectCard.tsx`, `ProjectDetail.tsx`, `index.tsx`) y sus pruebas con factories.
+Implementar `F3-T3` (`src/features/apps/resume/` con educación, experiencia, habilidades, certificaciones, idiomas y botón de descarga PDF + script `scripts/generate-cv-pdf.ts` para entregar un PDF válido desde `content/`).
 
 ## Checklist por fase
 
@@ -45,7 +45,7 @@ Implementar `F3-T2` (`src/features/apps/projects/`), dividido en componentes peq
 
 ### Fase 3 — Apps principales
 - ✅ F3-T1 Sobre mí
-- ⬜ F3-T2 Proyectos
+- ✅ F3-T2 Proyectos
 - ⬜ F3-T3 Currículum
 - ⬜ F3-T4 Contacto
 - ⬜ F3-T5 Pruebas de apps y E2E de descarga del CV

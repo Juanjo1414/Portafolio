@@ -6,15 +6,15 @@
 ## Estado actual
 - **Fase:** fases técnicas 0–9 implementadas ✅ · contenido real en español e inglés ✅ · rediseño «Valle de Aburrá» ✅
 - **Tarea en curso:** ninguna
-- **Siguiente tarea:** publicar en la cuenta personal de Cloudflare (ver abajo) y hacer las pruebas de usabilidad `F4-T11` / `F9-T5`
+- **Siguiente tarea:** activar la publicación automática (ver abajo) y hacer las pruebas de usabilidad `F4-T11` / `F9-T5`
 - **Última actualización:** 2026-12-24
-- **Versión en producción:** —
+- **Versión en producción:** 0.1.0 en <https://juanjo.somospits.com.co>, publicada a mano el 2026-12-24
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer la próxima sesión (archivo, función, qué falta y cómo verificarlo).
 
-1. Juan crea el token y los secretos de su cuenta **personal** de Cloudflare siguiendo `docs/DESPLIEGUE.md`.
-2. Juan revisa y fusiona el pull request `dev/Juanjo → main`. Al fusionar se publica el sitio.
+1. Juan crea el token de Cloudflare, los dos secretos y la variable `SITE_URL` siguiendo `docs/DESPLIEGUE.md`. Hasta entonces se publica a mano.
+2. Juan agrega `ANTHROPIC_API_KEY` al Worker; sin ella el asistente responde con textos de demostración.
 3. Con la clave de Anthropic puesta, ejecutar `pnpm evals` una vez: el modelo por defecto pasó a `claude-haiku-5-5` y las evaluaciones no se han corrido con él.
 
 ## Checklist por fase

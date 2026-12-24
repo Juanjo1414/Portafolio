@@ -5,6 +5,9 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Dirección pública. Solo ocupa este subdominio; el resto del dominio no se toca.
+  "routes": [{ "pattern": "juanjo.somospits.com.co", "custom_domain": true }],
+  "workers_dev": false,
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "durable_objects": {
     "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimitCounter" }],

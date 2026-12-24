@@ -2,7 +2,7 @@
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?logo=next.js)
 ![React](https://img.shields.io/badge/React-19.3-149eca?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06b6d4?logo=tailwindcss)
 ![Tests](https://img.shields.io/badge/Tests-Vitest_%2B_Playwright-10b981)
 

@@ -113,6 +113,8 @@
 > Problemas o mejoras encontrados fuera del alcance de la tarea en curso.
 
 - Aviso moderado de `terser`, que llega por OpenNext. Solo se usa al compilar y no viaja al sitio. Se corrige cuando OpenNext actualice.
+- `e2e/keyboard-a11y.spec.ts` falla de vez en cuando en local con el equipo cargado: pulsa Ctrl+K antes de que la página responda al teclado. Conviene esperar a que el escritorio esté listo antes de pulsar.
+- `@types/node` quedó en la versión 26 y el proyecto corre sobre Node 24. Los tipos podrían aceptar funciones que Node 24 no tiene; conviene subirlos junto con Node.
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
@@ -167,7 +169,7 @@
 ### 2026-12-23 · Antigravity
 - Tareas: Fase 0 (`F0-T1` a `F0-T7`) ✅, Fase 1 (`F1-T1` a `F1-T6`) ✅, Fase 2 (`F2-T1` a `F2-T7`) ✅
 - Hecho: Inicialización de Git local (`main` + `dev/Juanjo`, ignorando video `.mp4`), scaffold Next.js 16 + TS 5.9 strict + Tailwind v4 + cabeceras de seguridad, ESLint flat config con `eslint-plugin-boundaries` v7 y `eslint-plugin-jsdoc`, `scripts/check-docs.ts`, Vitest con cobertura ≥ 80 % y Playwright (`desktop` + `mobile` + axe-core), Husky/lint-staged/commitlint, CI/CD (`ci.yml`, `deploy.yml`, `release-please.yml`, smoke tests), documentación base + ADR 0001 y ADR 0002, esquemas Zod + `ContentRepository` + selectores puros + generador JSON Schema + validador de contenido + contenido semilla + factories, gestor de ventanas puro con TDD, `KeyValueStorage` + stores Zustand, registro OCP de apps perezosas, `WindowFrame`/`WindowLayer`, `Desktop` con fondo de topología en `<canvas>`, `Taskbar`, sistema de temas claro/oscuro + 5 acentos AA y E2E de ventanas.
-- Decisiones: TypeScript `^5.9.3` por compatibilidad de peer deps con `eslint-config-next@16.5.3` (documentado en `docs/adr/0001-stack.md`); `z.toJSONSchema()` nativo de Zod v4 para los esquemas de `content/schemas/` (`docs/adr/0002-contenido-como-datos.md`); estética propia "Obsidian Telemetry / Editorial Studio" con grafo de datos y nube en canvas.
+- Decisiones: TypeScript `^5.9.3` (desde el 2026-12-24, `^6.0.3`) por compatibilidad de peer deps con `eslint-config-next@16.5.3` (documentado en `docs/adr/0001-stack.md`); `z.toJSONSchema()` nativo de Zod v4 para los esquemas de `content/schemas/` (`docs/adr/0002-contenido-como-datos.md`); estética propia "Obsidian Telemetry / Editorial Studio" con grafo de datos y nube en canvas.
 - Problemas: 14 marcadores `TODO(juan)` abiertos en `content/*.json` para datos personales pendientes de confirmar por Juan (correo público, LinkedIn, nivel Aptis, fechas exactas y enlaces de proyectos).
 - Siguiente paso: Iniciar Fase 3 (`F3-T1` · app Sobre mí).
 

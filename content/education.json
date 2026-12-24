@@ -20,6 +20,18 @@
           "en": "Data Engineering (2026): extraction flows with web scraping and APIs, exploratory analysis in Python and advanced SQL with window functions, materialized views, partitions and indexes."
         },
         {
+          "es": "Big Data: fundamentos de nube con AWS, Google Cloud, Azure y Databricks, que también trabajé en Ingeniería de Datos.",
+          "en": "Big Data: cloud fundamentals with AWS, Google Cloud, Azure and Databricks, also covered in Data Engineering."
+        },
+        {
+          "es": "Implementación e Integración de Software: pruebas, prácticas DevOps, arquitecturas de software y MLOps.",
+          "en": "Software Implementation and Integration: testing, DevOps practices, software architectures and MLOps."
+        },
+        {
+          "es": "En curso (2026): datos y nube (AWS) en DataCamp, Claude Code 101 en Claude Academy y desarrollo con IA en Lab10.",
+          "en": "In progress (2026): data and cloud (AWS) at DataCamp, Claude Code 101 at Claude Academy and AI development at Lab10."
+        },
+        {
           "es": "Mentoría entre pares: apoyo a entre 3 y 5 compañeros para superar bloqueos técnicos en Java, inteligencia artificial y desarrollo de software.",
           "en": "Peer mentoring: helped 3 to 5 classmates get past technical blockers in Java, artificial intelligence and software development."
         }

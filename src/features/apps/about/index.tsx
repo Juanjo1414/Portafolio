@@ -69,7 +69,7 @@ export default function AboutApp(): ReactNode {
               {profile.availability.open ? t('about.available') : t('about.unavailable')}
             </span>
           </div>
-          <p className="text-sm font-medium text-[var(--accent)]">
+          <p className="text-sm font-medium text-balance text-[var(--accent)]">
             {resolveLocalized(profile.headline, locale)}
           </p>
           <p className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">

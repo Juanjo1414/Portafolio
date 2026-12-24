@@ -252,7 +252,7 @@ export function MobileShell(): ReactNode {
               >
                 {profile.fullName}
               </h1>
-              <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-[var(--text-secondary)]">
+              <p className="mt-0.5 line-clamp-3 text-xs leading-snug text-balance text-[var(--text-secondary)]">
                 {resolveLocalized(profile.headline, locale)}
               </p>
             </div>

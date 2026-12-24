@@ -112,8 +112,7 @@
 ## Pendientes detectados
 > Problemas o mejoras encontrados fuera del alcance de la tarea en curso.
 
-- Aviso moderado de `terser`, que llega por OpenNext. Solo se usa al compilar y no viaja al sitio. Se corrige cuando OpenNext actualice.
-- `e2e/keyboard-a11y.spec.ts` falla de vez en cuando en local con el equipo cargado: pulsa Ctrl+K antes de que la página responda al teclado. Conviene esperar a que el escritorio esté listo antes de pulsar.
+- `terser` está forzado a una versión corregida en `pnpm-workspace.yaml`, porque OpenNext fija una con un aviso de seguridad. Quitar la regla cuando OpenNext actualice.
 - `@types/node` quedó en la versión 26 y el proyecto corre sobre Node 24. Los tipos podrían aceptar funciones que Node 24 no tiene; conviene subirlos junto con Node.
 
 ## Bitácora de sesiones

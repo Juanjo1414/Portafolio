@@ -6,3 +6,8 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - lucide-react@1.96.0
+
+# OpenNext fija terser 5.46.0, que tiene un aviso de seguridad (puede filtrar código fuente en los mapas).
+# Se puede quitar cuando `pnpm why terser` muestre 5.51.3 o posterior sin esta regla.
+overrides:
+  'terser@>=5.0.0 <5.51.3': ^5.51.3

@@ -4,6 +4,7 @@
  * Barra de tareas inferior fija de JuanjoOS (`Taskbar`).
  *
  * Cumple las reglas de usabilidad de `AGENTS.md` (sección 7):
+ * - Botón «Inicio» que despliega el menú de inicio con buscador (`Ctrl + K`).
  * - Muestra ícono **y nombre visible** de cada ventana abierta (también si está minimizada).
  * - Mantiene siempre a la vista el botón «Hoja de vida» y el botón de ayuda «?».
  * - Permite alternar el tema (claro/oscuro) en un clic y muestra un reloj discreto.
@@ -13,9 +14,11 @@ import { FileText, HelpCircle, LayoutGrid, Moon, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { getAppById, toWindowAppSpec } from '@/config/apps';
 import type { AppId } from '@/core/window-manager/types';
+import { useHotkeys } from '@/shared/hooks/useHotkeys';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
 import { AppIcon } from '@/shared/ui/AppIcon';
+import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
 
@@ -36,7 +39,7 @@ function formatClock(date: Date): string {
 /**
  * Barra de tareas flotante de JuanjoOS.
  *
- * @returns Barra inferior accesible con accesos directos, ventanas abiertas y bandeja.
+ * @returns Barra inferior accesible con menú de inicio, ventanas abiertas y bandeja.
  */
 export function Taskbar(): ReactNode {
   const { locale, t } = useT();
@@ -46,6 +49,10 @@ export function Taskbar(): ReactNode {
   const toggleFromTaskbar = useWindowStore((s) => s.toggleFromTaskbar);
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const startMenuOpen = useSessionStore((s) => s.startMenuOpen);
+  const toggleStartMenu = useSessionStore((s) => s.toggleStartMenu);
+  const setStartMenuOpen = useSessionStore((s) => s.setStartMenuOpen);
+  const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
 
   const [clockText, setClockText] = useState<string>('');
 
@@ -56,9 +63,19 @@ export function Taskbar(): ReactNode {
     return () => window.clearInterval(timer);
   }, []);
 
+  useHotkeys([
+    {
+      key: 'k',
+      ctrlOrMeta: true,
+      handler: toggleStartMenu,
+    },
+  ]);
+
   const handleOpenApp = (appId: AppId): void => {
     const app = getAppById(appId);
     if (!app) return;
+    setStartMenuOpen(false);
+    markWelcomeSeen();
     openApp(toWindowAppSpec(app, locale));
   };
 
@@ -74,8 +91,15 @@ export function Taskbar(): ReactNode {
       <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
-          onClick={() => handleOpenApp('about')}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+          aria-expanded={startMenuOpen}
+          aria-controls="start-menu-panel"
+          onClick={toggleStartMenu}
+          className={cn(
+            'inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors',
+            startMenuOpen
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+              : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]',
+          )}
         >
           <LayoutGrid className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
           <span>{t('taskbar.start')}</span>

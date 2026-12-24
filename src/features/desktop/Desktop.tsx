@@ -3,10 +3,11 @@
 /**
  * Escritorio principal de JuanjoOS (`Desktop`).
  *
- * Muestra el fondo técnico de telemetría, una franja superior discreta con la
- * identidad del perfil (leída desde `PortfolioContent`, nunca escrita a mano),
- * los accesos directos de un solo clic y una tarjeta de guía amable cuando no
- * hay ninguna ventana abierta para evitar pantallas vacías.
+ * Muestra el fondo configurable, una franja superior discreta con la identidad
+ * del perfil (leída desde `PortfolioContent`, nunca escrita a mano), los
+ * accesos directos de un solo clic, la pista suave por inactividad y, cuando no
+ * hay ventanas visibles, la tarjeta de Bienvenida (primera visita) o una guía
+ * compacta para que nunca exista una pantalla vacía.
  */
 
 import { FileText, FolderKanban } from 'lucide-react';
@@ -15,8 +16,10 @@ import { getAppById, getDesktopApps, toWindowAppSpec } from '@/config/apps';
 import { SITE_CONFIG } from '@/config/site';
 import { resolveLocalized } from '@/core/content/selectors';
 import type { AppId } from '@/core/window-manager/types';
+import { InactivityHint, WelcomeCard } from '@/features/onboarding';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
+import { useSessionStore } from '@/stores/session-store';
 import { useWindowStore } from '@/stores/window-store';
 import { DesktopBackground } from './DesktopBackground';
 import { DesktopIcon } from './DesktopIcon';
@@ -32,6 +35,8 @@ export function Desktop(): ReactNode {
   const windows = useWindowStore((s) => s.windows);
   const openApp = useWindowStore((s) => s.openApp);
   const setViewport = useWindowStore((s) => s.setViewport);
+  const welcomeSeen = useSessionStore((s) => s.welcomeSeen);
+  const markWelcomeSeen = useSessionStore((s) => s.markWelcomeSeen);
 
   // Sincroniza el tamaño real del navegador para acotar siempre las ventanas dentro de pantalla.
   useEffect(() => {
@@ -50,6 +55,7 @@ export function Desktop(): ReactNode {
   const handleOpenById = (appId: AppId): void => {
     const app = getAppById(appId);
     if (!app) return;
+    markWelcomeSeen();
     openApp(toWindowAppSpec(app, locale));
   };
 
@@ -80,62 +86,72 @@ export function Desktop(): ReactNode {
       </header>
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-3 pb-4 lg:flex-row lg:items-start lg:justify-between lg:overflow-hidden">
-        <nav
-          aria-label="Aplicaciones del escritorio"
-          className="order-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:order-1 lg:grid-cols-1"
-        >
-          {desktopApps.map((app) => (
-            <DesktopIcon
-              key={app.id}
-              app={app}
-              isOpen={openAppIds.has(app.id)}
-              onOpen={() => openApp(toWindowAppSpec(app, locale))}
-            />
-          ))}
-        </nav>
-
-        {!hasVisibleWindows && (
-          <section
-            aria-labelledby="desktop-hero-heading"
-            className="order-1 w-full max-w-xl rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] p-6 shadow-[var(--shadow-window)] backdrop-blur-xl lg:order-2 lg:mx-auto lg:my-auto lg:p-8"
+        <div className="order-2 flex flex-col gap-3 lg:order-1">
+          <nav
+            aria-label="Aplicaciones del escritorio"
+            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1"
           >
-            <p className="font-mono text-xs tracking-wider text-[var(--accent)] uppercase">
-              {SITE_CONFIG.osName} · v{SITE_CONFIG.version}
-            </p>
-            <h1
-              id="desktop-hero-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+            {desktopApps.map((app) => (
+              <DesktopIcon
+                key={app.id}
+                app={app}
+                isOpen={openAppIds.has(app.id)}
+                onOpen={() => {
+                  markWelcomeSeen();
+                  openApp(toWindowAppSpec(app, locale));
+                }}
+              />
+            ))}
+          </nav>
+
+          <InactivityHint />
+        </div>
+
+        {!hasVisibleWindows &&
+          (welcomeSeen ? (
+            <section
+              aria-labelledby="desktop-hero-heading"
+              className="order-1 w-full max-w-xl rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] p-6 shadow-[var(--shadow-window)] backdrop-blur-xl lg:order-2 lg:mx-auto lg:my-auto lg:p-8"
             >
-              {profile.fullName}
-            </h1>
-            <p className="mt-2 text-sm font-medium text-[var(--text-secondary)]">
-              {resolveLocalized(profile.headline, locale)}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-              {t('desktop.emptyDescription')}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => handleOpenById('resume')}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
+              <p className="font-mono text-xs tracking-wider text-[var(--accent)] uppercase">
+                {SITE_CONFIG.osName} · v{SITE_CONFIG.version}
+              </p>
+              <h1
+                id="desktop-hero-heading"
+                className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
               >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>{t('desktop.openResumeCta')}</span>
-              </button>
+                {profile.fullName}
+              </h1>
+              <p className="mt-2 text-sm font-medium text-[var(--text-secondary)]">
+                {resolveLocalized(profile.headline, locale)}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                {t('desktop.emptyDescription')}
+              </p>
 
-              <button
-                type="button"
-                onClick={() => handleOpenById('projects')}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-              >
-                <FolderKanban className="h-4 w-4" aria-hidden="true" />
-                <span>{t('desktop.openProjectsCta')}</span>
-              </button>
-            </div>
-          </section>
-        )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleOpenById('resume')}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('desktop.openResumeCta')}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleOpenById('projects')}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                >
+                  <FolderKanban className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('desktop.openProjectsCta')}</span>
+                </button>
+              </div>
+            </section>
+          ) : (
+            <WelcomeCard />
+          ))}
       </div>
     </main>
   );

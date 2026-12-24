@@ -72,6 +72,28 @@ describe('Infraestructura del asistente IA', () => {
     expect(output).toBe('Hola Juanjo');
   });
 
+  it('AnthropicChatModel avisa si la respuesta falla después de haber empezado', async () => {
+    const ssePayload = [
+      'data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"Hola "}}\n',
+      'event: error\n',
+      'data: {"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}\n',
+    ].join('');
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(ssePayload, { status: 200 }));
+
+    const received: string[] = [];
+    const readReply = async (): Promise<void> => {
+      const stream = new AnthropicChatModel({ apiKey: 'test-key' }).stream({
+        system: 'sys',
+        messages: [{ role: 'user', content: 'hola' }],
+        maxTokens: 100,
+      });
+      for await (const chunk of stream) received.push(chunk);
+    };
+
+    await expect(readReply()).rejects.toThrow('overloaded_error');
+    expect(received).toEqual(['Hola ']);
+  });
+
   it('AnthropicChatModel apaga el razonamiento y respeta la señal de cancelación', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')

@@ -12,6 +12,48 @@ const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
 const DEFAULT_MODEL = 'claude-haiku-5-5';
 
+/** Parte de los eventos SSE de Anthropic que usa el adaptador. */
+interface AnthropicStreamEvent {
+  type?: string;
+  delta?: { type?: string; text?: string };
+  error?: { type?: string };
+}
+
+/**
+ * Interpreta una línea `data:` del flujo.
+ *
+ * @param line  Línea del flujo, con o sin espacios alrededor.
+ * @returns El evento, o `null` si la línea no trae un JSON válido.
+ */
+function parseEvent(line: string): AnthropicStreamEvent | null {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith('data:')) return null;
+  try {
+    return JSON.parse(trimmed.slice(5)) as AnthropicStreamEvent;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Extrae el texto que aporta una línea del flujo.
+ *
+ * Anthropic puede fallar cuando ya respondió 200 (por ejemplo, por sobrecarga) y
+ * lo avisa con un evento `error`. Se lanza para que la ruta le diga a la persona
+ * que la respuesta quedó incompleta.
+ *
+ * @param line  Línea del flujo SSE.
+ * @returns El fragmento de texto, o `null` si la línea no trae texto.
+ */
+function readTextDelta(line: string): string | null {
+  const event = parseEvent(line);
+  if (event?.type === 'error') {
+    throw new Error(`Anthropic stream failed: ${event.error?.type ?? 'unknown_error'}`);
+  }
+  if (event?.type !== 'content_block_delta' || event.delta?.type !== 'text_delta') return null;
+  return event.delta.text ?? null;
+}
+
 /** Opciones de configuración de `AnthropicChatModel`. */
 export interface AnthropicChatModelOptions {
   /** Clave privada `ANTHROPIC_API_KEY` leída solo en el servidor. */
@@ -87,26 +129,8 @@ export class AnthropicChatModel implements ChatModel {
         buffer = lines.pop() ?? '';
 
         for (const rawLine of lines) {
-          const line = rawLine.trim();
-          if (!line.startsWith('data:')) continue;
-          const payload = line.slice(5).trim();
-          if (!payload || payload === '[DONE]') continue;
-
-          try {
-            const event = JSON.parse(payload) as {
-              type?: string;
-              delta?: { type?: string; text?: string };
-            };
-            if (
-              event.type === 'content_block_delta' &&
-              event.delta?.type === 'text_delta' &&
-              typeof event.delta.text === 'string'
-            ) {
-              yield event.delta.text;
-            }
-          } catch {
-            // Ignoramos líneas parciales que no correspondan a JSON completo.
-          }
+          const text = readTextDelta(rawLine);
+          if (text) yield text;
         }
       }
     })();

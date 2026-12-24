@@ -11,7 +11,7 @@
 import type { Position, Size, ViewportConstraints, WindowState } from './types';
 
 /** Altura reservada por defecto para la barra de tareas inferior. */
-export const DEFAULT_TASKBAR_HEIGHT = 68;
+export const DEFAULT_TASKBAR_HEIGHT = 84;
 
 /** Margen mínimo en píxeles que siempre debe quedar accesible de la barra de título. */
 export const MIN_VISIBLE_TITLEBAR_PX = 40;

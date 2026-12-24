@@ -12,17 +12,7 @@
 import type { ReactNode } from 'react';
 import type { AppDefinition } from '@/config/apps';
 import { useT } from '@/shared/i18n/useT';
-import { cn } from '@/shared/lib/cn';
-import { AppIcon } from '@/shared/ui/AppIcon';
-
-const BADGE_STYLES: Record<AppDefinition['badgeAccent'], string> = {
-  cyan: 'bg-sky-500/15 text-sky-400 border-sky-400/25',
-  emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-400/25',
-  indigo: 'bg-indigo-500/15 text-indigo-400 border-indigo-400/25',
-  amber: 'bg-amber-500/15 text-amber-400 border-amber-400/25',
-  rose: 'bg-rose-500/15 text-rose-400 border-rose-400/25',
-  slate: 'bg-slate-500/15 text-[var(--text-secondary)] border-[var(--border-subtle)]',
-};
+import { AppTile } from '@/shared/ui/AppTile';
 
 /** Propiedades recibidas por `DesktopIcon`. */
 export interface DesktopIconProps {
@@ -42,41 +32,29 @@ export interface DesktopIconProps {
  */
 export function DesktopIcon({ app, isOpen, onOpen }: DesktopIconProps): ReactNode {
   const { t } = useT();
-  const label = t(app.titleKey);
-  const subtitle = t(app.shortKey);
 
   return (
     <button
       type="button"
       onClick={onOpen}
+      title={t(app.shortKey)}
       data-testid={`desktop-icon-${app.id}`}
-      className={cn(
-        'group flex min-h-14 w-44 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-[border-color,box-shadow,transform]',
-        'border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md',
-        'hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-lg',
-      )}
+      className="group relative flex w-24 flex-col items-center gap-1.5 rounded-2xl px-1 py-2 transition-colors hover:bg-[var(--surface-hover)]"
     >
-      <span
-        className={cn(
-          'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform group-hover:scale-105',
-          BADGE_STYLES[app.badgeAccent],
-        )}
-      >
-        <AppIcon name={app.icon} className="h-5 w-5" />
-        {isOpen && (
-          <span
-            aria-hidden="true"
-            className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] ring-2 ring-[var(--surface-bg)]"
-          />
-        )}
+      <AppTile
+        icon={app.icon}
+        color={app.badgeAccent}
+        className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
+      />
+      <span className="desktop-label text-center text-xs leading-tight font-medium">
+        {t(app.titleKey)}
       </span>
-
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
-          {label}
-        </span>
-        <span className="block truncate text-xs text-[var(--text-muted)]">{subtitle}</span>
-      </span>
+      {isOpen && (
+        <span
+          aria-hidden="true"
+          className="absolute top-1 right-4 h-2.5 w-2.5 rounded-full bg-white shadow"
+        />
+      )}
     </button>
   );
 }

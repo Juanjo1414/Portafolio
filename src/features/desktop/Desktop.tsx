@@ -13,7 +13,6 @@
 import { FileText, FolderKanban } from 'lucide-react';
 import { type ReactNode, useEffect } from 'react';
 import { getAppById, getDesktopApps, toWindowAppSpec } from '@/config/apps';
-import { SITE_CONFIG } from '@/config/site';
 import { resolveLocalized } from '@/core/content/selectors';
 import type { AppId } from '@/core/window-manager/types';
 import { InactivityHint, WelcomeCard } from '@/features/onboarding';
@@ -62,97 +61,65 @@ export function Desktop(): ReactNode {
   return (
     <main
       aria-label={t('desktop.regionLabel')}
-      className="relative flex h-dvh w-full flex-col overflow-hidden pb-[76px]"
+      className="relative flex h-dvh w-full overflow-hidden pb-[84px]"
     >
       <DesktopBackground />
 
-      <header className="relative z-10 flex items-center justify-between gap-4 px-5 pt-4 pb-2">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-1.5 backdrop-blur-md">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-          <span className="font-mono text-xs font-semibold tracking-wide text-[var(--text-primary)]">
-            {SITE_CONFIG.osName}
-          </span>
-          <span aria-hidden="true" className="text-xs text-[var(--text-muted)]">
-            ·
-          </span>
-          <span className="hidden text-xs text-[var(--text-secondary)] sm:inline">
-            {profile.fullName}
-          </span>
-        </div>
-
-        <p className="hidden font-mono text-xs text-[var(--text-muted)] md:block">
-          {profile.location}
-        </p>
-      </header>
-
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-3 pb-4 lg:flex-row lg:items-start lg:justify-between lg:overflow-hidden">
-        <div className="order-2 flex flex-col gap-3 lg:order-1">
-          <nav
-            aria-label="Aplicaciones del escritorio"
-            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1"
-          >
-            {desktopApps.map((app) => (
-              <DesktopIcon
-                key={app.id}
-                app={app}
-                isOpen={openAppIds.has(app.id)}
-                onOpen={() => {
-                  markWelcomeSeen();
-                  openApp(toWindowAppSpec(app, locale));
-                }}
-              />
-            ))}
-          </nav>
-
-          <InactivityHint />
-        </div>
-
-        {!hasVisibleWindows &&
-          (welcomeSeen ? (
-            <section
-              aria-labelledby="desktop-hero-heading"
-              className="order-1 w-full max-w-xl rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] p-6 shadow-[var(--shadow-window)] backdrop-blur-xl lg:order-2 lg:mx-auto lg:my-auto lg:p-8"
-            >
-              <p className="font-mono text-xs tracking-wider text-[var(--accent)] uppercase">
-                {SITE_CONFIG.osName} · v{SITE_CONFIG.version}
-              </p>
-              <h1
-                id="desktop-hero-heading"
-                className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
-              >
-                {profile.fullName}
-              </h1>
-              <p className="mt-2 text-sm font-medium text-[var(--text-secondary)]">
-                {resolveLocalized(profile.headline, locale)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-                {t('desktop.emptyDescription')}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleOpenById('resume')}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('desktop.openResumeCta')}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleOpenById('projects')}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-                >
-                  <FolderKanban className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('desktop.openProjectsCta')}</span>
-                </button>
-              </div>
-            </section>
-          ) : (
-            <WelcomeCard />
+      <div className="relative z-10 flex min-h-0 shrink-0 flex-col gap-3 p-3">
+        <nav
+          aria-label={t('desktop.appsLabel')}
+          className="flex min-h-0 flex-1 flex-col flex-wrap content-start gap-1"
+        >
+          {desktopApps.map((app) => (
+            <DesktopIcon
+              key={app.id}
+              app={app}
+              isOpen={openAppIds.has(app.id)}
+              onOpen={() => handleOpenById(app.id)}
+            />
           ))}
+        </nav>
+
+        <InactivityHint />
       </div>
+
+      {!hasVisibleWindows &&
+        (welcomeSeen ? (
+          <section
+            aria-labelledby="desktop-hero-heading"
+            className="relative z-10 flex flex-1 flex-col items-center px-6 pt-[12vh] text-center"
+          >
+            <h1
+              id="desktop-hero-heading"
+              className="desktop-label text-4xl font-semibold tracking-tight text-balance lg:text-5xl"
+            >
+              {profile.fullName}
+            </h1>
+            <p className="desktop-label mt-3 max-w-xl text-sm text-balance">
+              {resolveLocalized(profile.headline, locale)}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleOpenById('resume')}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <span>{t('desktop.openResumeCta')}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenById('projects')}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-window)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+              >
+                <FolderKanban className="h-4 w-4" aria-hidden="true" />
+                <span>{t('desktop.openProjectsCta')}</span>
+              </button>
+            </div>
+          </section>
+        ) : (
+          <WelcomeCard />
+        ))}
     </main>
   );
 }

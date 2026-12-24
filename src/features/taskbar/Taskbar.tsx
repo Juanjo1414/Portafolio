@@ -12,15 +12,22 @@
 
 import { FileText, HelpCircle, LayoutGrid, Moon, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
-import { getAppById, toWindowAppSpec } from '@/config/apps';
+import { getAppById, getPinnedApps, toWindowAppSpec } from '@/config/apps';
 import type { AppId } from '@/core/window-manager/types';
 import { useHotkeys } from '@/shared/hooks/useHotkeys';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
-import { AppIcon } from '@/shared/ui/AppIcon';
+import { AppTile } from '@/shared/ui/AppTile';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
+import { buildDockEntries } from './dock-entries';
+
+const DOCK_BUTTON_STYLE =
+  'relative flex min-h-16 min-w-16 max-w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 transition-colors hover:bg-[var(--surface-hover)]';
+const DOCK_LABEL_STYLE = 'max-w-full truncate text-center text-[11px] text-[var(--text-primary)]';
+const TRAY_BUTTON_STYLE =
+  'flex h-11 min-w-11 items-center justify-center rounded-2xl text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)]';
 
 /**
  * Formatea la hora local actual en formato corto `HH:mm`.
@@ -37,7 +44,7 @@ function formatClock(date: Date): string {
 }
 
 /**
- * Barra de tareas flotante de JuanjoOS.
+ * Barra de tareas de JuanjoOS, con forma de dock centrado.
  *
  * @returns Barra inferior accesible con menú de inicio, ventanas abiertas y bandeja.
  */
@@ -87,115 +94,126 @@ export function Taskbar(): ReactNode {
   };
   const toggleLocale = (): void => setLocale(locale === 'es' ? 'en' : 'es');
 
+  const dockEntries = buildDockEntries(
+    getPinnedApps().map((app) => app.id),
+    windows,
+  );
+
   return (
     <footer
       role="region"
       aria-label={t('taskbar.regionLabel')}
-      className="fixed right-0 bottom-0 left-0 z-30 flex h-[68px] items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface-taskbar)] px-3 backdrop-blur-xl sm:px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-2 z-30 flex h-[72px] justify-center px-2"
     >
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="pointer-events-auto flex max-w-full items-center gap-2 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-taskbar)] px-2 shadow-[var(--shadow-window)] backdrop-blur-xl">
         <button
           type="button"
           aria-expanded={startMenuOpen}
           aria-controls="start-menu-panel"
           onClick={toggleStartMenu}
-          className={cn(
-            'inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors',
-            startMenuOpen
-              ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-              : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]',
-          )}
+          className={cn(DOCK_BUTTON_STYLE, startMenuOpen && 'bg-[var(--surface-hover)]')}
         >
-          <LayoutGrid className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-          <span>{t('taskbar.start')}</span>
-        </button>
-      </div>
-
-      <div
-        role="group"
-        aria-label="Ventanas abiertas"
-        className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto px-1"
-      >
-        {windows.map((win) => {
-          const app = getAppById(win.appId);
-          const isActive = focusedId === win.id && win.status !== 'minimized';
-          const isMinimized = win.status === 'minimized';
-
-          return (
-            <button
-              key={win.id}
-              type="button"
-              data-testid={`taskbar-window-${win.appId}`}
-              aria-pressed={isActive}
-              onClick={() => toggleFromTaskbar(win.id)}
-              className={cn(
-                'inline-flex min-h-11 max-w-48 shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm transition-colors',
-                isActive
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--text-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
-                isMinimized && 'opacity-75',
-              )}
-            >
-              {app && <AppIcon name={app.icon} className="h-4 w-4 shrink-0 text-[var(--accent)]" />}
-              <span className="truncate">{win.title}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
-          onClick={() => handleOpenApp('resume')}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90 sm:text-sm"
-        >
-          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{t('taskbar.resumeShortcut')}</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)]">
+            <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className={DOCK_LABEL_STYLE}>{t('taskbar.start')}</span>
         </button>
 
-        <button
-          type="button"
-          title={t('taskbar.helpShortcut')}
-          aria-label={t('taskbar.helpShortcut')}
-          onClick={() => handleOpenApp('help')}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+        <div
+          role="group"
+          aria-label={t('taskbar.openWindows')}
+          className="flex min-w-0 items-center gap-1 overflow-x-auto"
         >
-          <HelpCircle className="h-4 w-4" aria-hidden="true" />
-        </button>
+          {dockEntries.map((entry) => {
+            const app = getAppById(entry.appId);
+            if (!app) return null;
+            const win = entry.kind === 'window' ? entry.window : null;
+            const isActive = win !== null && focusedId === win.id && win.status !== 'minimized';
 
-        <button
-          type="button"
-          title={t('taskbar.langToggle')}
-          aria-label={`${locale.toUpperCase()} — ${t('taskbar.langToggle')}`}
-          data-testid="taskbar-lang-toggle"
-          onClick={toggleLocale}
-          className="hidden h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 font-mono text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] sm:flex"
-        >
-          {locale.toUpperCase()}
-        </button>
+            return (
+              <button
+                key={win?.id ?? app.id}
+                type="button"
+                data-testid={win ? `taskbar-window-${app.id}` : `dock-launcher-${app.id}`}
+                aria-pressed={win ? isActive : undefined}
+                onClick={() => (win ? toggleFromTaskbar(win.id) : handleOpenApp(app.id))}
+                className={cn(DOCK_BUTTON_STYLE, isActive && 'bg-[var(--surface-hover)]')}
+              >
+                <AppTile
+                  icon={app.icon}
+                  color={app.badgeAccent}
+                  size="sm"
+                  className={cn(win?.status === 'minimized' && 'opacity-60')}
+                />
+                <span className={DOCK_LABEL_STYLE}>{win?.title ?? t(app.titleKey)}</span>
+                {win && (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute bottom-0 h-1 rounded-full bg-[var(--accent)]',
+                      isActive ? 'w-5' : 'w-1.5',
+                    )}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-        <button
-          type="button"
-          title={isLight ? t('taskbar.themeToggleLight') : t('taskbar.themeToggleDark')}
-          aria-label={isLight ? t('taskbar.themeToggleLight') : t('taskbar.themeToggleDark')}
-          onClick={toggleTheme}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-        >
-          {isLight ? (
-            <Moon className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Sun className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
-
-        {clockText && (
-          <time
-            aria-label={`Hora actual ${clockText}`}
-            className="hidden min-w-12 text-right font-mono text-xs font-medium text-[var(--text-secondary)] sm:block"
+        <div className="flex shrink-0 items-center gap-1 border-l border-[var(--border-subtle)] pl-2">
+          <button
+            type="button"
+            onClick={() => handleOpenApp('resume')}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
           >
-            {clockText}
-          </time>
-        )}
+            <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t('taskbar.resumeShortcut')}</span>
+          </button>
+
+          <button
+            type="button"
+            title={t('taskbar.helpShortcut')}
+            aria-label={t('taskbar.helpShortcut')}
+            onClick={() => handleOpenApp('help')}
+            className={TRAY_BUTTON_STYLE}
+          >
+            <HelpCircle className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            title={t('taskbar.langToggle')}
+            aria-label={`${locale.toUpperCase()} — ${t('taskbar.langToggle')}`}
+            data-testid="taskbar-lang-toggle"
+            onClick={toggleLocale}
+            className={cn(TRAY_BUTTON_STYLE, 'hidden text-xs font-semibold sm:flex')}
+          >
+            {locale.toUpperCase()}
+          </button>
+
+          <button
+            type="button"
+            title={isLight ? t('taskbar.themeToggleLight') : t('taskbar.themeToggleDark')}
+            aria-label={isLight ? t('taskbar.themeToggleLight') : t('taskbar.themeToggleDark')}
+            onClick={toggleTheme}
+            className={TRAY_BUTTON_STYLE}
+          >
+            {isLight ? (
+              <Moon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Sun className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+
+          {clockText && (
+            <time
+              aria-label={`${t('taskbar.currentTime')} ${clockText}`}
+              className="hidden min-w-12 pr-2 text-right text-sm font-medium text-[var(--text-primary)] tabular-nums md:block"
+            >
+              {clockText}
+            </time>
+          )}
+        </div>
       </div>
     </footer>
   );

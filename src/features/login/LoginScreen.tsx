@@ -15,6 +15,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { SITE_CONFIG } from '@/config/site';
 import { resolveLocalized } from '@/core/content/selectors';
 import { useT } from '@/shared/i18n/useT';
+import { ValleyScene } from '@/shared/ui/ValleyScene';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 
 /** Propiedades recibidas por `LoginScreen`. */
@@ -75,72 +76,63 @@ export function LoginScreen({ onEnter, onEnterRecruiterMode }: LoginScreenProps)
     <main
       aria-label={SITE_CONFIG.osName}
       data-testid="login-screen"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[var(--surface-bg)] px-6 py-10"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-between gap-8 overflow-hidden px-6 py-[7vh] text-center"
     >
-      <div className="desktop-blueprint-grid pointer-events-none absolute inset-0 opacity-75" />
+      <ValleyScene animated />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 25% 20%, var(--accent-soft), transparent 46%), radial-gradient(circle at 75% 80%, rgba(16, 185, 129, 0.10), transparent 48%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_34rem_24rem_at_50%_72%,var(--surface-bg)_35%,transparent)]"
       />
 
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6 text-center">
+      <div className="relative z-10 min-h-32">
         {timeText && (
-          <div className="space-y-1">
-            <p className="font-mono text-5xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+          <>
+            <p className="desktop-label text-7xl font-semibold tracking-tight tabular-nums sm:text-8xl">
               {timeText}
             </p>
-            <p className="text-sm text-[var(--text-muted)] capitalize">{dateText}</p>
-          </div>
+            <p className="desktop-label text-base first-letter:uppercase">{dateText}</p>
+          </>
         )}
+      </div>
 
-        <section className="flex w-full flex-col items-center gap-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] p-7 shadow-[var(--shadow-window)] backdrop-blur-xl">
-          <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-[var(--accent)] bg-[var(--surface-bg)] shadow-lg">
-            <Image
-              src={profile.photo}
-              alt={profile.fullName}
-              width={96}
-              height={96}
-              unoptimized={isSvg}
-              className="h-full w-full object-cover"
-            />
-          </div>
+      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-4">
+        <Image
+          src={profile.photo}
+          alt={profile.fullName}
+          width={112}
+          height={112}
+          unoptimized={isSvg}
+          className="h-28 w-28 rounded-full object-cover shadow-2xl ring-4 ring-white/20"
+        />
+        <div className="space-y-1">
+          <h1 className="desktop-label text-2xl font-semibold tracking-tight">
+            {profile.fullName}
+          </h1>
+          <p className="desktop-label text-sm text-balance">
+            {resolveLocalized(profile.headline, locale)}
+          </p>
+        </div>
 
-          <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-              {profile.fullName}
-            </h1>
-            <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              {resolveLocalized(profile.headline, locale)}
-            </p>
-          </div>
+        <button
+          type="button"
+          onClick={onEnter}
+          className="inline-flex min-h-12 w-56 items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-base font-semibold text-[var(--accent-contrast)] shadow-xl transition-opacity hover:opacity-90"
+        >
+          <span>{t('login.enter')}</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
 
-          <div className="mt-1 flex w-full flex-col gap-2.5">
-            <button
-              type="button"
-              onClick={onEnter}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-base font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
-            >
-              <span>{t('login.enter')}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+        <button
+          type="button"
+          data-testid="login-recruiter-btn"
+          onClick={onEnterRecruiterMode}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-window)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+        >
+          <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+          <span>{t('login.recruiterCta')}</span>
+        </button>
 
-            <button
-              type="button"
-              data-testid="login-recruiter-btn"
-              onClick={onEnterRecruiterMode}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-            >
-              <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>{t('login.recruiterCta')}</span>
-            </button>
-          </div>
-
-          <p className="text-xs text-[var(--text-muted)]">{t('login.noPasswordNote')}</p>
-        </section>
+        <p className="desktop-label text-xs">{t('login.noPasswordNote')}</p>
       </div>
     </main>
   );

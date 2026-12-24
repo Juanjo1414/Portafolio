@@ -176,12 +176,15 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
     markBootCompletedInSession();
     enterDesktop();
     notifyUnlocked(emitAchievement('entered-desktop'));
-    useNotificationsStore.getState().notify({
-      title: translate('notifications.welcomeTitle', locale),
-      body: translate('notifications.welcomeBody', locale),
-      tone: 'info',
-      durationMs: 6000,
-    });
+    // En la primera visita ya saluda la tarjeta de Bienvenida; el aviso sería repetirlo.
+    if (useSessionStore.getState().welcomeSeen) {
+      useNotificationsStore.getState().notify({
+        title: translate('notifications.welcomeTitle', locale),
+        body: translate('notifications.welcomeBody', locale),
+        tone: 'info',
+        durationMs: 6000,
+      });
+    }
   }, [emitAchievement, enterDesktop, locale, notifyUnlocked]);
 
   const handleEnterRecruiterMode = useCallback((): void => {

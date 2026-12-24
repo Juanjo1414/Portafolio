@@ -53,6 +53,8 @@ export interface AppDefinition {
   readonly showOnDesktop: boolean;
   /** Indica si forma parte del dock principal en móvil. */
   readonly showInDock: boolean;
+  /** Indica si queda anclada en el dock de escritorio aunque esté cerrada. */
+  readonly pinnedToDock?: boolean;
   /** Palabras clave para el buscador del menú de inicio. */
   readonly keywords: readonly string[];
 }
@@ -68,11 +70,12 @@ export const APPS_REGISTRY: readonly AppDefinition[] = [
     icon: 'user',
     badgeAccent: 'cyan',
     load: () => import('@/features/apps/about'),
-    defaultSize: { width: 760, height: 540 },
+    defaultSize: { width: 680, height: 620 },
     minSize: { width: 420, height: 340 },
     singleton: true,
     showOnDesktop: true,
     showInDock: true,
+    pinnedToDock: true,
     keywords: ['sobre mi', 'perfil', 'biografia', 'eia', 'juan', 'quien es'],
   },
   {
@@ -87,6 +90,7 @@ export const APPS_REGISTRY: readonly AppDefinition[] = [
     singleton: true,
     showOnDesktop: true,
     showInDock: true,
+    pinnedToDock: true,
     keywords: ['proyectos', 'portafolio', 'codigo', 'repositorios', 'github', 'demos'],
   },
   {
@@ -115,6 +119,7 @@ export const APPS_REGISTRY: readonly AppDefinition[] = [
     singleton: true,
     showOnDesktop: true,
     showInDock: true,
+    pinnedToDock: true,
     keywords: ['contacto', 'correo', 'email', 'linkedin', 'escribir'],
   },
   {
@@ -129,6 +134,7 @@ export const APPS_REGISTRY: readonly AppDefinition[] = [
     singleton: true,
     showOnDesktop: true,
     showInDock: false,
+    pinnedToDock: true,
     keywords: ['asistente', 'ia', 'chat', 'preguntar', 'inteligencia artificial'],
   },
   {
@@ -233,4 +239,13 @@ export function toWindowAppSpec(app: AppDefinition, locale: Locale = 'es'): Wind
     minSize: app.minSize,
     singleton: app.singleton,
   };
+}
+
+/**
+ * Apps ancladas al dock de escritorio.
+ *
+ * @returns Definiciones con `pinnedToDock`, en el orden del registro.
+ */
+export function getPinnedApps(): readonly AppDefinition[] {
+  return APPS_REGISTRY.filter((app) => app.pinnedToDock);
 }

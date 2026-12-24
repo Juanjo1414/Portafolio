@@ -13,6 +13,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { SITE_CONFIG } from '@/config/site';
 import { useReducedMotion } from '@/shared/hooks/useReducedMotion';
 import { useT } from '@/shared/i18n/useT';
+import { ValleyScene } from '@/shared/ui/ValleyScene';
 
 /** Propiedades recibidas por `BootScreen`. */
 export interface BootScreenProps {
@@ -58,23 +59,14 @@ export function BootScreen({ onComplete, durationMs = 1400 }: BootScreenProps): 
     <main
       aria-label={t('boot.status')}
       data-testid="boot-screen"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[var(--surface-bg)] px-6 text-center"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-6 text-center"
     >
-      <div className="desktop-blueprint-grid pointer-events-none absolute inset-0 opacity-70" />
+      <ValleyScene />
 
-      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--border-active)] bg-[var(--accent-soft)] shadow-2xl">
-          <span className="font-mono text-2xl font-bold tracking-tight text-[var(--accent)]">
-            JJ
-          </span>
-        </div>
-
-        <div className="space-y-1">
-          <h1 className="font-mono text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-            {SITE_CONFIG.osName}
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">{t('boot.status')}</p>
-        </div>
+      <div className="relative z-10 flex w-full max-w-xs flex-col items-center gap-5">
+        <h1 className="desktop-label text-4xl font-semibold tracking-tight">
+          {SITE_CONFIG.osName}
+        </h1>
 
         <div
           role="progressbar"
@@ -82,18 +74,19 @@ export function BootScreen({ onComplete, durationMs = 1400 }: BootScreenProps): 
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
-          className="h-2 w-full overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)]"
+          className="h-1 w-48 overflow-hidden rounded-full bg-[var(--border-strong)]"
         >
           <div
             className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-75"
             style={{ width: `${progress}%` }}
           />
         </div>
+        <p className="desktop-label text-sm">{t('boot.status')}</p>
 
         <button
           type="button"
           onClick={onComplete}
-          className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-5 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+          className="min-h-11 rounded-full border border-[var(--border-strong)] bg-[var(--surface-window)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
         >
           {t('boot.skip')}
         </button>

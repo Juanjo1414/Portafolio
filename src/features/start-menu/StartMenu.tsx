@@ -27,10 +27,10 @@ import { getCvPdfPath } from '@/core/content/selectors';
 import { type SearchableApp, type SearchResult, searchPortfolio } from '@/core/search/search-index';
 import type { AppId } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
-import { AppIcon } from '@/shared/ui/AppIcon';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useSessionStore } from '@/stores/session-store';
 import { useWindowStore } from '@/stores/window-store';
+import { AppTile } from '@/shared/ui/AppTile';
 
 /**
  * Panel flotante del menú de inicio conectado al store de sesión y ventanas.
@@ -119,7 +119,7 @@ export function StartMenu(): ReactNode {
         aria-modal="false"
         aria-label={t('startMenu.regionLabel')}
         data-testid="start-menu"
-        className="fixed bottom-[76px] left-3 z-40 flex max-h-[min(560px,calc(100dvh-96px))] w-[min(420px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] shadow-[var(--shadow-window)] backdrop-blur-xl"
+        className="fixed bottom-[92px] left-1/2 z-40 flex max-h-[min(580px,calc(100dvh-108px))] w-[min(480px,calc(100vw-24px))] -translate-x-1/2 flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-window)] shadow-[var(--shadow-window)] backdrop-blur-xl"
       >
         <div className="border-b border-[var(--border-subtle)] p-4">
           <div className="relative">
@@ -171,11 +171,7 @@ export function StartMenu(): ReactNode {
                           onClick={() => handleOpenApp(item.appId, { props: item.props })}
                           className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-left transition-colors hover:border-[var(--accent)]"
                         >
-                          {app && (
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                              <AppIcon name={app.icon} className="h-4 w-4" />
-                            </span>
-                          )}
+                          {app && <AppTile icon={app.icon} color={app.badgeAccent} size="sm" />}
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
                               {item.title}
@@ -222,24 +218,18 @@ export function StartMenu(): ReactNode {
                 <p className="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
                   {t('startMenu.appsHeading')}
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-5 gap-1">
                   {APPS_REGISTRY.map((app) => (
                     <button
                       key={app.id}
                       type="button"
+                      title={t(app.shortKey)}
                       onClick={() => handleOpenApp(app.id)}
-                      className="flex min-h-12 items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-left transition-colors hover:border-[var(--accent)]"
+                      className="flex flex-col items-center gap-1.5 rounded-2xl px-1 py-2 text-center transition-colors hover:bg-[var(--surface-hover)]"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                        <AppIcon name={app.icon} className="h-4 w-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-semibold text-[var(--text-primary)]">
-                          {t(app.titleKey)}
-                        </span>
-                        <span className="block truncate text-[11px] text-[var(--text-muted)]">
-                          {t(app.shortKey)}
-                        </span>
+                      <AppTile icon={app.icon} color={app.badgeAccent} />
+                      <span className="text-xs leading-tight text-[var(--text-primary)]">
+                        {t(app.titleKey)}
                       </span>
                     </button>
                   ))}

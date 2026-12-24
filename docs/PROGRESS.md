@@ -145,6 +145,13 @@ Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `
 - Problemas: Ninguno bloqueante. Siguen los 14 `TODO(juan)` pendientes en `content/*.json`.
 - Siguiente paso: Iniciar Fase 4 (`F4-T1` · pantalla de arranque y `F4-T2` · login).
 
+### 2026-12-24 · Claude Code
+
+- Tareas: auditoría completa (seguridad, funcionamiento, React y diseño). Sin cambios de código.
+- Hecho: informe en `docs/AUDITORIA.md`; `docs/*.mp4` vuelve a `.gitignore`. Todas las verificaciones y E2E pasan.
+- Problemas: notas `TODO(juan)` y datos falsos visibles, riesgo en `deploy.yml` y chat que falla con respuestas largas.
+- Siguiente paso: que Juan confirme el plan de rediseño; corregir S1, F1 y C1 de la auditoría.
+
 ### 2026-12-23 · Antigravity
 - Tareas: Fase 0 (`F0-T1` a `F0-T7`) ✅, Fase 1 (`F1-T1` a `F1-T6`) ✅, Fase 2 (`F2-T1` a `F2-T7`) ✅
 - Hecho: Inicialización de Git local (`main` + `dev/Juanjo`, ignorando video `.mp4`), scaffold Next.js 16 + TS 5.9 strict + Tailwind v4 + cabeceras de seguridad, ESLint flat config con `eslint-plugin-boundaries` v7 y `eslint-plugin-jsdoc`, `scripts/check-docs.ts`, Vitest con cobertura ≥ 80 % y Playwright (`desktop` + `mobile` + axe-core), Husky/lint-staged/commitlint, CI/CD (`ci.yml`, `deploy.yml`, `release-please.yml`, smoke tests), documentación base + ADR 0001 y ADR 0002, esquemas Zod + `ContentRepository` + selectores puros + generador JSON Schema + validador de contenido + contenido semilla + factories, gestor de ventanas puro con TDD, `KeyValueStorage` + stores Zustand, registro OCP de apps perezosas, `WindowFrame`/`WindowLayer`, `Desktop` con fondo de topología en `<canvas>`, `Taskbar`, sistema de temas claro/oscuro + 5 acentos AA y E2E de ventanas.

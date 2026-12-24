@@ -76,36 +76,40 @@
       "slug": "ascua",
       "title": "Ascua",
       "summary": {
-        "es": "Carta digital para restaurantes: el comensal ve cada plato en 3D y en tamaño real sobre su mesa.",
-        "en": "Digital menu for restaurants: diners see each dish in 3D and life-size on their own table."
+        "es": "Plataforma de carta digital para restaurantes, con platos en 3D y realidad aumentada. Producto de PITS.",
+        "en": "Digital menu platform for restaurants, with dishes in 3D and augmented reality. A PITS product."
       },
       "description": {
-        "es": "El comensal escanea un código QR, abre la carta en su celular y visualiza el plato sobre la mesa en realidad aumentada, sin instalar aplicaciones. Una sola plantilla sirve a varios restaurantes y cada uno tiene su contenido aislado.",
-        "en": "Diners scan a QR code, open the menu on their phone and, with one tap, the dish appears on the table in augmented reality with nothing to install. A single template serves several restaurants, each with its own isolated content."
+        "es": "El comensal escanea un código QR, abre la carta en su celular y ve en 3D los platos que tienen modelo, a tamaño real sobre la mesa. El restaurante administra precios, agotados, fotos, sedes y códigos QR desde su propio panel. Desarrollé la plataforma en equipo: página web, panel y API.",
+        "en": "Diners scan a QR code, open the menu on their phone and see the dishes that have a model in 3D, life-size on the table. The restaurant manages prices, sold-out items, photos, locations and QR codes from its own dashboard. I built the platform as part of a team: website, dashboard and API."
       },
       "role": {
-        "es": "Desarrollo full-stack, DevOps y producto",
-        "en": "Full-stack development, DevOps and product"
+        "es": "Desarrollo full-stack y DevOps · Equipo de PITS",
+        "en": "Full-stack development and DevOps · PITS team"
       },
-      "status": "en-desarrollo",
+      "status": "produccion",
       "featured": true,
       "order": 3,
-      "stack": ["React", "TypeScript", "Vite", "Tailwind", "model-viewer", "Playwright"],
+      "stack": ["TypeScript", "Next.js", "React", "Hono", "Zod", "Cloudflare Workers", "D1", "R2"],
       "highlights": [
         {
-          "es": "Realidad aumentada en iPhone y Android, con visor 3D en los demás equipos.",
-          "en": "Augmented reality on iPhone and Android, with a 3D viewer everywhere else."
+          "es": "API organizada por capas, con una prueba automática que comprueba la dirección de las dependencias.",
+          "en": "Layered API, with an automated test that checks the direction of dependencies."
         },
         {
-          "es": "Integración continua con pruebas de accesibilidad, búsqueda de secretos y auditoría de dependencias.",
-          "en": "Continuous integration with accessibility tests, secret scanning and dependency audits."
+          "es": "Panel con varias sedes, roles y códigos QR que se actualizan sin volver a imprimirlos.",
+          "en": "Dashboard with multiple locations, roles and QR codes that update without reprinting."
+        },
+        {
+          "es": "Integración y despliegue continuos, con verificación de producción y reversión automática si algo falla.",
+          "en": "Continuous integration and deployment, with a production check and automatic rollback on failure."
         }
       ],
       "links": {
-        "repo": "https://github.com/Juanjo1414/ASCUA-DEMO-PAGINA"
+        "demo": "https://ascua.somospits.com.co"
       },
       "cover": "/projects/ascua/cover.webp",
-      "gallery": ["/projects/ascua/restaurante.webp"],
+      "gallery": [],
       "startDate": "2026-10"
     },
     {
@@ -145,6 +149,78 @@
       "startDate": "2026-09"
     },
     {
+      "slug": "carta-digital",
+      "title": "App de carta",
+      "summary": {
+        "es": "La carta que ve el comensal: una sola aplicación para todos los restaurantes de PITS, cada uno con su propio diseño.",
+        "en": "The menu diners see: a single app for every PITS restaurant, each with its own design."
+      },
+      "description": {
+        "es": "Es la aplicación que se abre al escanear el código QR. Lee los platos, precios y agotados que cada restaurante publica en Ascua y los muestra con su identidad. Si la plataforma falla, la carta sigue disponible con una copia de respaldo.",
+        "en": "This is the app that opens when the QR code is scanned. It reads the dishes, prices and sold-out items each restaurant publishes in Ascua and shows them with its own identity. If the platform fails, the menu stays available from a backup copy."
+      },
+      "role": {
+        "es": "Desarrollo frontend · Equipo de PITS",
+        "en": "Front-end development · PITS team"
+      },
+      "status": "produccion",
+      "featured": false,
+      "order": 5,
+      "stack": ["JavaScript", "model-viewer", "Playwright", "Cloudflare Workers"],
+      "highlights": [
+        {
+          "es": "Realidad aumentada en iPhone y Android; el 3D solo se descarga cuando el comensal lo pide.",
+          "en": "Augmented reality on iPhone and Android; 3D files only download when the diner asks for them."
+        },
+        {
+          "es": "Pruebas visuales automáticas que comparan capturas de cada carta.",
+          "en": "Automated visual tests that compare screenshots of each menu."
+        }
+      ],
+      "links": {
+        "demo": "https://food-brother.somospits.com.co"
+      },
+      "cover": "/projects/carta-digital/cover.webp",
+      "gallery": [],
+      "startDate": "2026-11"
+    },
+    {
+      "slug": "claude-wrapped",
+      "title": "Claude Wrapped",
+      "summary": {
+        "es": "Resumen anual de uso de Claude Code en historias, tarjeta o póster, calculado en el equipo de cada persona.",
+        "en": "A yearly summary of Claude Code usage as stories, a card or a poster, computed on each person's own computer."
+      },
+      "description": {
+        "es": "El navegador lee el historial local y calcula mensajes, hora pico y herramientas favoritas sin subir ningún archivo. El enlace para compartir contiene solo las estadísticas, nunca las conversaciones. Es un proyecto de PITS, independiente y no oficial.",
+        "en": "The browser reads the local history and computes messages, peak hour and favorite tools without uploading any files. The share link contains only the statistics, never the conversations. It is an independent, unofficial PITS project."
+      },
+      "role": {
+        "es": "Desarrollo web y posicionamiento (SEO) · Equipo de PITS",
+        "en": "Web development and SEO · PITS team"
+      },
+      "status": "produccion",
+      "featured": false,
+      "order": 6,
+      "stack": ["JavaScript", "HTML", "CSS", "Node.js", "Cloudflare Pages"],
+      "highlights": [
+        {
+          "es": "Los datos se procesan en el equipo del usuario.",
+          "en": "Data is processed on the user's own computer."
+        },
+        {
+          "es": "Páginas en español e inglés, con metadatos y datos estructurados para buscadores.",
+          "en": "Pages in Spanish and English, with metadata and structured data for search engines."
+        }
+      ],
+      "links": {
+        "demo": "https://wrapped.somospits.com.co"
+      },
+      "cover": "/projects/claude-wrapped/cover.webp",
+      "gallery": ["/projects/claude-wrapped/ejemplos.webp"],
+      "startDate": "2026-12"
+    },
+    {
       "slug": "prediccion-abandono-clientes",
       "title": "Telco Churn",
       "summary": {
@@ -161,7 +237,7 @@
       },
       "status": "academico",
       "featured": false,
-      "order": 5,
+      "order": 7,
       "stack": ["Python", "scikit-learn", "pandas", "SHAP", "Gradio"],
       "highlights": [
         {
@@ -193,7 +269,7 @@
       },
       "status": "academico",
       "featured": false,
-      "order": 6,
+      "order": 8,
       "stack": ["NestJS", "TypeScript", "MongoDB", "React", "Tailwind"],
       "highlights": [
         {
@@ -225,7 +301,7 @@
       },
       "status": "en-desarrollo",
       "featured": false,
-      "order": 7,
+      "order": 9,
       "stack": ["Flutter", "Dart", "TensorFlow Lite", "Supabase", "MongoDB"],
       "highlights": [],
       "links": {
@@ -252,7 +328,7 @@
       },
       "status": "produccion",
       "featured": false,
-      "order": 8,
+      "order": 10,
       "stack": [
         "Next.js",
         "TypeScript",

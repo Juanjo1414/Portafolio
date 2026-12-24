@@ -77,7 +77,7 @@ export interface WindowState {
   zIndex: number;
   /** Estado actual de la ventana (`normal`, `minimized` o `maximized`). */
   status: WindowStatus;
-  /** Datos opcionales pasados al abrir (por ejemplo, `{ projectSlug: 'ascua-pits' }`). */
+  /** Datos opcionales pasados al abrir (por ejemplo, `{ projectSlug: 'mi-proyecto' }`). */
   props?: Record<string, unknown>;
 }
 

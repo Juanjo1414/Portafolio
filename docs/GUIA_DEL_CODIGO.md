@@ -33,7 +33,16 @@ Este documento explica **por dónde empezar a leer** el repositorio según lo qu
 4. [`src/features/desktop/`](../src/features/desktop/README.md), [`src/features/window/`](../src/features/window/README.md) y [`src/features/taskbar/`](../src/features/taskbar/README.md) — Escritorio con fondo de topología en `<canvas>`, marcos de ventana accesibles con Pointer Events y barra de tareas con nombres visibles.
 5. [`src/app/page.tsx`](../src/app/page.tsx) y [`src/app/OsRoot.tsx`](../src/app/OsRoot.tsx) — _Composition root_ que carga el contenido en el servidor, inyecta `BrowserStorage` y sincroniza `data-theme`, `data-accent` y `lang`.
 
-## 5. Próximos recorridos (se completarán en fases siguientes)
+## 5. Apps principales de contenido (Fase 3)
 
-- **Apps principales de contenido** (Fase 3): Sobre mí, Proyectos filtrables, Hoja de vida y Contacto.
+Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/core/content/selectors.ts`, sin datos del CV escritos a mano:
+
+1. [`src/features/apps/about/index.tsx`](../src/features/apps/about/index.tsx) — Perfil, disponibilidad, áreas de enfoque e idiomas con accesos directos a Proyectos, Hoja de vida y Contacto.
+2. [`src/features/apps/projects/index.tsx`](../src/features/apps/projects/index.tsx) — Galería dividida en destacados/resto, buscador, filtro por tecnología, vista de detalle ([`ProjectDetail.tsx`](../src/features/apps/projects/ProjectDetail.tsx)) y apertura directa por `props.projectSlug`.
+3. [`src/features/apps/resume/index.tsx`](../src/features/apps/resume/index.tsx) y [`scripts/generate-cv-pdf.ts`](../scripts/generate-cv-pdf.ts) — Currículum completo y generación automática del PDF en `prebuild`.
+4. [`src/features/apps/contact/index.tsx`](../src/features/apps/contact/index.tsx) — Copia rápida de correo con `aria-live`, respaldo `mailto:` y perfiles externos seguros.
+
+## 6. Próximos recorridos (se completarán en fases siguientes)
+
+- **Experiencia de SO y usabilidad guiada** (Fase 4): arranque, login sin contraseña, menú de inicio con buscador, notificaciones, Bienvenida, recorrido guiado y app Ayuda.
 - **Flujo del asistente IA** (Fase 6): mensaje → `/api/chat` → validación Zod → `ChatService` → `RateLimiter` + `KnowledgeBase` + `ChatModel` → streaming.

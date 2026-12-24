@@ -123,13 +123,17 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
           )}
         </div>
 
-        <div role="group" aria-label="Filtrar por tecnología" className="flex flex-wrap gap-1.5">
+        <div
+          role="group"
+          aria-label="Filtrar por tecnología"
+          className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+        >
           <button
             type="button"
             aria-pressed={selectedTech === ''}
             onClick={() => setSelectedTech('')}
             className={cn(
-              'min-h-9 rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
+              'min-h-9 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors',
               selectedTech === ''
                 ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
@@ -147,7 +151,7 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
                 aria-pressed={active}
                 onClick={() => setSelectedTech(active ? '' : tech)}
                 className={cn(
-                  'min-h-9 rounded-lg border px-3 py-1 font-mono text-xs transition-colors',
+                  'min-h-9 shrink-0 rounded-lg border px-3 py-1 font-mono text-xs transition-colors',
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
                     : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',

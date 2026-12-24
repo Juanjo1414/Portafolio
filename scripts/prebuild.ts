@@ -2,30 +2,27 @@
  * Orquestador portable del paso `prebuild` (Windows y Linux).
  *
  * Ejecuta en secuencia la validación de contenido (`validate-content.ts`) y la
- * generación de PDFs del CV (`generate-cv-pdf.ts`) sin depender de operadores
- * de shell específicos como `&&`.
+ * generación de PDFs del CV (`generate-cv-pdf.ts`) invocando directamente a
+ * Node (`process.execPath`) con `shell: false`, evitando fallos por espacios en
+ * rutas de Windows (como `OneDrive - Universidad EIA`) y operadores de shell.
  */
 
 import { spawnSync } from 'node:child_process';
-import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const tsxCliPath = require.resolve('tsx/cli');
 
 const SCRIPTS = ['scripts/validate-content.ts', 'scripts/generate-cv-pdf.ts'] as const;
 
 /**
- * Lanza cada script TypeScript con `tsx` y detiene el build si alguno falla.
+ * Ejecuta cada script TypeScript en orden y detiene el build si alguno falla.
  */
 function main(): void {
-  const tsxBin = path.join(
-    process.cwd(),
-    'node_modules',
-    '.bin',
-    process.platform === 'win32' ? 'tsx.cmd' : 'tsx',
-  );
-
   for (const script of SCRIPTS) {
-    const result = spawnSync(tsxBin, [script], {
+    const result = spawnSync(process.execPath, [tsxCliPath, script], {
       stdio: 'inherit',
-      shell: process.platform === 'win32',
+      shell: false,
     });
 
     if (result.status !== 0) {

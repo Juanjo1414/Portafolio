@@ -23,7 +23,7 @@ import type { AppIconName } from '@/shared/ui/AppIcon';
 export interface AppComponentProps {
   /** Identificador de la instancia de ventana actual. */
   windowId: string;
-  /** Parámetros opcionales pasados al abrir (ej. `{ projectSlug: 'ascua-pits' }`). */
+  /** Parámetros opcionales pasados al abrir (ej. `{ projectSlug: 'mi-proyecto' }`). */
   props?: Record<string, unknown>;
 }
 

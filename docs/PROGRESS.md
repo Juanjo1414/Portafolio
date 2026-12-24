@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 3 — Apps principales
-- **Tarea en curso:** F3-T5 · E2E de apps y descarga del CV
-- **Siguiente tarea:** F3-T5 · Pruebas E2E del flujo 4 (descarga de PDF válido) y verificación de cero texto del CV quemado en `src/`
+- **Fase:** 4 — Experiencia de SO
+- **Tarea en curso:** ninguna (Fase 3 recién cerrada)
+- **Siguiente tarea:** F4-T1 · Pantalla de arranque (`src/features/boot/`)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Crear `e2e/apps.spec.ts` verificando las 4 apps reales y la descarga de un PDF válido (flujo 4), comprobar con búsqueda en `src/` que no hay nombres de proyectos escritos a mano, y cerrar la Fase 3.
+Fases 0, 1, 2 y 3 completadas al 100 % en `dev/Juanjo`. Empezar Fase 4 con `F4-T1` (pantalla de arranque una vez por sesión en `sessionStorage`, botón "Saltar", omisión con `?skip=1` y respeto de `prefers-reduced-motion`) y `F4-T2` (login de invitado sin campo de contraseña + botón "Ver hoja de vida / Modo reclutador").
 
 ## Checklist por fase
 
@@ -48,7 +48,7 @@ Crear `e2e/apps.spec.ts` verificando las 4 apps reales y la descarga de un PDF v
 - ✅ F3-T2 Proyectos
 - ✅ F3-T3 Currículum
 - ✅ F3-T4 Contacto
-- ⬜ F3-T5 Pruebas de apps y E2E de descarga del CV
+- ✅ F3-T5 Pruebas de apps y E2E de descarga del CV
 
 ### Fase 4 — Experiencia de SO
 - ⬜ F4-T1 Arranque
@@ -116,6 +116,13 @@ Crear `e2e/apps.spec.ts` verificando las 4 apps reales y la descarga de un PDF v
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-23 (parte 2) · Antigravity
+- Tareas: Fase 3 (`F3-T1` a `F3-T5`) ✅
+- Hecho: Implementadas las 4 apps principales conectadas 100 % a `content/` (**Sobre mí**, **Proyectos** con galería/filtros/buscador/detalle/`projectSlug`, **Hoja de vida** con secciones modulares y **Contacto** con copia al portapapeles `aria-live` y `mailto:`), utilidad de fechas `format-date.ts`, generador portable de PDFs del CV (`scripts/generate-cv-pdf.ts` + `scripts/prebuild.ts`), pruebas de componente con factories (80 tests, cobertura ≥ 89 % en todas las métricas) y E2E del flujo 4 (`e2e/apps.spec.ts`) verificando PDF válido (`%PDF-`) y axe-core en desktop y mobile.
+- Decisiones: Generador PDF 1.4 puro en TypeScript para cumplir E2E del flujo 4 desde Fase 3 sin dependencias nativas pesadas (actualizable a `@react-pdf/renderer` en `F7-T3`); orquestador `scripts/prebuild.ts` portable Windows/Linux; reemplazo de ícono de marca `Linkedin` eliminado en `lucide-react` v1 por `Briefcase`.
+- Problemas: Ninguno bloqueante. Siguen los 14 `TODO(juan)` pendientes en `content/*.json`.
+- Siguiente paso: Iniciar Fase 4 (`F4-T1` · pantalla de arranque y `F4-T2` · login).
 
 ### 2026-12-23 · Antigravity
 - Tareas: Fase 0 (`F0-T1` a `F0-T7`) ✅, Fase 1 (`F1-T1` a `F1-T6`) ✅, Fase 2 (`F2-T1` a `F2-T7`) ✅

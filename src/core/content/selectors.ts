@@ -92,7 +92,7 @@ export function getFeaturedProjects(projects: readonly Project[], limit?: number
  * Busca un proyecto exacto por su identificador de URL (`slug`).
  *
  * @param projects  Lista completa de proyectos.
- * @param slug      Identificador del proyecto (por ejemplo, `"ascua"`).
+ * @param slug      Identificador del proyecto (por ejemplo, `"mi-proyecto"`).
  * @returns El proyecto encontrado o `undefined` si no existe.
  */
 export function getProjectBySlug(projects: readonly Project[], slug: string): Project | undefined {

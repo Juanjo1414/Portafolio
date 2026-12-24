@@ -137,14 +137,14 @@ describe('window-manager (lógica pura)', () => {
     state = minimizeWindow(state, projectWinId);
 
     const reopened = openWindow(state, PROJECTS_APP, DESKTOP, {
-      props: { projectSlug: 'ascua-pits' },
+      props: { projectSlug: 'proyecto-ejemplo' },
     });
 
     expect(reopened.windows).toHaveLength(2);
     expect(reopened.focusedId).toBe(projectWinId);
     const projectWin = reopened.windows.find((w) => w.id === projectWinId);
     expect(projectWin?.status).toBe('normal');
-    expect(projectWin?.props).toEqual({ projectSlug: 'ascua-pits' });
+    expect(projectWin?.props).toEqual({ projectSlug: 'proyecto-ejemplo' });
   });
 
   it('permite abrir múltiples instancias cuando singleton es false', () => {

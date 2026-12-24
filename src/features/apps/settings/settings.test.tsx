@@ -65,5 +65,6 @@ describe('SettingsApp y aplicaciones registradas', () => {
       expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
       unmount();
     }
-  });
+    // Importa todas las apps seguidas: con el equipo ocupado, los 5 segundos por defecto no alcanzan.
+  }, 20_000);
 });

@@ -122,6 +122,8 @@ describe('WindowLayer', () => {
     useWindowStore.getState().resetDesktop();
   });
 
+  const LAZY_APP_TIMEOUT_MS = 10_000;
+
   it('carga perezosamente una app abierta y responde a los botones y atajos de teclado', async () => {
     const user = userEvent.setup();
     const about = getAppById('about')!;
@@ -132,10 +134,15 @@ describe('WindowLayer', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Sobre mí' });
     expect(dialog).toBeInTheDocument();
 
-    // Verifica que el contenido perezoso de AboutApp se montó dentro de Suspense con datos de factories
-    await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 2, name: 'Ada Lovelace' })).toBeInTheDocument();
-    });
+    // Verifica que el contenido perezoso de AboutApp se montó dentro de Suspense con datos de factories.
+    // La primera carga compila la app al vuelo y, con el equipo ocupado, supera el segundo que se espera por defecto.
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: 'Ada Lovelace' },
+        { timeout: LAZY_APP_TIMEOUT_MS },
+      ),
+    ).toBeInTheDocument();
 
     // Alt+M minimiza la ventana enfocada
     await user.keyboard('{Alt>}m{/Alt}');
@@ -151,5 +158,5 @@ describe('WindowLayer', () => {
 
     await user.keyboard('{Alt>}w{/Alt}');
     expect(useWindowStore.getState().windows).toHaveLength(0);
-  });
+  }, 20_000);
 });

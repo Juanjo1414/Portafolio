@@ -8,7 +8,10 @@
 
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_CV_PDF_EN,
+  DEFAULT_CV_PDF_ES,
   getAllProjectTechnologies,
+  getCvPdfPath,
   getFeaturedProjects,
   getProjectBySlug,
   getProjectsByTech,
@@ -19,7 +22,14 @@ import {
   getSortedProjects,
   resolveLocalized,
 } from './selectors';
-import type { EducationEntry, ExperienceEntry, Project, SiteGuideEntry, SkillGroup } from './types';
+import type {
+  EducationEntry,
+  ExperienceEntry,
+  Profile,
+  Project,
+  SiteGuideEntry,
+  SkillGroup,
+} from './types';
 
 const sampleProjects: Project[] = [
   {
@@ -244,6 +254,19 @@ describe('selectores puros de contenido', () => {
       ];
       expect(getSiteGuideByCategory(guide)).toHaveLength(2);
       expect(getSiteGuideByCategory(guide, 'cv').map((g) => g.id)).toEqual(['cv-1']);
+    });
+
+    it('resuelve la ruta del PDF en modo automático por idioma y en modo manual', () => {
+      const baseProfile = {
+        cvPdf: { mode: 'auto' as const },
+      } as Profile;
+      expect(getCvPdfPath(baseProfile, 'es')).toBe(DEFAULT_CV_PDF_ES);
+      expect(getCvPdfPath(baseProfile, 'en')).toBe(DEFAULT_CV_PDF_EN);
+
+      const manualProfile = {
+        cvPdf: { mode: 'manual' as const, path: '/cv/custom.pdf' },
+      } as Profile;
+      expect(getCvPdfPath(manualProfile, 'es')).toBe('/cv/custom.pdf');
     });
   });
 });

@@ -12,10 +12,32 @@ import type {
   ExperienceEntry,
   Locale,
   LocalizedText,
+  Profile,
   Project,
   SiteGuideEntry,
   SkillGroup,
 } from './types';
+
+/** Ruta pública del PDF generado automáticamente en español. */
+export const DEFAULT_CV_PDF_ES = '/cv/juan-jose-jaramillo-cv-es.pdf';
+
+/** Ruta pública del PDF generado automáticamente en inglés. */
+export const DEFAULT_CV_PDF_EN = '/cv/juan-jose-jaramillo-cv-en.pdf';
+
+/**
+ * Resuelve la ruta pública del archivo PDF de la hoja de vida según la configuración
+ * del perfil (`auto` o `manual`) y el idioma activo.
+ *
+ * @param profile  Perfil validado del portafolio.
+ * @param locale   Idioma activo (`es` o `en`).
+ * @returns Ruta pública lista para usar en enlaces de descarga.
+ */
+export function getCvPdfPath(profile: Profile, locale: Locale = 'es'): string {
+  if (profile.cvPdf?.mode === 'manual') {
+    return profile.cvPdf.path;
+  }
+  return locale === 'en' ? DEFAULT_CV_PDF_EN : DEFAULT_CV_PDF_ES;
+}
 
 /**
  * Resuelve un texto traducible para el idioma solicitado.

@@ -40,3 +40,6 @@ next-env.d.ts
 docs/*.mp4
 docs/*.mov
 docs/*.webm
+
+# PDFs del CV generados automáticamente en prebuild (`pnpm cv:pdf`)
+public/cv/juan-jose-jaramillo-cv-*.pdf

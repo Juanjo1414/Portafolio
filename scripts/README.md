@@ -5,6 +5,8 @@ Contiene utilidades portables escritas en TypeScript (ejecutadas con `tsx`) para
 - `check-docs.ts` (`pnpm docs:check`) — Verifica que cada archivo de código tenga su comentario de cabecera y que cada carpeta principal y feature tenga su `README.md`.
 - `generate-schemas.ts` (`pnpm content:schemas`) — Convierte los esquemas Zod de `src/core/content/schemas.ts` en archivos JSON Schema dentro de `content/schemas/` para autocompletado en VS Code.
 - `validate-content.ts` (`pnpm content:validate`) — Valida todos los archivos de `content/*.json`, comprueba que existan los activos referenciados en `public/` y avisa de los `TODO(juan)` pendientes.
+- `generate-cv-pdf.ts` (`pnpm cv:pdf`) — Genera los archivos PDF del CV en `public/cv/` a partir del contenido validado (o respeta el modo manual si se configura en `profile.json`).
+- `prebuild.ts` — Orquesta `validate-content.ts` y `generate-cv-pdf.ts` antes de `next build` de forma portable entre Windows y Linux.
 
 ## Por dónde empezar
 

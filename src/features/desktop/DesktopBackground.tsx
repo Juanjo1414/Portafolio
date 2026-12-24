@@ -1,12 +1,15 @@
 'use client';
 
 /**
- * Fondo interactivo de topología de datos y nube para el escritorio (`DesktopBackground`).
+ * Fondo configurable del escritorio (`DesktopBackground`).
  *
- * Aporta la identidad visual distintiva de JuanjoOS: una retícula arquitectónica
- * discreta combinada con un grafo suave de nodos en movimiento (evocando redes de
- * datos, infraestructura en la nube e IA). Respeta `prefers-reduced-motion` y
- * pausa el bucle automáticamente cuando la pestaña pasa a segundo plano (`visibilitychange`).
+ * Ofrece tres estilos coherentes con la estética técnica de JuanjoOS:
+ * - `telemetry`: retícula arquitectónica + grafo suave de nodos en `<canvas>`.
+ * - `aurora`: malla aurora técnica con gradientes radiales duales (sin canvas).
+ * - `minimal`: retícula limpia y minimalista para máxima concentración.
+ *
+ * Respeta `prefers-reduced-motion` y pausa el bucle automáticamente cuando la
+ * pestaña pasa a segundo plano (`visibilitychange`).
  */
 
 import { type ReactNode, useEffect, useRef } from 'react';
@@ -26,7 +29,7 @@ const CONNECTION_DISTANCE = 175;
 const TARGET_FRAME_MS = 1000 / 30;
 
 /**
- * Renderiza el fondo atmosférico y el canvas de nodos optimizado.
+ * Renderiza el fondo atmosférico elegido por el visitante y el canvas opcional.
  *
  * @returns Capas decorativas (`aria-hidden="true"`) detrás del escritorio.
  */
@@ -35,7 +38,8 @@ export function DesktopBackground(): ReactNode {
   const systemReduced = useReducedMotion();
   const manualReduced = useSettingsStore((s) => s.reducedMotion);
   const theme = useSettingsStore((s) => s.theme);
-  const shouldAnimate = !systemReduced && !manualReduced;
+  const wallpaper = useSettingsStore((s) => s.wallpaper);
+  const shouldAnimate = wallpaper === 'telemetry' && !systemReduced && !manualReduced;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -152,16 +156,29 @@ export function DesktopBackground(): ReactNode {
     };
   }, [shouldAnimate, theme]);
 
+  const gradientBackground =
+    wallpaper === 'aurora'
+      ? 'radial-gradient(ellipse at 18% 22%, var(--accent-soft), transparent 52%), radial-gradient(ellipse at 82% 28%, rgba(99, 102, 241, 0.18), transparent 48%), radial-gradient(ellipse at 65% 84%, rgba(16, 185, 129, 0.16), transparent 50%)'
+      : wallpaper === 'telemetry'
+        ? 'radial-gradient(circle at 16% 18%, var(--accent-soft), transparent 44%), radial-gradient(circle at 86% 78%, rgba(16, 185, 129, 0.10), transparent 46%)'
+        : 'none';
+
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="desktop-blueprint-grid absolute inset-0" />
+    <div
+      aria-hidden="true"
+      data-wallpaper={wallpaper}
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
       <div
-        className="absolute inset-0 opacity-85"
-        style={{
-          background:
-            'radial-gradient(circle at 16% 18%, var(--accent-soft), transparent 44%), radial-gradient(circle at 86% 78%, rgba(16, 185, 129, 0.10), transparent 46%)',
-        }}
+        className={
+          wallpaper === 'minimal'
+            ? 'desktop-blueprint-grid absolute inset-0 opacity-60'
+            : 'desktop-blueprint-grid absolute inset-0'
+        }
       />
+      {gradientBackground !== 'none' && (
+        <div className="absolute inset-0 opacity-90" style={{ background: gradientBackground }} />
+      )}
       {shouldAnimate && <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />}
     </div>
   );

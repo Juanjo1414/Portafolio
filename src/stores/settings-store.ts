@@ -1,10 +1,11 @@
 /**
  * Store de preferencias visuales e idioma del sistema operativo (`settings-store.ts`).
  *
- * Administra el tema (`dark`, `light`, `system`), el color de acento, el idioma
- * y la preferencia de movimiento reducido. La persistencia se inyecta mediante
- * el contrato `KeyValueStorage` (inversión de dependencias) y se valida con Zod
- * al hidratar para evitar que datos corruptos en `localStorage` rompan la UI.
+ * Administra el tema (`dark`, `light`, `system`), el color de acento, el fondo
+ * del escritorio (`telemetry`, `aurora`, `minimal`), el idioma y la preferencia
+ * de movimiento reducido. La persistencia se inyecta mediante el contrato
+ * `KeyValueStorage` (inversión de dependencias) y se valida con Zod al hidratar
+ * para evitar que datos corruptos en `localStorage` rompan la UI.
  */
 
 import { z } from 'zod';
@@ -18,12 +19,16 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 /** Paletas de color de acento con contraste AA verificado en ambos temas. */
 export type AccentColor = 'cyan' | 'emerald' | 'indigo' | 'amber' | 'rose';
 
+/** Fondos visuales disponibles para el escritorio. */
+export type WallpaperMode = 'telemetry' | 'aurora' | 'minimal';
+
 /** Clave de almacenamiento utilizada al persistir la configuración del usuario. */
 export const SETTINGS_STORAGE_KEY = 'settings';
 
 const PersistedSettingsSchema = z.object({
   theme: z.enum(['dark', 'light', 'system']),
   accent: z.enum(['cyan', 'emerald', 'indigo', 'amber', 'rose']),
+  wallpaper: z.enum(['telemetry', 'aurora', 'minimal']).default('telemetry'),
   locale: z.enum(['es', 'en']),
   reducedMotion: z.boolean(),
 });
@@ -32,6 +37,7 @@ const PersistedSettingsSchema = z.object({
 export const DEFAULT_SETTINGS = {
   theme: 'dark' as ThemeMode,
   accent: 'cyan' as AccentColor,
+  wallpaper: 'telemetry' as WallpaperMode,
   locale: 'es' as Locale,
   reducedMotion: false,
 };
@@ -44,6 +50,8 @@ export interface SettingsStoreState {
   theme: ThemeMode;
   /** Color de acento activo. */
   accent: AccentColor;
+  /** Fondo activo del escritorio. */
+  wallpaper: WallpaperMode;
   /** Idioma activo de la interfaz y del contenido. */
   locale: Locale;
   /** Indica si el usuario prefirió desactivar animaciones desde Configuración. */
@@ -56,6 +64,8 @@ export interface SettingsStoreState {
   setTheme: (theme: ThemeMode) => void;
   /** Cambia el color de acento y lo persiste. */
   setAccent: (accent: AccentColor) => void;
+  /** Cambia el fondo del escritorio y lo persiste. */
+  setWallpaper: (wallpaper: WallpaperMode) => void;
   /** Cambia el idioma y lo persiste. */
   setLocale: (locale: Locale) => void;
   /** Activa o desactiva la reducción manual de animaciones. */
@@ -69,6 +79,7 @@ let activeStorage: KeyValueStorage | null = null;
 function persist(state: {
   theme: ThemeMode;
   accent: AccentColor;
+  wallpaper: WallpaperMode;
   locale: Locale;
   reducedMotion: boolean;
 }): void {
@@ -106,26 +117,32 @@ export const useSettingsStore = create<SettingsStoreState>((set, get) => ({
 
   setTheme: (theme) => {
     set({ theme });
-    const { accent, locale, reducedMotion } = get();
-    persist({ theme, accent, locale, reducedMotion });
+    const { accent, wallpaper, locale, reducedMotion } = get();
+    persist({ theme, accent, wallpaper, locale, reducedMotion });
   },
 
   setAccent: (accent) => {
     set({ accent });
-    const { theme, locale, reducedMotion } = get();
-    persist({ theme, accent, locale, reducedMotion });
+    const { theme, wallpaper, locale, reducedMotion } = get();
+    persist({ theme, accent, wallpaper, locale, reducedMotion });
+  },
+
+  setWallpaper: (wallpaper) => {
+    set({ wallpaper });
+    const { theme, accent, locale, reducedMotion } = get();
+    persist({ theme, accent, wallpaper, locale, reducedMotion });
   },
 
   setLocale: (locale) => {
     set({ locale });
-    const { theme, accent, reducedMotion } = get();
-    persist({ theme, accent, locale, reducedMotion });
+    const { theme, accent, wallpaper, reducedMotion } = get();
+    persist({ theme, accent, wallpaper, locale, reducedMotion });
   },
 
   setReducedMotion: (reducedMotion) => {
     set({ reducedMotion });
-    const { theme, accent, locale } = get();
-    persist({ theme, accent, locale, reducedMotion });
+    const { theme, accent, wallpaper, locale } = get();
+    persist({ theme, accent, wallpaper, locale, reducedMotion });
   },
 
   resetSettings: () => {

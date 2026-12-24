@@ -68,7 +68,7 @@ describe('useSettingsStore', () => {
     useSettingsStore.setState({ ...DEFAULT_SETTINGS, hydrated: false });
   });
 
-  it('hidrata preferencias válidas y persiste los cambios en el KeyValueStorage inyectado', () => {
+  it('hidrata preferencias válidas (incluyendo compatibilidad sin wallpaper) y persiste los cambios', () => {
     const storage = createMemoryStorageStub({
       [SETTINGS_STORAGE_KEY]: JSON.stringify({
         theme: 'light',
@@ -81,10 +81,12 @@ describe('useSettingsStore', () => {
     useSettingsStore.getState().hydrate(storage);
     expect(useSettingsStore.getState().theme).toBe('light');
     expect(useSettingsStore.getState().accent).toBe('emerald');
+    expect(useSettingsStore.getState().wallpaper).toBe('telemetry');
     expect(useSettingsStore.getState().hydrated).toBe(true);
 
     useSettingsStore.getState().setTheme('dark');
     useSettingsStore.getState().setAccent('indigo');
+    useSettingsStore.getState().setWallpaper('minimal');
     useSettingsStore.getState().setLocale('es');
     useSettingsStore.getState().setReducedMotion(false);
 
@@ -92,6 +94,7 @@ describe('useSettingsStore', () => {
     expect(saved).toEqual({
       theme: 'dark',
       accent: 'indigo',
+      wallpaper: 'minimal',
       locale: 'es',
       reducedMotion: false,
     });
@@ -107,6 +110,7 @@ describe('useSettingsStore', () => {
 
     useSettingsStore.getState().hydrate(storage);
     expect(useSettingsStore.getState().theme).toBe(DEFAULT_SETTINGS.theme);
+    expect(useSettingsStore.getState().wallpaper).toBe(DEFAULT_SETTINGS.wallpaper);
     expect(useSettingsStore.getState().hydrated).toBe(true);
   });
 });

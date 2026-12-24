@@ -2,8 +2,9 @@
  * Pruebas unitarias de `DesktopBackground.tsx`.
  *
  * Verifican que el canvas de topología de datos respeta `reducedMotion`, dibuja
- * nodos y aristas cuando hay contexto 2D disponible en temas oscuro y claro, y
- * pausa el bucle al cambiar la visibilidad de la pestaña (`visibilitychange`).
+ * nodos y aristas cuando hay contexto 2D disponible en temas oscuro y claro,
+ * cambia entre los tres fondos (`telemetry`, `aurora`, `minimal`) y pausa el
+ * bucle al cambiar la visibilidad de la pestaña (`visibilitychange`).
  */
 
 import { render } from '@testing-library/react';
@@ -35,10 +36,22 @@ describe('DesktopBackground', () => {
     vi.restoreAllMocks();
   });
 
-  it('omite el elemento canvas cuando reducedMotion está activado', () => {
+  it('omite el elemento canvas cuando reducedMotion está activado o el fondo no es telemetry', () => {
     useSettingsStore.setState({ ...DEFAULT_SETTINGS, reducedMotion: true, hydrated: true });
-    const { container } = render(<DesktopBackground />);
-    expect(container.querySelector('canvas')).toBeNull();
+    const reduced = render(<DesktopBackground />);
+    expect(reduced.container.querySelector('canvas')).toBeNull();
+    reduced.unmount();
+
+    useSettingsStore.setState({ ...DEFAULT_SETTINGS, wallpaper: 'aurora', hydrated: true });
+    const aurora = render(<DesktopBackground />);
+    expect(aurora.container.firstChild).toHaveAttribute('data-wallpaper', 'aurora');
+    expect(aurora.container.querySelector('canvas')).toBeNull();
+    aurora.unmount();
+
+    useSettingsStore.setState({ ...DEFAULT_SETTINGS, wallpaper: 'minimal', hydrated: true });
+    const minimal = render(<DesktopBackground />);
+    expect(minimal.container.firstChild).toHaveAttribute('data-wallpaper', 'minimal');
+    expect(minimal.container.querySelector('canvas')).toBeNull();
   });
 
   it('dibuja nodos en el canvas y pausa/reanuda al cambiar visibilitychange', () => {
@@ -58,7 +71,7 @@ describe('DesktopBackground', () => {
     expect(container.querySelector('canvas')).not.toBeNull();
     expect(scheduledCallback).not.toBeNull();
 
-    // Ejecutamos dos ticks para cubrir el limitador de FPS y el trazado de nodos/aristas
+    // Ejecutamos ticks para cubrir el limitador de FPS y el trazado de nodos/aristas
     scheduledCallback!(50);
     scheduledCallback!(60);
     scheduledCallback!(120);

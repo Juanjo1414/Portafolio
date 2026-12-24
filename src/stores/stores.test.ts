@@ -81,7 +81,7 @@ describe('useSettingsStore', () => {
     useSettingsStore.getState().hydrate(storage);
     expect(useSettingsStore.getState().theme).toBe('light');
     expect(useSettingsStore.getState().accent).toBe('emerald');
-    expect(useSettingsStore.getState().wallpaper).toBe('telemetry');
+    expect(useSettingsStore.getState().wallpaper).toBe('valley');
     expect(useSettingsStore.getState().hydrated).toBe(true);
 
     useSettingsStore.getState().setTheme('dark');

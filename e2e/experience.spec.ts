@@ -76,7 +76,7 @@ test.describe('Experiencia completa de JuanjoOS', () => {
 
     await settingsDialog.getByRole('button', { name: 'Claro' }).click();
     await settingsDialog.getByRole('button', { name: 'Esmeralda' }).click();
-    await settingsDialog.getByRole('button', { name: 'Retícula limpia' }).click();
+    await settingsDialog.getByRole('button', { name: 'Color plano' }).click();
 
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('html')).toHaveAttribute('data-accent', 'emerald');

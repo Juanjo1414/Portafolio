@@ -43,6 +43,8 @@ export const ES_MESSAGES = {
   'login.recruiterCta': 'Ver hoja de vida (Modo reclutador)',
   'login.noPasswordNote': 'Acceso abierto como visitante · No requiere contraseña',
 
+  'taskbar.openWindows': 'Ventanas abiertas',
+  'taskbar.currentTime': 'Hora actual',
   'taskbar.start': 'Inicio',
   'taskbar.resumeShortcut': 'Hoja de vida',
   'taskbar.helpShortcut': 'Ayuda',
@@ -52,7 +54,7 @@ export const ES_MESSAGES = {
 
   'startMenu.regionLabel': 'Menú de inicio de JuanjoOS',
   'startMenu.searchLabel': 'Buscar en JuanjoOS',
-  'startMenu.searchPlaceholder': 'Buscar apps, proyectos o tecnologías… (Ctrl + K)',
+  'startMenu.searchPlaceholder': 'Buscar apps o proyectos…',
   'startMenu.appsHeading': 'Aplicaciones',
   'startMenu.resultsHeading': 'Resultados',
   'startMenu.noResults': 'No encontramos coincidencias para esa búsqueda.',
@@ -62,6 +64,7 @@ export const ES_MESSAGES = {
   'startMenu.kind.project': 'Proyecto',
   'startMenu.kind.skill': 'Habilidad',
 
+  'desktop.appsLabel': 'Aplicaciones del escritorio',
   'desktop.regionLabel': 'Escritorio de JuanjoOS',
   'desktop.emptyTitle': '¿Buscas algo?',
   'desktop.emptyDescription':
@@ -128,9 +131,9 @@ export const ES_MESSAGES = {
   'settings.theme.system': 'Sistema',
   'settings.accentHeading': 'Color de acento',
   'settings.wallpaperHeading': 'Fondo del escritorio',
-  'settings.wallpaper.telemetry': 'Topología de datos',
-  'settings.wallpaper.aurora': 'Aurora técnica',
-  'settings.wallpaper.minimal': 'Retícula limpia',
+  'settings.wallpaper.valley': 'Valle de Aburrá',
+  'settings.wallpaper.aurora': 'Aurora',
+  'settings.wallpaper.minimal': 'Color plano',
   'settings.motionHeading': 'Animaciones',
   'settings.motionToggle': 'Reducir animaciones y movimiento del fondo',
   'settings.languageHeading': 'Idioma',
@@ -148,6 +151,7 @@ export const ES_MESSAGES = {
 
   'projects.searchLabel': 'Buscar proyectos',
   'projects.searchPlaceholder': 'Buscar por nombre, descripción o tecnología…',
+  'projects.filterLabel': 'Filtrar por tecnología',
   'projects.allTechnologies': 'Todas',
   'projects.featuredHeading': 'Proyectos destacados',
   'projects.moreHeading': 'Más proyectos',

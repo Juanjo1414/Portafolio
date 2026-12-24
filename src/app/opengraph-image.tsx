@@ -1,7 +1,7 @@
 /**
  * Imagen Open Graph dinámica de JuanjoOS (`src/app/opengraph-image.tsx`).
  *
- * Genera una tarjeta visual 1200×630 con la identidad «Obsidian Telemetry»
+ * Genera una tarjeta visual 1200×630 con la identidad «Valle de Aburrá»
  * leyendo los datos oficiales desde `SITE_CONFIG` y `JsonContentRepository`.
  */
 

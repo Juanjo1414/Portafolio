@@ -4,7 +4,7 @@
  * Aplicación "Configuración" (`src/features/apps/settings/`).
  *
  * Permite personalizar el tema visual (oscuro, claro, sistema), el color de
- * acento, el fondo del escritorio (`telemetry`, `aurora`, `minimal`), la
+ * acento, el fondo del escritorio (`valley`, `aurora`, `minimal`), la
  * reducción de animaciones y el idioma, además de repetir el recorrido guiado o
  * restablecer el escritorio. Todas las preferencias persisten automáticamente.
  */
@@ -43,9 +43,9 @@ const ACCENT_OPTIONS: ReadonlyArray<{ value: AccentColor; label: string; swatch:
 const WALLPAPER_OPTIONS: ReadonlyArray<{
   value: WallpaperMode;
   labelKey:
-    'settings.wallpaper.telemetry' | 'settings.wallpaper.aurora' | 'settings.wallpaper.minimal';
+    'settings.wallpaper.valley' | 'settings.wallpaper.aurora' | 'settings.wallpaper.minimal';
 }> = [
-  { value: 'telemetry', labelKey: 'settings.wallpaper.telemetry' },
+  { value: 'valley', labelKey: 'settings.wallpaper.valley' },
   { value: 'aurora', labelKey: 'settings.wallpaper.aurora' },
   { value: 'minimal', labelKey: 'settings.wallpaper.minimal' },
 ];

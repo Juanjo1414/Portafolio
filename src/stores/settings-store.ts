@@ -2,7 +2,7 @@
  * Store de preferencias visuales e idioma del sistema operativo (`settings-store.ts`).
  *
  * Administra el tema (`dark`, `light`, `system`), el color de acento, el fondo
- * del escritorio (`telemetry`, `aurora`, `minimal`), el idioma y la preferencia
+ * del escritorio (`valley`, `aurora`, `minimal`), el idioma y la preferencia
  * de movimiento reducido. La persistencia se inyecta mediante el contrato
  * `KeyValueStorage` (inversión de dependencias) y se valida con Zod al hidratar
  * para evitar que datos corruptos en `localStorage` rompan la UI.
@@ -20,7 +20,7 @@ export type ThemeMode = 'dark' | 'light' | 'system';
 export type AccentColor = 'cyan' | 'emerald' | 'indigo' | 'amber' | 'rose';
 
 /** Fondos visuales disponibles para el escritorio. */
-export type WallpaperMode = 'telemetry' | 'aurora' | 'minimal';
+export type WallpaperMode = 'valley' | 'aurora' | 'minimal';
 
 /** Clave de almacenamiento utilizada al persistir la configuración del usuario. */
 export const SETTINGS_STORAGE_KEY = 'settings';
@@ -28,7 +28,7 @@ export const SETTINGS_STORAGE_KEY = 'settings';
 const PersistedSettingsSchema = z.object({
   theme: z.enum(['dark', 'light', 'system']),
   accent: z.enum(['cyan', 'emerald', 'indigo', 'amber', 'rose']),
-  wallpaper: z.enum(['telemetry', 'aurora', 'minimal']).default('telemetry'),
+  wallpaper: z.enum(['valley', 'aurora', 'minimal']).default('valley'),
   locale: z.enum(['es', 'en']),
   reducedMotion: z.boolean(),
 });
@@ -37,7 +37,7 @@ const PersistedSettingsSchema = z.object({
 export const DEFAULT_SETTINGS = {
   theme: 'dark' as ThemeMode,
   accent: 'cyan' as AccentColor,
-  wallpaper: 'telemetry' as WallpaperMode,
+  wallpaper: 'valley' as WallpaperMode,
   locale: 'es' as Locale,
   reducedMotion: false,
 };

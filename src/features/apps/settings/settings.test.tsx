@@ -37,7 +37,7 @@ describe('SettingsApp y aplicaciones registradas', () => {
     await user.click(screen.getByRole('button', { name: 'Esmeralda' }));
     expect(useSettingsStore.getState().accent).toBe('emerald');
 
-    await user.click(screen.getByRole('button', { name: 'Retícula limpia' }));
+    await user.click(screen.getByRole('button', { name: 'Color plano' }));
     expect(useSettingsStore.getState().wallpaper).toBe('minimal');
 
     const motionSwitch = screen.getByRole('switch', {

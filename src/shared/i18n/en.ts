@@ -42,6 +42,8 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'login.recruiterCta': 'View resume (Recruiter mode)',
   'login.noPasswordNote': 'Open guest access · No password required',
 
+  'taskbar.openWindows': 'Open windows',
+  'taskbar.currentTime': 'Current time',
   'taskbar.start': 'Start',
   'taskbar.resumeShortcut': 'Resume',
   'taskbar.helpShortcut': 'Help',
@@ -51,7 +53,7 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
 
   'startMenu.regionLabel': 'JuanjoOS start menu',
   'startMenu.searchLabel': 'Search JuanjoOS',
-  'startMenu.searchPlaceholder': 'Search apps, projects or skills… (Ctrl + K)',
+  'startMenu.searchPlaceholder': 'Search apps or projects…',
   'startMenu.appsHeading': 'Applications',
   'startMenu.resultsHeading': 'Results',
   'startMenu.noResults': 'No matches found for your search.',
@@ -61,6 +63,7 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'startMenu.kind.project': 'Project',
   'startMenu.kind.skill': 'Skill',
 
+  'desktop.appsLabel': 'Desktop apps',
   'desktop.regionLabel': 'JuanjoOS desktop',
   'desktop.emptyTitle': 'Looking for something?',
   'desktop.emptyDescription':
@@ -127,9 +130,9 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'settings.theme.system': 'System',
   'settings.accentHeading': 'Accent color',
   'settings.wallpaperHeading': 'Desktop wallpaper',
-  'settings.wallpaper.telemetry': 'Data topology',
-  'settings.wallpaper.aurora': 'Tech aurora',
-  'settings.wallpaper.minimal': 'Clean grid',
+  'settings.wallpaper.valley': 'Aburrá Valley',
+  'settings.wallpaper.aurora': 'Aurora',
+  'settings.wallpaper.minimal': 'Plain color',
   'settings.motionHeading': 'Animations',
   'settings.motionToggle': 'Reduce animations and background motion',
   'settings.languageHeading': 'Language',
@@ -147,6 +150,7 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
 
   'projects.searchLabel': 'Search projects',
   'projects.searchPlaceholder': 'Search by name, description or technology…',
+  'projects.filterLabel': 'Filter by technology',
   'projects.allTechnologies': 'All',
   'projects.featuredHeading': 'Featured projects',
   'projects.moreHeading': 'More projects',

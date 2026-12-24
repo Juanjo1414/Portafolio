@@ -589,7 +589,7 @@ Una herramienta (*tool use*) `open_app({ appId, props })` permite al bot abrir v
 | Integración | Vitest | `ChatService` con `FakeChatModel` y `MemoryRateLimiter`. `route.ts` de `/api/chat`: 200, 400 (entrada inválida), 429 y 500 (fallback) | `src/app/api/**/*.test.ts` |
 | Contenido | Script + Vitest | `content/` válido, imágenes existentes, slugs únicos | `pnpm content:validate` |
 | E2E | Playwright | Flujos reales en **Desktop Chrome** y **Pixel 7 / iPhone** | `e2e/` |
-| Accesibilidad | axe + Playwright | Sin violaciones graves en escritorio, cada app, móvil y `/cv` | `e2e/a11y.spec.ts` |
+| Accesibilidad | axe + Playwright | Sin violaciones graves en escritorio, cada app, móvil y `/cv` | cada `e2e/*.spec.ts` |
 | Visual (opcional) | Playwright screenshots | Escritorio, ventana abierta, móvil. Solo en Linux (CI) | `e2e/visual.spec.ts` |
 | Smoke post-deploy | Playwright | La URL desplegada carga, abre una app y el PDF responde 200 | `e2e/smoke/` |
 | Evals IA | Script | Calidad de respuestas del bot | `evals/` |

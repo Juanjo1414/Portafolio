@@ -156,7 +156,7 @@ Detalle completo en `docs/PLAN_IMPLEMENTACION.md`, sección 3.5. Reglas para cua
 | Componentes | `src/features/**/*.test.tsx` | Vitest + Testing Library |
 | API | `src/app/api/**/*.test.ts` | Vitest con `FakeChatModel` |
 | Flujos completos | `e2e/*.spec.ts` | Playwright (`desktop` y `mobile`) |
-| Accesibilidad | `e2e/a11y.spec.ts` | `@axe-core/playwright` |
+| Accesibilidad | dentro de cada `e2e/*.spec.ts` | `@axe-core/playwright` |
 
 - En pruebas usa `src/test/factories.ts` para crear datos; **no dependas del CV real** (cambia con el tiempo).
 - Selecciona elementos por rol o texto accesible (`getByRole`). Usa `data-testid` solo si no hay alternativa.

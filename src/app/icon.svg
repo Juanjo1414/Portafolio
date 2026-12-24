@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icono del sitio: una cabina del Metrocable sobre el valle de Medellín al anochecer. -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16204a"/>
+      <stop offset=".62" stop-color="#4a4f95"/>
+      <stop offset="1" stop-color="#ff9e4a"/>
+    </linearGradient>
+    <clipPath id="borde"><rect width="64" height="64" rx="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#borde)">
+    <path fill="url(#cielo)" d="M0 0h64v64H0z"/>
+    <path fill="#070b1b" d="M0 54 14 45l10 6 16-11 24 12v12H0z"/>
+    <path stroke="#c9d3ff" stroke-width="3" d="M-2 19 66 5"/>
+    <path stroke="#c9d3ff" stroke-width="3.5" d="M32 12v10"/>
+    <rect x="12" y="20" width="40" height="29" rx="8" fill="#38c172"/>
+    <path fill="#fff1d0" d="M18 26h12v11H18zM34 26h12v11H34z"/>
+  </g>
+</svg>

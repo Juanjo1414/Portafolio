@@ -118,6 +118,14 @@
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
 
+### 2026-12-24 (parte 4)
+- Hecho: el PDF de la hoja de vida usa formato ATS en los dos idiomas, con la estructura del CV de Juan (una columna, palabras clave, letra Times y enlaces que se pueden pulsar).
+- Hecho: icono de la pestaña (cabina del Metrocable) y título con el nombre primero.
+- Hecho: Ascua describe el producto real de PITS; se agregan App de carta y Claude Wrapped. Los repositorios de PITS son privados, así que esos proyectos enlazan solo al sitio publicado.
+- Hecho: nube (nivel básico), DevOps, pruebas, arquitectura y MLOps en habilidades y estudios. Se muestran los conocimientos, sin nombrar las materias.
+- Decisiones: el teléfono no se publica en el sitio ni en el PDF.
+- Siguiente paso: publicar los cambios con `pnpm cf:deploy` cuando el PR esté en `main`.
+
 ### 2026-12-24 (parte 3)
 - Hecho: paso a Cloudflare Workers (ADR 0005), límites con Durable Objects, protecciones de la API, errores reales del asistente antes de responder, contenido real en dos idiomas con capturas de los proyectos, PDF en ambos idiomas, fondo de Medellín con hora real y ajustes para todos los tamaños de pantalla.
 - Hecho: CI con acciones fijadas por SHA, búsqueda de secretos en todo el historial, auditoría de dependencias que bloquea, CodeQL y `SECURITY.md`.

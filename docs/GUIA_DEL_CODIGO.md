@@ -68,7 +68,7 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 ## 9. Ruta `/cv`, Modo reclutador, SEO y extras (Fases 7–9)
 
 1. [`src/features/cv-document/`](../src/features/cv-document/README.md) y [`src/app/cv/page.tsx`](../src/app/cv/page.tsx) — Hoja de vida SSR imprimible (`@media print`) con soporte `?lang=es|en` reutilizada por [`src/features/recruiter/`](../src/features/recruiter/README.md).
-2. [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/sitemap.ts`](../src/app/sitemap.ts), [`src/app/robots.ts`](../src/app/robots.ts) y JSON-LD `Person` en [`src/app/layout.tsx`](../src/app/layout.tsx).
+2. El icono de la pestaña ([`src/app/icon.svg`](../src/app/icon.svg), con sus copias `favicon.ico` y `apple-icon.png`), [`src/app/opengraph-image.tsx`](../src/app/opengraph-image.tsx), [`src/app/sitemap.ts`](../src/app/sitemap.ts), [`src/app/robots.ts`](../src/app/robots.ts) y JSON-LD `Person` en [`src/app/layout.tsx`](../src/app/layout.tsx).
 3. [`src/core/terminal/`](../src/core/terminal/) y [`src/features/apps/terminal/`](../src/features/apps/terminal/README.md) — Comandos extensibles (OCP), historial y autocompletado.
 4. [`src/core/achievements/`](../src/core/achievements/), [`src/stores/achievements-store.ts`](../src/stores/achievements-store.ts) y [`src/features/apps/achievements/`](../src/features/apps/achievements/README.md) — Motor puro de logros y XP.
 5. [`src/app/api/contact/route.ts`](../src/app/api/contact/route.ts) — Endpoint opcional de contacto con Zod, honeypot y rate limit.

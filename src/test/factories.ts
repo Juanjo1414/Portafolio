@@ -52,6 +52,7 @@ export function makeProfile(overrides: Partial<Profile> = {}): Profile {
       { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
       { name: { es: 'Inglés', en: 'English' }, level: { es: 'C1' } },
     ],
+    specialties: [{ es: 'Pruebas de software', en: 'Software testing' }, 'SQL'],
     focusAreas: [
       {
         id: 'software',

@@ -46,6 +46,52 @@
       }
     }
   ],
+  "specialties": [
+    {
+      "es": "Desarrollo de agentes de IA",
+      "en": "AI agent development"
+    },
+    {
+      "es": "Integración de LLMs",
+      "en": "LLM integration"
+    },
+    "Model Context Protocol (MCP)",
+    {
+      "es": "Automatización de procesos",
+      "en": "Process automation"
+    },
+    {
+      "es": "Desarrollo asistido por IA",
+      "en": "AI-assisted development"
+    },
+    {
+      "es": "Análisis de datos",
+      "en": "Data analysis"
+    },
+    {
+      "es": "Ingeniería de datos",
+      "en": "Data engineering"
+    },
+    "SQL",
+    "Machine Learning",
+    {
+      "es": "Estadística aplicada",
+      "en": "Applied statistics"
+    },
+    "DevOps",
+    {
+      "es": "Computación en la nube",
+      "en": "Cloud computing"
+    },
+    {
+      "es": "Desarrollo full-stack",
+      "en": "Full-stack development"
+    },
+    {
+      "es": "Bases de datos",
+      "en": "Databases"
+    }
+  ],
   "focusAreas": [
     {
       "id": "agentes-ia",

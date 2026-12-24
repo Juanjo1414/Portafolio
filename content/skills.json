@@ -170,14 +170,14 @@
       ]
     },
     {
-      "id": "bases-de-datos-e-infraestructura",
+      "id": "bases-de-datos",
       "name": {
-        "es": "Bases de datos e infraestructura",
-        "en": "Databases and infrastructure"
+        "es": "Bases de datos",
+        "en": "Databases"
       },
       "description": {
-        "es": "Almacenamiento de datos y publicación del software.",
-        "en": "Data storage and software delivery."
+        "es": "Modelado y consulta de información.",
+        "en": "Data modeling and querying."
       },
       "order": 5,
       "items": [
@@ -188,10 +188,53 @@
         {
           "name": "NoSQL",
           "featured": false
-        },
+        }
+      ]
+    },
+    {
+      "id": "devops-y-calidad",
+      "name": {
+        "es": "DevOps y calidad",
+        "en": "DevOps and quality"
+      },
+      "description": {
+        "es": "Del código probado a la publicación.",
+        "en": "From tested code to release."
+      },
+      "order": 6,
+      "items": [
         {
           "name": "Docker",
           "featured": true
+        },
+        {
+          "name": "GitHub Actions",
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Pruebas de software",
+            "en": "Software testing"
+          },
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Arquitectura de software",
+            "en": "Software architecture"
+          },
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Fundamentos de MLOps",
+            "en": "MLOps fundamentals"
+          },
+          "featured": false
+        },
+        {
+          "name": "Linux (WSL)",
+          "featured": false
         },
         {
           "name": "Git",
@@ -199,6 +242,36 @@
         },
         {
           "name": "GitHub",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "nube",
+      "name": {
+        "es": "Nube (nivel básico)",
+        "en": "Cloud (basic level)"
+      },
+      "description": {
+        "es": "Fundamentos de los principales proveedores.",
+        "en": "Fundamentals of the main providers."
+      },
+      "order": 7,
+      "items": [
+        {
+          "name": "AWS",
+          "featured": true
+        },
+        {
+          "name": "Google Cloud (GCP)",
+          "featured": false
+        },
+        {
+          "name": "Microsoft Azure",
+          "featured": false
+        },
+        {
+          "name": "Databricks",
           "featured": false
         }
       ]

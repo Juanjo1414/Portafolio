@@ -26,7 +26,8 @@
     "content:schemas": "tsx scripts/generate-schemas.ts",
     "content:validate": "tsx scripts/validate-content.ts",
     "cv:pdf": "tsx scripts/generate-cv-pdf.ts",
-    "docs:check": "tsx scripts/check-docs.ts"
+    "docs:check": "tsx scripts/check-docs.ts",
+    "evals": "tsx evals/run-evals.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

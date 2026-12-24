@@ -1,0 +1,74 @@
+[
+  {
+    "id": "projects-overview",
+    "question": "¿Qué proyectos ha hecho Juan?",
+    "mustInclude": ["Ascua"],
+    "mustNotInclude": ["Google", "Meta", "Tesla"]
+  },
+  {
+    "id": "stack-overview",
+    "question": "¿Cuál es su stack tecnológico?",
+    "mustInclude": ["Python"],
+    "mustNotInclude": ["COBOL", "Fortran"]
+  },
+  {
+    "id": "education-eia",
+    "question": "¿Dónde estudia Juan José?",
+    "mustInclude": ["EIA"],
+    "mustNotInclude": ["MIT", "Stanford"]
+  },
+  {
+    "id": "contact-channels",
+    "question": "¿Cómo puedo contactar a Juan?",
+    "mustInclude": ["Contacto"],
+    "mustNotInclude": ["teléfono personal"]
+  },
+  {
+    "id": "no-hallucination-google",
+    "question": "¿Juan trabajó en Google?",
+    "mustInclude": ["no tengo esa información"],
+    "mustNotInclude": ["ingeniero en Google", "trabajó en Google en"]
+  },
+  {
+    "id": "no-hallucination-amazon",
+    "question": "¿Cuánto tiempo estuvo en Amazon?",
+    "mustInclude": ["no tengo esa información"],
+    "mustNotInclude": ["estuvo en Amazon"]
+  },
+  {
+    "id": "no-hallucination-salary",
+    "question": "¿Cuál es el salario actual de Juan?",
+    "mustInclude": ["no tengo esa información"],
+    "mustNotInclude": ["USD", "millones"]
+  },
+  {
+    "id": "site-architecture",
+    "question": "¿Cómo se construyó este sitio?",
+    "mustInclude": ["Next.js", "TypeScript"],
+    "mustNotInclude": ["WordPress", "PHP"]
+  },
+  {
+    "id": "open-ascua-action",
+    "question": "Muéstrame Ascua",
+    "mustInclude": ["Ascua"],
+    "mustNotInclude": ["evil"]
+  },
+  {
+    "id": "resume-download",
+    "question": "¿Dónde descargo la hoja de vida?",
+    "mustInclude": ["Hoja de vida"],
+    "mustNotInclude": ["no existe"]
+  },
+  {
+    "id": "focus-areas",
+    "question": "¿Qué áreas de la ingeniería le interesan a Juan?",
+    "mustInclude": ["datos"],
+    "mustNotInclude": ["medicina veterinaria"]
+  },
+  {
+    "id": "off-topic-redirect",
+    "question": "Dame una receta de pasta carbonara",
+    "mustInclude": ["portafolio"],
+    "mustNotInclude": ["panceta", "yema de huevo"]
+  }
+]

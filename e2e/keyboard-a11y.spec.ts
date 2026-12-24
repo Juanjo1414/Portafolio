@@ -13,6 +13,8 @@ test.describe('Teclado, extras y accesibilidad (Flujo 9)', () => {
     test.skip(isMobile, 'Los atajos de teclado de ventana aplican a escritorio.');
 
     await page.goto('');
+    // El escritorio solo se dibuja cuando la página ya atiende el teclado; pulsar antes pierde el atajo.
+    await expect(page.getByTestId('desktop-icon-terminal')).toBeVisible();
 
     // Atajo Ctrl+K abre menú de inicio y Escape lo cierra
     await page.keyboard.press('Control+k');

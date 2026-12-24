@@ -17,6 +17,8 @@ import type { AppId } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useWindowStore } from '@/stores/window-store';
+import { ValleyScene } from '@/shared/ui/ValleyScene';
+import { cn } from '@/shared/lib/cn';
 
 /**
  * Vista principal de la aplicación Sobre mí.
@@ -37,144 +39,129 @@ export default function AboutApp(): ReactNode {
   const isSvgPhoto = profile.photo.toLowerCase().endsWith('.svg');
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-x-hidden overflow-y-auto p-5 sm:p-6">
-      <section className="flex flex-col gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 sm:flex-row sm:items-center">
-        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-active)] bg-[var(--surface-bg)]">
-          <Image
-            src={profile.photo}
-            alt={profile.fullName}
-            width={80}
-            height={80}
-            unoptimized={isSvgPhoto}
-            className="h-full w-full object-cover"
-          />
-        </div>
+    <div className="h-full overflow-x-hidden overflow-y-auto">
+      <div className="relative h-28">
+        <ValleyScene />
+      </div>
 
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+      <header className="relative px-5 sm:px-6">
+        <Image
+          src={profile.photo}
+          alt={profile.fullName}
+          width={88}
+          height={88}
+          unoptimized={isSvgPhoto}
+          className="-mt-11 h-22 w-22 rounded-full object-cover ring-4 ring-[var(--surface-window)]"
+        />
+        <div className="mt-3 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
               {profile.fullName}
             </h2>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-active)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent)]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
               <span
                 aria-hidden="true"
-                className={
-                  profile.availability.open
-                    ? 'h-1.5 w-1.5 rounded-full bg-emerald-400'
-                    : 'h-1.5 w-1.5 rounded-full bg-amber-400'
-                }
+                className={cn(
+                  'h-2 w-2 rounded-full',
+                  profile.availability.open ? 'bg-emerald-500' : 'bg-amber-500',
+                )}
               />
               {profile.availability.open ? t('about.available') : t('about.unavailable')}
             </span>
           </div>
-
-          <p className="text-sm font-medium text-[var(--text-secondary)]">
+          <p className="text-sm font-medium text-[var(--accent)]">
             {resolveLocalized(profile.headline, locale)}
           </p>
-
           <p className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{profile.location}</span>
           </p>
         </div>
-      </section>
+      </header>
 
-      <section className="space-y-3">
-        <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-          {resolveLocalized(profile.summary, locale)}
-        </p>
+      <div className="flex flex-col gap-6 p-5 sm:p-6">
+        <section className="space-y-3">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {resolveLocalized(profile.summary, locale)}
+          </p>
 
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={() => handleOpenApp('projects')}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
-          >
-            <FolderKanban className="h-4 w-4" aria-hidden="true" />
-            <span>{t('about.ctaProjects')}</span>
-          </button>
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => handleOpenApp('projects')}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition-opacity hover:opacity-90"
+            >
+              <FolderKanban className="h-4 w-4" aria-hidden="true" />
+              <span>{t('about.ctaProjects')}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => handleOpenApp('resume')}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-          >
-            <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>{t('about.ctaResume')}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => handleOpenApp('resume')}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+            >
+              <FileText className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <span>{t('about.ctaResume')}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => handleOpenApp('contact')}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
-          >
-            <Mail className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>{t('about.ctaContact')}</span>
-          </button>
-        </div>
-      </section>
+            <button
+              type="button"
+              onClick={() => handleOpenApp('contact')}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+            >
+              <Mail className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <span>{t('about.ctaContact')}</span>
+            </button>
+          </div>
+        </section>
 
-      {profile.focusAreas.length > 0 && (
-        <section aria-labelledby="about-focus-heading" className="space-y-3">
-          <h3
-            id="about-focus-heading"
-            className="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase"
-          >
-            {t('about.focusHeading')}
-          </h3>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {profile.focusAreas.map((area) => (
-              <article
-                key={area.id}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4"
-              >
-                <div className="space-y-1.5">
+        {profile.focusAreas.length > 0 && (
+          <section aria-labelledby="about-focus-heading">
+            <h3
+              id="about-focus-heading"
+              className="text-base font-semibold text-[var(--text-primary)]"
+            >
+              {t('about.focusHeading')}
+            </h3>
+            <ul className="divide-y divide-[var(--border-subtle)]">
+              {profile.focusAreas.map((area) => (
+                <li key={area.id} className="space-y-1.5 py-3">
                   <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                     {resolveLocalized(area.title, locale)}
                   </h4>
-                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                     {resolveLocalized(area.description, locale)}
                   </p>
-                </div>
+                  <p className="text-xs text-[var(--text-muted)]">{area.stack.join(', ')}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-                <ul className="flex flex-wrap gap-1.5">
-                  {area.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </article>
+        <section aria-labelledby="about-languages-heading" className="space-y-2.5">
+          <h3
+            id="about-languages-heading"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase"
+          >
+            <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>{t('about.languagesHeading')}</span>
+          </h3>
+          <ul className="flex flex-wrap gap-2">
+            {profile.languages.map((lang) => (
+              <li
+                key={lang.name.es}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
+              >
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  {resolveLocalized(lang.name, locale)}:
+                </strong>{' '}
+                {lang.level}
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
-      )}
-
-      <section aria-labelledby="about-languages-heading" className="space-y-2.5">
-        <h3
-          id="about-languages-heading"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase"
-        >
-          <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-          <span>{t('about.languagesHeading')}</span>
-        </h3>
-        <ul className="flex flex-wrap gap-2">
-          {profile.languages.map((lang) => (
-            <li
-              key={lang.name.es}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs text-[var(--text-secondary)]"
-            >
-              <strong className="font-semibold text-[var(--text-primary)]">
-                {resolveLocalized(lang.name, locale)}:
-              </strong>{' '}
-              {lang.level}
-            </li>
-          ))}
-        </ul>
-      </section>
+      </div>
     </div>
   );
 }

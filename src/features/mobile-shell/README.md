@@ -4,7 +4,7 @@ Interfaz móvil dedicada de JuanjoOS para pantallas menores a `768 px`.
 
 ## Qué contiene
 
-- `MobileShell.tsx`: pantalla de inicio móvil con cabecera (fecha, ayuda «?» y cambio de tema), tarjeta de perfil con botón directo a la hoja de vida, cuadrícula de aplicaciones con etiquetas siempre visibles y dock inferior fijo con las 4 apps principales (`getDockApps()`).
+- `MobileShell.tsx`: pantalla de inicio como la de un teléfono, con el fondo del valle, fecha, ayuda «?» y tema, tarjeta de perfil con acceso a la hoja de vida, cuadrícula de íconos y dock (`getDockApps()`). Lo que está en el dock no se repite en la cuadrícula.
 - `MobileAppView.tsx`: vista de aplicación a pantalla completa con barra superior pegajosa («← Inicio» y botón de ayuda) y carga perezosa desde `src/config/apps.ts`.
 - `MobileShell.test.tsx`: pruebas de componente sobre apertura en un toque, retorno con «← Inicio», botón atrás del navegador (`popstate`) y accesos directos de CV y ayuda.
 

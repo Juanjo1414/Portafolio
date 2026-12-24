@@ -43,7 +43,7 @@ describe('MobileShell', () => {
 
     renderWithProviders(<MobileShell />, { content: makePortfolioContent() });
 
-    await user.click(screen.getByTestId('mobile-app-tile-about'));
+    await user.click(screen.getByTestId('mobile-dock-about'));
 
     expect(await screen.findByTestId('mobile-app-view-about')).toBeVisible();
     expect(pushStateSpy).toHaveBeenCalled();
@@ -82,7 +82,7 @@ describe('MobileShell', () => {
     await user.click(screen.getByRole('button', { name: 'Cambiar a modo claro' }));
     expect(useSettingsStore.getState().theme).toBe('light');
 
-    await user.click(screen.getByTestId('mobile-app-tile-contact'));
+    await user.click(screen.getByTestId('mobile-dock-contact'));
     expect(await screen.findByTestId('mobile-app-view-contact')).toBeVisible();
 
     await user.click(screen.getByTestId('mobile-app-help'));

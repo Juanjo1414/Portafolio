@@ -16,33 +16,17 @@
 import { FileText, HelpCircle, Moon, Sun } from 'lucide-react';
 import Image from 'next/image';
 import { type ReactNode, useCallback, useEffect, useRef } from 'react';
-import {
-  type AppDefinition,
-  getAppById,
-  getDesktopApps,
-  getDockApps,
-  toWindowAppSpec,
-} from '@/config/apps';
-import { SITE_CONFIG } from '@/config/site';
+import { getAppById, getDesktopApps, getDockApps, toWindowAppSpec } from '@/config/apps';
 import { resolveLocalized } from '@/core/content/selectors';
 import type { AppId, WindowState } from '@/core/window-manager/types';
 import { useT } from '@/shared/i18n/useT';
-import { cn } from '@/shared/lib/cn';
-import { AppIcon } from '@/shared/ui/AppIcon';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { useSessionStore } from '@/stores/session-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { useWindowStore } from '@/stores/window-store';
 import { MobileAppView } from './MobileAppView';
-
-const BADGE_STYLES: Record<AppDefinition['badgeAccent'], string> = {
-  cyan: 'bg-sky-500/15 text-sky-400 border-sky-400/25',
-  emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-400/25',
-  indigo: 'bg-indigo-500/15 text-indigo-400 border-indigo-400/25',
-  amber: 'bg-amber-500/15 text-amber-400 border-amber-400/25',
-  rose: 'bg-rose-500/15 text-rose-400 border-rose-400/25',
-  slate: 'bg-slate-500/15 text-[var(--text-secondary)] border-[var(--border-subtle)]',
-};
+import { AppTile } from '@/shared/ui/AppTile';
+import { ValleyScene } from '@/shared/ui/ValleyScene';
 
 /**
  * Formatea la fecha actual en español o inglés según el idioma activo.
@@ -161,6 +145,8 @@ export function MobileShell(): ReactNode {
 
   const desktopApps = getDesktopApps();
   const dockApps = getDockApps();
+  // Como en un teléfono, lo que está en el dock no se repite en la cuadrícula.
+  const gridApps = desktopApps.filter((app) => !app.showInDock);
   const isLight = theme === 'light';
   const toggleTheme = (): void => {
     setTheme(isLight ? 'dark' : 'light');
@@ -184,28 +170,16 @@ export function MobileShell(): ReactNode {
     <div
       data-testid="mobile-shell"
       className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--surface-bg)] text-[var(--text-primary)]"
-      style={{
-        backgroundImage:
-          'linear-gradient(to right, var(--surface-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--surface-grid) 1px, transparent 1px)',
-        backgroundSize: '36px 36px',
-      }}
     >
+      <ValleyScene />
+
       <header className="relative z-10 flex shrink-0 items-center justify-between gap-2 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
-        <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1.5 backdrop-blur-md">
-          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-          <span className="truncate font-mono text-xs font-semibold text-[var(--text-primary)]">
-            {SITE_CONFIG.osName}
-          </span>
-          <span aria-hidden="true" className="text-xs text-[var(--text-muted)]">
-            ·
-          </span>
-          <span
-            aria-label={`${t('mobile.dateLabel')}: ${dateLabel}`}
-            className="truncate text-xs text-[var(--text-secondary)] capitalize"
-          >
-            {dateLabel}
-          </span>
-        </div>
+        <p
+          aria-label={`${t('mobile.dateLabel')}: ${dateLabel}`}
+          className="desktop-label min-w-0 truncate text-sm font-semibold first-letter:uppercase"
+        >
+          {dateLabel}
+        </p>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button
@@ -290,39 +264,23 @@ export function MobileShell(): ReactNode {
           </button>
         </section>
 
-        <section aria-labelledby="mobile-apps-heading" className="flex flex-col gap-3">
-          <h2
-            id="mobile-apps-heading"
-            className="px-1 font-mono text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase"
-          >
+        <section aria-labelledby="mobile-apps-heading">
+          <h2 id="mobile-apps-heading" className="sr-only">
             {t('mobile.appsHeading')}
           </h2>
 
-          <div className="grid grid-cols-2 gap-3">
-            {desktopApps.map((app) => (
+          <div className="grid grid-cols-4 gap-x-2 gap-y-4">
+            {gridApps.map((app) => (
               <button
                 key={app.id}
                 type="button"
                 data-testid={`mobile-app-tile-${app.id}`}
                 onClick={() => handleOpenApp(app.id)}
-                className="flex min-h-24 flex-col items-start justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3.5 text-left backdrop-blur-md transition-colors hover:border-[var(--accent)] active:scale-[0.98]"
+                className="flex min-w-0 flex-col items-center gap-1.5 rounded-2xl py-1 active:scale-95"
               >
-                <span
-                  className={cn(
-                    'flex h-10 w-10 items-center justify-center rounded-xl border',
-                    BADGE_STYLES[app.badgeAccent],
-                  )}
-                >
-                  <AppIcon name={app.icon} className="h-5 w-5" />
-                </span>
-
-                <span className="w-full min-w-0">
-                  <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
-                    {t(app.titleKey)}
-                  </span>
-                  <span className="block truncate text-xs text-[var(--text-muted)]">
-                    {t(app.shortKey)}
-                  </span>
+                <AppTile icon={app.icon} color={app.badgeAccent} size="lg" />
+                <span className="desktop-label max-w-full text-center text-xs leading-tight font-medium">
+                  {t(app.titleKey)}
                 </span>
               </button>
             ))}
@@ -332,20 +290,19 @@ export function MobileShell(): ReactNode {
 
       <nav
         aria-label={t('mobile.dockLabel')}
-        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--surface-taskbar)] px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-taskbar)] p-2 backdrop-blur-xl"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1.5">
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
           {dockApps.map((app) => (
             <button
               key={app.id}
               type="button"
               data-testid={`mobile-dock-${app.id}`}
-              aria-label={t(app.titleKey)}
               onClick={() => handleOpenApp(app.id)}
-              className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              className="flex min-w-0 flex-col items-center gap-1 rounded-2xl py-1 active:scale-95"
             >
-              <AppIcon name={app.icon} className="h-5 w-5 text-[var(--accent)]" />
-              <span className="w-full truncate text-center text-[11px] font-medium">
+              <AppTile icon={app.icon} color={app.badgeAccent} />
+              <span className="max-w-full truncate text-[11px] font-medium text-[var(--text-primary)]">
                 {t(app.titleKey)}
               </span>
             </button>

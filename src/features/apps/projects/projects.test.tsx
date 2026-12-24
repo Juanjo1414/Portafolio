@@ -45,7 +45,7 @@ describe('ProjectsApp', () => {
     expect(screen.getByText('Proyectos destacados')).toBeInTheDocument();
     expect(screen.getByText('Más proyectos')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Python' }));
+    await user.selectOptions(screen.getByRole('combobox'), 'Python');
     expect(screen.getByTestId('project-card-motor-grafos')).toBeInTheDocument();
     expect(screen.queryByTestId('project-card-visor-datos')).not.toBeInTheDocument();
 

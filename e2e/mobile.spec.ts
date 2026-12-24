@@ -26,7 +26,7 @@ test.describe('Shell móvil (Flujo 8)', () => {
     await expect(home).toBeVisible();
 
     // Abrir "Sobre mí" desde la cuadrícula en un toque
-    await page.getByTestId('mobile-app-tile-about').click();
+    await page.getByTestId('mobile-dock-about').click();
     const aboutView = page.getByTestId('mobile-app-view-about');
     await expect(aboutView).toBeVisible();
 

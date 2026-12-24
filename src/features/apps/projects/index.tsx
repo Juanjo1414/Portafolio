@@ -20,7 +20,6 @@ import {
   resolveLocalized,
 } from '@/core/content/selectors';
 import { useT } from '@/shared/i18n/useT';
-import { cn } from '@/shared/lib/cn';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 import { ProjectCard } from './ProjectCard';
 import { ProjectDetail } from './ProjectDetail';
@@ -123,45 +122,21 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
           )}
         </div>
 
-        <div
-          role="group"
-          aria-label="Filtrar por tecnología"
-          className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
-        >
-          <button
-            type="button"
-            aria-pressed={selectedTech === ''}
-            onClick={() => setSelectedTech('')}
-            className={cn(
-              'min-h-11 shrink-0 rounded-lg border px-3 py-1 text-xs font-medium transition-colors sm:min-h-9',
-              selectedTech === ''
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
-            )}
+        <label className="flex flex-wrap items-center gap-2 text-sm text-[var(--text-secondary)]">
+          {t('projects.filterLabel')}
+          <select
+            value={selectedTech}
+            onChange={(event) => setSelectedTech(event.target.value)}
+            className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-titlebar)] px-3 text-sm text-[var(--text-primary)]"
           >
-            {t('projects.allTechnologies')}
-          </button>
-
-          {technologies.map((tech) => {
-            const active = selectedTech.toLowerCase() === tech.toLowerCase();
-            return (
-              <button
-                key={tech}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedTech(active ? '' : tech)}
-                className={cn(
-                  'min-h-11 shrink-0 rounded-lg border px-3 py-1 font-mono text-xs transition-colors sm:min-h-9',
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
-                )}
-              >
+            <option value="">{t('projects.allTechnologies')}</option>
+            {technologies.map((tech) => (
+              <option key={tech} value={tech}>
                 {tech}
-              </button>
-            );
-          })}
-        </div>
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {filteredProjects.length === 0 ? (

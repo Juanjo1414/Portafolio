@@ -27,11 +27,10 @@ export function formatYearMonth(yearMonth: string, locale: Locale = 'es'): strin
   const date = new Date(Date.UTC(year, month - 1, 15));
   const intlLocale = locale === 'en' ? 'en-US' : 'es-CO';
 
-  return new Intl.DateTimeFormat(intlLocale, {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
+  const monthName = new Intl.DateTimeFormat(intlLocale, { month: 'short', timeZone: 'UTC' })
+    .format(date)
+    .replace('.', '');
+  return `${monthName} ${year}`;
 }
 
 /**

@@ -17,6 +17,8 @@ import {
   resolveLocalized,
 } from '@/core/content/selectors';
 import type { Locale, PortfolioContent } from '@/core/content/types';
+import { CV_LABELS } from '@/core/content/cv-labels';
+import { formatDateRange, formatYearMonth } from '@/shared/lib/format-date';
 
 /** Propiedades de `CvDocument`. */
 export interface CvDocumentProps {
@@ -26,35 +28,6 @@ export interface CvDocumentProps {
   locale: Locale;
 }
 
-const LABELS = {
-  es: {
-    summary: 'Perfil profesional',
-    experience: 'Experiencia y programas',
-    education: 'Formación académica',
-    projects: 'Proyectos destacados',
-    skills: 'Habilidades técnicas',
-    certifications: 'Certificaciones',
-    languages: 'Idiomas',
-    present: 'Presente',
-    repo: 'Código',
-    demo: 'Demo',
-    credential: 'Ver credencial',
-  },
-  en: {
-    summary: 'Professional summary',
-    experience: 'Experience & programs',
-    education: 'Education',
-    projects: 'Featured projects',
-    skills: 'Technical skills',
-    certifications: 'Certifications',
-    languages: 'Languages',
-    present: 'Present',
-    repo: 'Code',
-    demo: 'Demo',
-    credential: 'Credential',
-  },
-} as const;
-
 /**
  * Renderiza la hoja de vida estructurada y lista para pantalla o impresión PDF.
  *
@@ -63,7 +36,7 @@ const LABELS = {
  */
 export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
   const { profile } = content;
-  const copy = LABELS[locale];
+  const copy = CV_LABELS[locale];
   const education = getSortedEducation(content.education);
   const experience = getSortedExperience(content.experience);
   const projects = getSortedProjects(content.projects).filter((p) => p.featured);
@@ -151,12 +124,19 @@ export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
                     {resolveLocalized(item.role, locale)} · {item.organization}
                   </h3>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {item.startDate} – {item.endDate ?? copy.present}
+                    {formatDateRange(item.startDate, item.endDate, locale)}
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                   {resolveLocalized(item.summary, locale)}
                 </p>
+                {item.highlights.length > 0 && (
+                  <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight.es}>{resolveLocalized(highlight, locale)}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -237,13 +217,20 @@ export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
                     {resolveLocalized(item.degree, locale)}
                   </h3>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {item.startDate} – {item.endDate ?? copy.present}
+                    {formatDateRange(item.startDate, item.endDate, locale)}
                   </span>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)]">
                   {item.institution}
                   {item.status ? ` · ${resolveLocalized(item.status, locale)}` : ''}
                 </p>
+                {item.highlights.length > 0 && (
+                  <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight.es}>{resolveLocalized(highlight, locale)}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -265,7 +252,7 @@ export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
                   {resolveLocalized(group.name, locale)}
                 </h3>
                 <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {group.items.map((skill) => skill.name).join(', ')}
+                  {group.items.map((skill) => resolveLocalized(skill.name, locale)).join(', ')}
                 </p>
               </div>
             ))}
@@ -285,8 +272,11 @@ export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
             {content.certifications.map((cert) => (
               <li key={cert.id} className="flex flex-wrap items-baseline justify-between gap-2">
                 <span>
-                  <strong className="font-semibold text-[var(--text-primary)]">{cert.title}</strong>{' '}
-                  — {cert.issuer}
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    {resolveLocalized(cert.title, locale)}
+                  </strong>{' '}
+                  — {resolveLocalized(cert.issuer, locale)}
+                  {cert.date ? `, ${formatYearMonth(cert.date, locale)}` : ''}
                 </span>
                 {cert.credentialUrl && (
                   <a
@@ -320,7 +310,7 @@ export function CvDocument({ content, locale }: CvDocumentProps): ReactNode {
               <strong className="text-[var(--text-primary)]">
                 {resolveLocalized(lang.name, locale)}:
               </strong>{' '}
-              {lang.level}
+              {resolveLocalized(lang.level, locale)}
             </li>
           ))}
         </ul>

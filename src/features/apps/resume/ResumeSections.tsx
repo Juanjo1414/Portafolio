@@ -165,14 +165,14 @@ export function ResumeSkillsSection({ groups }: { groups: readonly SkillGroup[] 
             <ul className="mt-2.5 flex flex-wrap gap-1.5">
               {group.items.map((skill) => (
                 <li
-                  key={skill.name}
+                  key={resolveLocalized(skill.name, 'es')}
                   className={
                     skill.featured
                       ? 'rounded-md border border-[var(--border-active)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]'
                       : 'rounded-md border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]'
                   }
                 >
-                  {skill.name}
+                  {resolveLocalized(skill.name, locale)}
                 </li>
               ))}
             </ul>
@@ -214,9 +214,11 @@ export function ResumeCertificationsSection({
             className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4"
           >
             <div>
-              <h4 className="text-sm font-semibold text-[var(--text-primary)]">{cert.title}</h4>
+              <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                {resolveLocalized(cert.title, locale)}
+              </h4>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                {cert.issuer}
+                {resolveLocalized(cert.issuer, locale)}
                 {cert.date ? ` · ${formatYearMonth(cert.date, locale)}` : ''}
               </p>
               {cert.summary && (

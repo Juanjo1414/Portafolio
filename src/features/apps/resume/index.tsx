@@ -101,7 +101,7 @@ export default function ResumeApp(): ReactNode {
               <strong className="font-semibold text-[var(--text-primary)]">
                 {resolveLocalized(lang.name, locale)}:
               </strong>{' '}
-              {lang.level}
+              {resolveLocalized(lang.level, locale)}
             </li>
           ))}
         </ul>

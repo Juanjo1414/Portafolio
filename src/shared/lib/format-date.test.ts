@@ -7,7 +7,7 @@ import { formatDateRange, formatYearMonth } from './format-date';
 
 describe('format-date', () => {
   it('formatea fechas AAAA-MM en español e inglés y tolera cadenas fuera de formato', () => {
-    expect(formatYearMonth('2025-03', 'es')).toMatch(/2025/);
+    expect(formatYearMonth('2025-03', 'es')).toBe('mar 2025');
     expect(formatYearMonth('2025-03', 'en')).toMatch(/Mar 2025/i);
     expect(formatYearMonth('sin-formato', 'es')).toBe('sin-formato');
   });

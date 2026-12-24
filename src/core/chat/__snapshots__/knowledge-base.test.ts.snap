@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Base de conocimiento del asistente > genera un documento Markdown estructurado y estable con todas las secciones 1`] = `
+"# Perfil
+- Nombre completo: Ada Lovelace
+- Nombre corto: Ada
+- Titular: Ingeniera de Software · Datos, Nube e IA
+- Ubicación: Medellín, Colombia
+- Resumen: Perfil sintético para pruebas unitarias y de componentes sin acoplarse al CV real.
+- Disponibilidad: Disponible (Disponible para pruebas)
+- Correo: ada@example.com
+- GitHub: https://github.com/example
+- LinkedIn: https://www.linkedin.com/in/example
+- Idiomas: Español (Nativo), Inglés (C1)
+
+## Áreas de enfoque
+- Software & APIs: Sistemas distribuidos y aplicaciones web accesibles. (Stack: TypeScript, Next.js, Node.js)
+
+# Educación
+- Ingeniería de Sistemas y Computación — Universidad Ejemplo (2023-01 – Presente). En curso · 7.º semestre
+
+# Experiencia y programas
+- Ingeniera de Software en Acme Tech (2025-02 – Presente): Desarrollo de servicios backend y pipelines CI/CD.
+
+# Habilidades técnicas
+- Programación y Nube: TypeScript, Docker
+
+# Proyectos
+- Proyecto Alfa [slug: proyecto-alfa] (produccion, destacado: sí): Resumen de una línea del proyecto de prueba. Stack: TypeScript, React, Docker. Repo: https://github.com/example/proyecto-prueba | Demo: https://example.com/demo
+- Proyecto Beta [slug: proyecto-beta] (produccion, destacado: no): Resumen de una línea del proyecto de prueba. Stack: Python, PostgreSQL. Repo: https://github.com/example/proyecto-prueba | Demo: https://example.com/demo
+
+# Certificaciones
+- Cloud & AI Engineering — Instituto de Prueba (2025-08): Certificación sintética para pruebas.
+
+# Guía de uso del portafolio
+- P: ¿Cómo abro una aplicación? | R: Haz un solo clic sobre su ícono en el escritorio.
+
+# Sobre este portafolio (JuanjoOS)
+- Arquitectura por capas limpia en Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind CSS v4, Zod y Zustand.
+- Contenido separado del código en \`content/*.json\`, validado con Zod y con JSON Schema automático.
+- Gestor de ventanas puro en \`src/core/window-manager/\`, shell móvil propio (\`MobileShell\`), ruta \`/cv\` SSR imprimible, terminal interactiva, sistema de logros y asistente IA con inversión de dependencias.
+- Pruebas unitarias y de componente con Vitest (umbral ≥ 80 %), E2E en escritorio y móvil con Playwright y auditorías axe-core."
+`;

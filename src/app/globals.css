@@ -1,0 +1,499 @@
+@import 'tailwindcss';
+
+/* Pantallas con poca altura, como un teléfono acostado. */
+@custom-variant short (@media (max-height: 560px));
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), sans-serif;
+}
+
+/**
+ * Sistema de tokens de diseño de JuanjoOS (`F2-T6`).
+ *
+ * Estética propia del Valle de Aburrá, donde está Medellín (ADR 0004):
+ * - Tema oscuro: noche en el valle, superficies índigo y luces cálidas.
+ * - Tema claro: el mismo valle de día, con contraste AA en todos los acentos.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-bg: #0b1124;
+  --surface-grid: rgba(148, 163, 184, 0.06);
+  --surface-window: rgba(17, 24, 46, 0.97);
+  --surface-window-body: rgba(14, 20, 40, 0.9);
+  --surface-titlebar: rgba(24, 32, 59, 0.98);
+  --surface-taskbar: rgba(17, 24, 46, 0.8);
+  --surface-elevated: rgba(34, 44, 76, 0.62);
+  --surface-hover: rgba(148, 163, 184, 0.14);
+  --border-subtle: rgba(170, 186, 230, 0.16);
+  --border-strong: rgba(170, 186, 230, 0.32);
+  --text-primary: #f8fafc;
+  --text-secondary: #d3daee;
+  --text-muted: #a3aecb;
+  --shadow-window: 0 24px 64px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --radius-window: 16px;
+  --radius-control: 10px;
+
+  /* Cielo, montañas y luces del fondo «Valle nocturno» */
+  --sky-top: #080d20;
+  --sky-horizon: #27356b;
+  --ridge-1: #1b2650;
+  --ridge-2: #121a39;
+  --ridge-3: #090e22;
+  --city-light: #ffb65c;
+  --city-light-bright: #fff1d0;
+  --city-glow: rgba(255, 158, 74, 0.34);
+  --skyline: #070b1b;
+  --cable: #7f8fc9;
+  --cabin: #38c172;
+  --cabin-window: #fff1d0;
+  --headline-top: #f4f6ff;
+  --headline-bottom: rgba(150, 168, 236, 0.28);
+  --sky-orb: #f3ead2;
+
+  /* Acento por defecto: cian */
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-ring: rgba(56, 189, 248, 0.35);
+  --accent-contrast: #031524;
+  --border-active: rgba(56, 189, 248, 0.55);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --sky-top: #a9cdf0;
+  --sky-horizon: #f3f2ea;
+  --ridge-1: #9db8cd;
+  --ridge-2: #6f9a8e;
+  --ridge-3: #3f7062;
+  --city-light: rgba(255, 246, 232, 0.62);
+  --city-light-bright: #c8674a;
+  --city-glow: rgba(255, 244, 222, 0.5);
+  --skyline: #56796f;
+  --cable: #34574d;
+  --cabin: #1f8f57;
+  --cabin-window: #ffffff;
+  --headline-top: #17324a;
+  --headline-bottom: rgba(40, 84, 120, 0.35);
+  --sky-orb: #fff6d6;
+  --surface-bg: #eef2f7;
+  --surface-grid: rgba(15, 23, 42, 0.06);
+  --surface-window: rgba(255, 255, 255, 0.92);
+  --surface-window-body: rgba(248, 250, 252, 0.88);
+  --surface-titlebar: rgba(241, 245, 249, 0.96);
+  --surface-taskbar: rgba(255, 255, 255, 0.88);
+  --surface-elevated: rgba(255, 255, 255, 0.85);
+  --surface-hover: rgba(15, 23, 42, 0.07);
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --shadow-window: 0 22px 54px -16px rgba(15, 23, 42, 0.22), 0 2px 10px rgba(15, 23, 42, 0.08);
+
+  --accent: #0369a1;
+  --accent-strong: #075985;
+  --accent-soft: rgba(3, 105, 161, 0.12);
+  --accent-ring: rgba(3, 105, 161, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(3, 105, 161, 0.55);
+}
+
+/* Paletas de color de acento calibradas para contraste AA en oscuro y claro */
+[data-theme='dark'][data-accent='emerald'] {
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --accent-ring: rgba(52, 211, 153, 0.35);
+  --accent-contrast: #032217;
+  --border-active: rgba(52, 211, 153, 0.55);
+}
+
+[data-theme='light'][data-accent='emerald'] {
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: rgba(4, 120, 87, 0.12);
+  --accent-ring: rgba(4, 120, 87, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(4, 120, 87, 0.55);
+}
+
+[data-theme='dark'][data-accent='indigo'] {
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent-ring: rgba(129, 140, 248, 0.38);
+  --accent-contrast: #0c0a29;
+  --border-active: rgba(129, 140, 248, 0.58);
+}
+
+[data-theme='light'][data-accent='indigo'] {
+  --accent: #4338ca;
+  --accent-strong: #3730a3;
+  --accent-soft: rgba(67, 56, 202, 0.12);
+  --accent-ring: rgba(67, 56, 202, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(67, 56, 202, 0.55);
+}
+
+[data-theme='dark'][data-accent='amber'] {
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-ring: rgba(251, 191, 36, 0.36);
+  --accent-contrast: #241502;
+  --border-active: rgba(251, 191, 36, 0.55);
+}
+
+[data-theme='light'][data-accent='amber'] {
+  --accent: #b45309;
+  --accent-strong: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-ring: rgba(180, 83, 9, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(180, 83, 9, 0.55);
+}
+
+[data-theme='dark'][data-accent='rose'] {
+  --accent: #fb7185;
+  --accent-strong: #f43f5e;
+  --accent-soft: rgba(251, 113, 133, 0.15);
+  --accent-ring: rgba(251, 113, 133, 0.38);
+  --accent-contrast: #29040b;
+  --border-active: rgba(251, 113, 133, 0.55);
+}
+
+[data-theme='light'][data-accent='rose'] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-soft: rgba(190, 18, 60, 0.12);
+  --accent-ring: rgba(190, 18, 60, 0.28);
+  --accent-contrast: #ffffff;
+  --border-active: rgba(190, 18, 60, 0.55);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    min-height: 100dvh;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family:
+      var(--font-sans),
+      system-ui,
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* La luz del cielo sigue la hora real de Medellín; el tema decide si es la versión clara u oscura. */
+[data-theme='dark'] .valley-sky[data-moment='dusk'] {
+  --sky-top: #17123c;
+  --sky-horizon: #a8485a;
+  --ridge-1: #3c2350;
+  --ridge-2: #22173c;
+  --ridge-3: #110d25;
+  --headline-top: #ffe2c4;
+  --headline-bottom: rgba(255, 150, 110, 0.3);
+}
+
+[data-theme='dark'] .valley-sky[data-moment='dawn'] {
+  --sky-top: #10183a;
+  --sky-horizon: #6d5a96;
+  --ridge-1: #2a2a5a;
+  --ridge-2: #1a1c42;
+  --headline-top: #ffeedd;
+}
+
+[data-theme='light'] .valley-sky[data-moment='dawn'],
+[data-theme='light'] .valley-sky[data-moment='dusk'] {
+  --sky-top: #b9cdee;
+  --sky-horizon: #ffd3b0;
+  --ridge-1: #b79fb4;
+}
+
+.valley-sky {
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-horizon) 62%);
+}
+
+.valley-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.valley-animated .valley-layer {
+  /* El aumento leve evita que se vean los bordes al desplazar cada plano. */
+  transform: translate3d(
+      calc(var(--valley-x, 0) * var(--depth) * -1px),
+      calc(var(--valley-y, 0) * var(--depth) * -0.4px),
+      0
+    )
+    scale(1.045);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.valley-stars {
+  opacity: 0.6;
+}
+
+/* Al amanecer y al atardecer el sol queda bajo, medio escondido tras la montaña. */
+.valley-sky[data-moment='dusk'] .valley-orb,
+.valley-sky[data-moment='dawn'] .valley-orb {
+  transform: translate(-880px, 290px);
+  fill: #ffb27a;
+}
+
+[data-theme='light'] .valley-stars {
+  opacity: 0;
+}
+
+.valley-headline {
+  font-family: var(--font-display);
+  font-size: 226px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.valley-headline-clock {
+  font-size: 372px;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * En pantallas anchas y bajas la escena baja un poco, para que el nombre y la hora
+ * no se salgan por arriba. Se pierde solo el primer plano, que queda tras el dock.
+ */
+@media (min-aspect-ratio: 19/10) {
+  .valley-layer {
+    height: 114%;
+  }
+}
+
+@media (min-aspect-ratio: 22/10) {
+  .valley-layer {
+    height: 122%;
+  }
+}
+
+/* En escritorios angostos el nombre deja libre la columna de íconos. */
+@media (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .valley-headline:not(.valley-headline-clock) {
+    font-size: 162px;
+  }
+}
+
+/* En vertical solo se ve el centro de la escena: el texto se ajusta a ese ancho. */
+@media (max-aspect-ratio: 1/1) {
+  .valley-headline {
+    font-size: 90px;
+  }
+
+  .valley-headline-clock {
+    font-size: 168px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .valley-headline {
+    font-size: 144px;
+  }
+
+  .valley-headline-clock {
+    font-size: 240px;
+  }
+}
+
+/* En teléfonos bajos no cabe el nombre, y la hora sube para no quedar tras la foto. */
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) {
+  .valley-headline {
+    display: none;
+  }
+
+  .valley-headline-clock {
+    display: inline;
+    transform: translateY(-165px);
+  }
+}
+
+/* Entrada al escritorio: el contenido baja a su lugar mientras el nombre asoma. */
+.desktop-enter {
+  animation: desktop-enter 700ms 250ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.dock-enter {
+  animation: dock-enter 700ms 120ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes desktop-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes dock-enter {
+  from {
+    transform: translateY(120px);
+  }
+}
+
+.valley-metro {
+  fill: none;
+  stroke: var(--city-light-bright);
+  stroke-width: 5;
+  stroke-linecap: butt;
+  /* Cuatro vagones y luego un tramo vacío más largo que el recorrido. */
+  stroke-dasharray: 7 1 7 1 7 1 7 1200;
+  stroke-dashoffset: -430;
+  opacity: 0.9;
+}
+
+.valley-animated .valley-metro {
+  animation: valley-metro 34s linear infinite;
+}
+
+.valley-animated .valley-twinkle {
+  animation: valley-twinkle 6s ease-in-out infinite;
+}
+
+.valley-animated .valley-headline {
+  animation: valley-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Arranque: la ciudad se enciende por barrios, del centro hacia las laderas. */
+.valley-power-on .valley-lights {
+  animation: valley-power-on 420ms steps(4, jump-end) backwards;
+}
+
+.valley-power-on .valley-lights[data-ring='1'] {
+  animation-delay: 180ms;
+}
+
+.valley-power-on .valley-lights[data-ring='2'] {
+  animation-delay: 360ms;
+}
+
+.valley-power-on .valley-lights[data-ring='3'] {
+  animation-delay: 540ms;
+}
+
+.valley-power-on .valley-lights[data-ring='4'],
+.valley-power-on .valley-lights[data-ring='5'] {
+  animation-delay: 720ms;
+}
+
+@keyframes valley-metro {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes valley-twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes valley-rise {
+  from {
+    transform: translateY(260px);
+  }
+}
+
+@keyframes valley-power-on {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  55% {
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valley-sky *,
+  .desktop-enter,
+  .dock-enter {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mosaicos de app: cada color se declara una vez y el degradado se deriva. */
+:root {
+  --tile-cyan: #0e8fd0;
+  --tile-emerald: #0e9f74;
+  --tile-indigo: #6366e8;
+  --tile-amber: #d9820f;
+  --tile-rose: #dc3f66;
+  --tile-slate: #5b6784;
+}
+
+.app-tile {
+  color: #ffffff;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--tile) 74%, #ffffff),
+    var(--tile) 55%,
+    color-mix(in srgb, var(--tile) 82%, #000000)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 18px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Nombre de los íconos: la sombra lo separa del fondo en ambos temas. */
+.desktop-label {
+  color: var(--text-primary);
+  text-shadow: 0 1px 4px var(--surface-bg);
+}
+
+/* Barras de desplazamiento acordes al tema en lugar de las del navegador. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@media print {
+  html,
+  body,
+  .cv-scroll-container {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

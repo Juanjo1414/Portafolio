@@ -1,0 +1,207 @@
+{
+  "$schema": "./schemas/skills.schema.json",
+  "items": [
+    {
+      "id": "ia-y-automatizacion",
+      "name": {
+        "es": "IA y automatización",
+        "en": "AI and automation"
+      },
+      "description": {
+        "es": "Agentes que utilizan herramientas y flujos automatizados.",
+        "en": "Agents that use tools and automated workflows."
+      },
+      "order": 1,
+      "items": [
+        {
+          "name": {
+            "es": "Agentes basados en LLMs",
+            "en": "LLM-based agents"
+          },
+          "featured": true
+        },
+        {
+          "name": "MCP",
+          "featured": true
+        },
+        {
+          "name": "n8n",
+          "featured": true
+        },
+        {
+          "name": {
+            "es": "Asistentes de programación con IA",
+            "en": "AI coding assistants"
+          },
+          "featured": false
+        },
+        {
+          "name": "Pydantic",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "datos-y-analitica",
+      "name": {
+        "es": "Datos y analítica",
+        "en": "Data and analytics"
+      },
+      "description": {
+        "es": "De la extracción al modelo predictivo.",
+        "en": "From extraction to the predictive model."
+      },
+      "order": 2,
+      "items": [
+        {
+          "name": "pandas",
+          "featured": true
+        },
+        {
+          "name": "NumPy",
+          "featured": false
+        },
+        {
+          "name": "scikit-learn",
+          "featured": true
+        },
+        {
+          "name": "LightGBM",
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Análisis exploratorio (EDA)",
+            "en": "Exploratory analysis (EDA)"
+          },
+          "featured": false
+        },
+        {
+          "name": "Web scraping",
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Consumo de APIs",
+            "en": "API consumption"
+          },
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "lenguajes",
+      "name": {
+        "es": "Lenguajes",
+        "en": "Languages"
+      },
+      "description": {
+        "es": "Los que uso en proyectos y cursos.",
+        "en": "The ones I use in projects and courses."
+      },
+      "order": 3,
+      "items": [
+        {
+          "name": "Python",
+          "featured": true
+        },
+        {
+          "name": "SQL",
+          "featured": true
+        },
+        {
+          "name": "JavaScript",
+          "featured": false
+        },
+        {
+          "name": "TypeScript",
+          "featured": true
+        },
+        {
+          "name": "Java",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "backend-y-frontend",
+      "name": {
+        "es": "Backend y frontend",
+        "en": "Backend and frontend"
+      },
+      "description": {
+        "es": "Interfaces web y las APIs que las alimentan.",
+        "en": "Web interfaces and the APIs behind them."
+      },
+      "order": 4,
+      "items": [
+        {
+          "name": "Node.js",
+          "featured": false
+        },
+        {
+          "name": "NestJS",
+          "featured": true
+        },
+        {
+          "name": "Spring Boot",
+          "featured": true
+        },
+        {
+          "name": "REST",
+          "featured": false
+        },
+        {
+          "name": "React",
+          "featured": true
+        },
+        {
+          "name": "Next.js",
+          "featured": false
+        },
+        {
+          "name": "Vite",
+          "featured": false
+        },
+        {
+          "name": "Tailwind",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "bases-de-datos-e-infraestructura",
+      "name": {
+        "es": "Bases de datos e infraestructura",
+        "en": "Databases and infrastructure"
+      },
+      "description": {
+        "es": "Almacenamiento de datos y publicación del software.",
+        "en": "Data storage and software delivery."
+      },
+      "order": 5,
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "featured": true
+        },
+        {
+          "name": "NoSQL",
+          "featured": false
+        },
+        {
+          "name": "Docker",
+          "featured": true
+        },
+        {
+          "name": "Git",
+          "featured": false
+        },
+        {
+          "name": "GitHub",
+          "featured": false
+        }
+      ]
+    }
+  ]
+}

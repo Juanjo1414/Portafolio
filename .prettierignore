@@ -1,0 +1,14 @@
+.next/
+.open-next/
+.wrangler/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+content/schemas/
+public/cv/
+docs/PLAN_IMPLEMENTACION.md
+docs/PROGRESS.md
+AGENTS.md
+CLAUDE.md

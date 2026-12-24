@@ -1,0 +1,26 @@
+name: Propuesta de mejora o funcionalidad
+description: Sugiere una nueva característica o mejora para JuanjoOS.
+title: 'feat: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad o problema que resuelve
+      description: ¿Para quién es útil (reclutador, entrevistador técnico, visitante) y qué mejora?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta
+      description: Describe cómo debería funcionar sin complicar la usabilidad del sitio.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] Funciona en escritorio y móvil
+        - [ ] Incluye pruebas

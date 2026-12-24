@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <rect width="1280" height="800" fill="#1a1033"/>
+  <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.6" fill="#3d2d69"/></pattern>
+  <rect width="1280" height="800" fill="url(#p)"/>
+  <g fill="none" stroke="#ff8a5c" stroke-width="5">
+    <path d="M470 400H600"/>
+    <path d="M730 400C800 400 780 220 860 220"/>
+    <path d="M730 400H860"/>
+    <path d="M730 400C800 400 780 580 860 580"/>
+    <path d="M990 220C1060 220 1040 400 1100 400M990 400H1100M990 580C1060 580 1040 400 1100 400" stroke="#6d5a9e"/>
+  </g>
+  <path d="M90 300h350a30 30 0 0 1 30 30v140a30 30 0 0 1-30 30H200l-50 46v-46H90a30 30 0 0 1-30-30V330a30 30 0 0 1 30-30z" fill="#f4efff"/>
+  <g fill="#2a1c4d" font-size="30" font-weight="600"><text x="92" y="372">Cuando llegue un</text><text x="92" y="412">correo con factura,</text><text x="92" y="452">guárdala y avísame.</text></g>
+  <rect x="600" y="335" width="130" height="130" rx="34" fill="#ff8a5c"/>
+  <path d="M665 362l11 27 27 11-27 11-11 27-11-27-27-11 27-11z" fill="#1a1033"/>
+  <g fill="#2c1f52" stroke="#7a66b5" stroke-width="3"><rect x="860" y="155" width="130" height="130" rx="28"/><rect x="860" y="335" width="130" height="130" rx="28"/><rect x="860" y="515" width="130" height="130" rx="28"/><rect x="1100" y="335" width="130" height="130" rx="28"/></g>
+  <g fill="none" stroke="#f4efff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M893 196h64v48h-64zM893 198l32 26 32-26"/>
+    <path d="M896 376h24l8 10h28v40h-60z"/>
+    <path d="M925 552v14M903 612h44c-8-8-6-18-6-26a16 16 0 0 0-32 0c0 8 2 18-6 26zM918 622h14"/>
+    <path d="M1142 402l16 16 32-34" stroke="#5fe0a0"/>
+  </g>
+</svg>

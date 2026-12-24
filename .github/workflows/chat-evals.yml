@@ -1,0 +1,25 @@
+# Evalúa las respuestas del asistente con la API real de Claude.
+#
+# Cuesta dinero, así que solo se ejecuta a mano desde la pestaña Actions.
+name: Evaluar asistente
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    name: Preguntas de referencia
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHAT_PROVIDER: anthropic

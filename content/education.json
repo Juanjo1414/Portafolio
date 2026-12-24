@@ -1,0 +1,29 @@
+{
+  "$schema": "./schemas/education.schema.json",
+  "items": [
+    {
+      "id": "universidad-eia-sistemas",
+      "institution": "Universidad EIA",
+      "degree": {
+        "es": "Ingeniería de Sistemas y Computación",
+        "en": "B.Sc. in Systems and Computer Engineering"
+      },
+      "location": "Medellín, Colombia",
+      "startDate": "2024",
+      "status": {
+        "es": "Séptimo semestre de ocho · Becario de BecaTech+ (VélezReyes+)",
+        "en": "Seventh of eight semesters · BecaTech+ scholar (VélezReyes+)"
+      },
+      "highlights": [
+        {
+          "es": "Ingeniería de Datos (2026): flujos de extracción con web scraping y APIs, análisis exploratorio en Python y SQL avanzado con funciones de ventana, vistas materializadas, particiones e índices.",
+          "en": "Data Engineering (2026): extraction flows with web scraping and APIs, exploratory analysis in Python and advanced SQL with window functions, materialized views, partitions and indexes."
+        },
+        {
+          "es": "Mentoría entre pares: apoyo a entre 3 y 5 compañeros para superar bloqueos técnicos en Java, inteligencia artificial y desarrollo de software.",
+          "en": "Peer mentoring: helped 3 to 5 classmates get past technical blockers in Java, artificial intelligence and software development."
+        }
+      ]
+    }
+  ]
+}

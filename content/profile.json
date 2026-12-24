@@ -1,0 +1,102 @@
+{
+  "$schema": "./schemas/profile.schema.json",
+  "fullName": "Juan José Jaramillo Mora",
+  "shortName": "Juan José",
+  "headline": {
+    "es": "Estudiante de Ingeniería de Sistemas y Computación con enfoque en inteligencia artificial, datos y nube",
+    "en": "Systems and Computer Engineering student focused on artificial intelligence, data and the cloud"
+  },
+  "summary": {
+    "es": "Estudiante de séptimo semestre de Ingeniería de Sistemas y Computación en la Universidad EIA. Hago parte de BecaTech+, la beca que otorga la fundación VélezReyes+, y soy fellow de Makers Fellowship, un programa de inteligencia artificial aplicada. Mi principal interés es la inteligencia artificial: desarrollo agentes que conectan modelos de lenguaje con herramientas externas mediante el Model Context Protocol (MCP). Lo complemento con la ingeniería de datos, las prácticas DevOps, la nube y el desarrollo full-stack, que me permiten llevar una solución desde los datos hasta su publicación. También acompaño a otros estudiantes como mentor, con especial cuidado en comunicar lo técnico con claridad.",
+    "en": "Seventh-semester Systems and Computer Engineering student at Universidad EIA. I am part of BecaTech+, the scholarship granted by the VélezReyes+ foundation, and a fellow at Makers Fellowship, an applied artificial intelligence program. My main interest is artificial intelligence: I develop agents that connect language models with external tools through the Model Context Protocol (MCP). I complement it with data engineering, DevOps practices, the cloud and full-stack development, which allow me to take a solution from its data to its release. I also support other students as a mentor, with particular care for communicating technical topics clearly."
+  },
+  "location": "Medellín, Colombia",
+  "availability": {
+    "open": true,
+    "note": {
+      "es": "Abierto a prácticas profesionales y proyectos de inteligencia artificial, datos, nube y software.",
+      "en": "Open to internships and to artificial intelligence, data, cloud and software projects."
+    }
+  },
+  "photo": "/images/juan-jose-jaramillo.webp",
+  "email": "juanjosejaramillo1414@gmail.com",
+  "links": {
+    "github": "https://github.com/Juanjo1414",
+    "linkedin": "https://www.linkedin.com/in/juanjosejaramillomora"
+  },
+  "languages": [
+    {
+      "name": {
+        "es": "Español",
+        "en": "Spanish"
+      },
+      "level": {
+        "es": "Nativo",
+        "en": "Native"
+      }
+    },
+    {
+      "name": {
+        "es": "Inglés",
+        "en": "English"
+      },
+      "level": {
+        "es": "B1 (Aptis, British Council)",
+        "en": "B1 (Aptis, British Council)"
+      }
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "agentes-ia",
+      "title": {
+        "es": "Inteligencia artificial",
+        "en": "Artificial intelligence"
+      },
+      "description": {
+        "es": "Agentes que conectan modelos de lenguaje con herramientas externas y automatizan procesos completos.",
+        "en": "Agents that connect language models with external tools and automate complete processes."
+      },
+      "stack": ["Python", "MCP", "n8n", "Pydantic", "Docker"]
+    },
+    {
+      "id": "datos",
+      "title": {
+        "es": "Ingeniería de datos",
+        "en": "Data engineering"
+      },
+      "description": {
+        "es": "Extracción desde la web y APIs, modelado en SQL, análisis exploratorio y modelos predictivos.",
+        "en": "Extraction from the web and APIs, SQL modeling, exploratory analysis and predictive models."
+      },
+      "stack": ["Python", "SQL", "pandas", "scikit-learn", "LightGBM"]
+    },
+    {
+      "id": "devops-nube",
+      "title": {
+        "es": "DevOps y nube",
+        "en": "DevOps and cloud"
+      },
+      "description": {
+        "es": "Aplicaciones en contenedores, revisiones automáticas en cada cambio y publicación en la nube.",
+        "en": "Containerized applications, automated checks on every change and cloud deployment."
+      },
+      "stack": ["Docker", "GitHub Actions", "Cloudflare Workers"]
+    },
+    {
+      "id": "software-fullstack",
+      "title": {
+        "es": "Desarrollo de aplicaciones",
+        "en": "Application development"
+      },
+      "description": {
+        "es": "Desarrollo full-stack: interfaz, API, base de datos y seguridad por roles en un mismo producto.",
+        "en": "Full-stack development: interface, API, database and role-based security in one product."
+      },
+      "stack": ["TypeScript", "React", "NestJS", "Spring Boot", "PostgreSQL"]
+    }
+  ],
+  "cvPdf": {
+    "mode": "auto"
+  }
+}

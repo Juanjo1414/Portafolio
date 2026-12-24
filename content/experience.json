@@ -1,0 +1,49 @@
+{
+  "$schema": "./schemas/experience.schema.json",
+  "items": [
+    {
+      "id": "makers-fellowship",
+      "organization": "Makers Fellowship",
+      "role": {
+        "es": "Fellow de IA aplicada",
+        "en": "Applied AI Fellow"
+      },
+      "type": "fellowship",
+      "startDate": "2026",
+      "summary": {
+        "es": "Programa de inteligencia artificial aplicada. Allí desarrollé HealthGuide AI, un asistente de orientación en salud para personas sin conocimientos técnicos.",
+        "en": "Applied artificial intelligence program, where I developed HealthGuide AI, a health guidance assistant for non-technical users."
+      },
+      "highlights": [
+        {
+          "es": "Suite de evaluaciones versionada con 5 escenarios críticos, como prompt injection, datos incompletos, contradicciones y señales de alerta médica.",
+          "en": "Versioned evaluation suite with 5 critical scenarios, such as prompt injection, incomplete data, contradictions and medical warning signs."
+        }
+      ],
+      "stack": ["Python", "LLMs", "Pydantic"]
+    },
+    {
+      "id": "semillero-analisis-datos",
+      "organization": "Universidad EIA",
+      "role": {
+        "es": "Integrante del Semillero de Análisis de Datos",
+        "en": "Data Analysis research group member"
+      },
+      "location": "Medellín, Colombia",
+      "type": "academica",
+      "startDate": "2025-07",
+      "endDate": "2025-12",
+      "summary": {
+        "es": "Proyecto de investigación sobre deserción académica, con 16 encuentros semanales durante el segundo semestre de 2025.",
+        "en": "Research project on student dropout, with 16 weekly meetings during the second half of 2025."
+      },
+      "highlights": [
+        {
+          "es": "Pruebas estadísticas, cadenas de Markov e inferencia bayesiana y causal.",
+          "en": "Statistical tests, Markov chains, and Bayesian and causal inference."
+        }
+      ],
+      "stack": []
+    }
+  ]
+}

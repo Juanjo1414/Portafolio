@@ -1,0 +1,96 @@
+{
+  "$schema": "./schemas/certifications.schema.json",
+  "items": [
+    {
+      "id": "bigschool-mouredev-agentes",
+      "title": {
+        "es": "Desarrollo con IA: Programa con Agentes",
+        "en": "AI Development: Agents Program"
+      },
+      "issuer": "BIG School / MoureDev",
+      "category": "ia",
+      "date": "2026",
+      "summary": {
+        "es": "Desarrollo de software con agentes de inteligencia artificial.",
+        "en": "Software development with artificial intelligence agents."
+      }
+    },
+    {
+      "id": "gci-world-tokyo",
+      "title": "Global Consumer Intelligence (GCI World)",
+      "issuer": {
+        "es": "Matsuo-Iwasawa Lab, Universidad de Tokio",
+        "en": "Matsuo-Iwasawa Lab, University of Tokyo"
+      },
+      "category": "ia",
+      "date": "2026",
+      "summary": {
+        "es": "Programa internacional de ciencia de datos dictado en inglés. Entregué un modelo predictivo en una competencia estilo Kaggle con pandas, NumPy, scikit-learn y LightGBM.",
+        "en": "International data science program taught in English. I delivered a predictive model in a Kaggle-style competition with pandas, NumPy, scikit-learn and LightGBM."
+      }
+    },
+    {
+      "id": "nvidia-dli-deep-learning",
+      "title": "Fundamentals of Deep Learning",
+      "issuer": "NVIDIA Deep Learning Institute (DLI)",
+      "category": "ia",
+      "summary": {
+        "es": "Fundamentos de redes neuronales profundas.",
+        "en": "Fundamentals of deep neural networks."
+      }
+    },
+    {
+      "id": "politecnico-javascript",
+      "title": {
+        "es": "Diplomado en Programación en JavaScript",
+        "en": "Diploma in JavaScript Programming"
+      },
+      "issuer": "Politécnico de Colombia",
+      "category": "desarrollo",
+      "date": "2026",
+      "summary": {
+        "es": "Programación en JavaScript.",
+        "en": "JavaScript programming."
+      }
+    },
+    {
+      "id": "politecnico-java",
+      "title": {
+        "es": "Diplomado en Programación en Java",
+        "en": "Diploma in Java Programming"
+      },
+      "issuer": "Politécnico de Colombia",
+      "category": "desarrollo",
+      "date": "2025",
+      "summary": {
+        "es": "Programación en Java.",
+        "en": "Java programming."
+      }
+    },
+    {
+      "id": "xstem-jovenes-innovadores-ia",
+      "title": {
+        "es": "Jóvenes Innovadores con IA",
+        "en": "Young Innovators with AI"
+      },
+      "issuer": "XSTEM",
+      "category": "ia",
+      "date": "2025",
+      "summary": {
+        "es": "Innovación con inteligencia artificial.",
+        "en": "Innovation with artificial intelligence."
+      }
+    },
+    {
+      "id": "aptis-british-council",
+      "title": "Aptis General English Test",
+      "issuer": "British Council",
+      "category": "idiomas",
+      "date": "2026",
+      "summary": {
+        "es": "Examen de inglés con resultado B1.",
+        "en": "English test, B1 result."
+      }
+    }
+  ]
+}

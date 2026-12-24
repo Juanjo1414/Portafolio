@@ -15,7 +15,7 @@ import { z } from 'zod';
 /**
  * Expresión regular para validar fechas año-mes (`AAAA-MM`) en el CV.
  */
-const YEAR_MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
+const YEAR_MONTH_REGEX = /^\d{4}(?:-(0[1-9]|1[0-2]))?$/;
 
 /**
  * Expresión regular para validar slugs URL-friendly (minúsculas, números y guiones).
@@ -37,11 +37,20 @@ export const LocalizedSchema = z.object({
 });
 
 /**
+ * Texto que puede ser igual en todos los idiomas (`"Docker"`) o traducirse
+ * (`{ "es": "Consumo de APIs", "en": "API consumption" }`).
+ */
+export const LocalizableTextSchema = z.union([
+  z.string().trim().min(1, 'El texto no puede estar vacío'),
+  LocalizedSchema,
+]);
+
+/**
  * Esquema para fechas con granularidad mensual (`AAAA-MM`).
  */
 export const YearMonthSchema = z
   .string()
-  .regex(YEAR_MONTH_REGEX, 'Usa el formato AAAA-MM (por ejemplo, 2026-03)');
+  .regex(YEAR_MONTH_REGEX, 'Usa el formato AAAA-MM o AAAA (por ejemplo, 2026-03 o 2026)');
 
 /**
  * Esquema para rutas de archivos estáticos alojados en `public/`.
@@ -99,7 +108,7 @@ export const ProfileSchema = z.object({
     .array(
       z.object({
         name: LocalizedSchema,
-        level: z.string().trim().min(1, 'El nivel de idioma es obligatorio'),
+        level: LocalizedSchema,
       }),
     )
     .min(1, 'Debe incluirse al menos un idioma'),
@@ -116,7 +125,9 @@ export const ProfileSchema = z.object({
  */
 export function isValidDateRange(startDate: string, endDate?: string): boolean {
   if (!endDate) return true;
-  return endDate >= startDate;
+  // Con fechas de distinta precisión (2026-05 y 2026) solo se compara la parte común.
+  const precision = Math.min(startDate.length, endDate.length);
+  return endDate.slice(0, precision) >= startDate.slice(0, precision);
 }
 
 /**
@@ -180,7 +191,7 @@ export const ExperienceSchema = z
     id: z.string().regex(SLUG_REGEX, 'El identificador de experiencia debe ser un slug válido'),
     organization: z.string().trim().min(1, 'La organización o empresa es obligatoria'),
     role: LocalizedSchema,
-    location: z.string().trim().min(1, 'La ubicación es obligatoria'),
+    location: z.string().trim().min(1, 'La ubicación no puede estar vacía').optional(),
     type: z.enum(['laboral', 'fellowship', 'academica', 'voluntariado']).default('laboral'),
     startDate: YearMonthSchema,
     endDate: YearMonthSchema.optional(),
@@ -239,7 +250,7 @@ export const SkillGroupSchema = z.object({
   items: z
     .array(
       z.object({
-        name: z.string().trim().min(1, 'El nombre de la habilidad es obligatorio'),
+        name: LocalizableTextSchema,
         level: z.enum(['avanzado', 'intermedio', 'base']).default('intermedio'),
         featured: z.boolean().default(false),
       }),
@@ -260,8 +271,8 @@ export const SkillsFileSchema = z.object({
  */
 export const CertificationSchema = z.object({
   id: z.string().regex(SLUG_REGEX, 'El identificador de certificación debe ser un slug válido'),
-  title: z.string().trim().min(1, 'El título de la certificación es obligatorio'),
-  issuer: z.string().trim().min(1, 'La entidad emisora es obligatoria'),
+  title: LocalizableTextSchema,
+  issuer: LocalizableTextSchema,
   date: YearMonthSchema.optional(),
   credentialUrl: z.string().url('La URL de la credencial debe ser válida').optional(),
   category: z

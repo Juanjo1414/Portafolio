@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Portada provisional de BrushyAI">
-  <defs>
-    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#061a23" />
-      <stop offset="55%" stop-color="#0a3240" />
-      <stop offset="100%" stop-color="#0b2824" />
-    </linearGradient>
-  </defs>
-  <rect width="960" height="540" fill="url(#g3)" />
-  <rect x="64" y="64" width="832" height="412" rx="18" fill="#071a22" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.5" />
-  <text x="102" y="236" font-family="monospace" font-size="18" fill="#34d399" letter-spacing="3">COMPUTER VISION · GAMIFICACIÓN</text>
-  <text x="102" y="304" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#f8fafc">BrushyAI</text>
-  <text x="102" y="352" font-family="system-ui, sans-serif" font-size="22" fill="#cbd5e1">Visión por computador e inteligencia artificial aplicada</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#0f7f8c"/>
+  <circle cx="1090" cy="150" r="250" fill="#139aa6"/><circle cx="170" cy="720" r="270" fill="#0c6c78"/>
+  <g fill="#ffffff" opacity=".28"><circle cx="250" cy="190" r="34"/><circle cx="330" cy="120" r="18"/><circle cx="1010" cy="620" r="40"/><circle cx="1100" cy="540" r="20"/><circle cx="200" cy="330" r="14"/></g>
+  <rect x="465" y="70" width="350" height="660" rx="56" fill="#06343b"/>
+  <rect x="485" y="92" width="310" height="616" rx="40" fill="#e9fbfa"/>
+  <path d="M640 250c-34-26-104-22-108 48-3 50 22 78 28 124 5 38 14 76 36 76 24 0 20-74 44-74s20 74 44 74c22 0 31-38 36-76 6-46 31-74 28-124-4-70-74-74-108-48z" fill="#ffffff" stroke="#9fd9d8" stroke-width="7"/>
+  <circle cx="606" cy="335" r="10" fill="#06343b"/><circle cx="674" cy="335" r="10" fill="#06343b"/>
+  <path d="M612 366q28 30 56 0" fill="none" stroke="#06343b" stroke-width="8" stroke-linecap="round"/>
+  <g fill="none" stroke="#ff9f43" stroke-width="9" stroke-linecap="round"><path d="M515 240v-34h34M765 240v-34h-34M515 490v34h34M765 490v34h-34"/></g>
+  <g fill="#ffc83d"><path id="s" d="M560 590l11 22 25 4-18 17 4 25-22-12-22 12 4-25-18-17 25-4z"/><use href="#s" x="80"/><use href="#s" x="160" opacity=".35"/></g>
 </svg>

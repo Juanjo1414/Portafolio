@@ -9,7 +9,8 @@
         "en": "How do I use this portfolio?"
       },
       "answer": {
-        "es": "Este sitio funciona como un escritorio sencillo: haz un solo clic sobre cualquier ícono para abrir esa sección (Sobre mí, Proyectos, Hoja de vida, Contacto o Asistente). Si prefieres ir directo a la información clásica, pulsa el botón «Hoja de vida» siempre visible en la barra."
+        "es": "Este sitio funciona como un escritorio sencillo: haz un solo clic sobre cualquier ícono para abrir esa sección (Sobre mí, Proyectos, Hoja de vida, Contacto o Asistente). Si prefieres ir directo a la información clásica, pulsa el botón «Hoja de vida» siempre visible en la barra.",
+        "en": "This site works like a simple desktop: click any icon once to open that section (About me, Projects, Resume, Contact or Assistant). If you prefer the classic information, use the “Resume” button that is always visible in the bar."
       }
     },
     {
@@ -20,7 +21,8 @@
         "en": "Where can I view or download the resume?"
       },
       "answer": {
-        "es": "Tienes tres formas rápidas: pulsa «Hoja de vida» en la barra de tareas, abre la app «Hoja de vida» en el escritorio, o entra directamente a la dirección /cv para ver la versión lista para leer e imprimir en PDF."
+        "es": "Tienes tres formas rápidas: pulsa «Hoja de vida» en la barra de tareas, abre la app «Hoja de vida» en el escritorio, o entra directamente a la dirección /cv para ver la versión lista para leer e imprimir en PDF.",
+        "en": "There are three quick ways: use “Resume” in the bar, open the “Resume” app on the desktop, or go straight to /cv for the version ready to read and print as PDF."
       }
     },
     {
@@ -31,7 +33,8 @@
         "en": "How do I move, resize or close a window?"
       },
       "answer": {
-        "es": "Puedes arrastrar una ventana desde su barra superior. En la esquina superior derecha tienes botones grandes con etiqueta al pasar el cursor: Minimizar (la guarda en la barra inferior), Agrandar (la ajusta a toda la pantalla) y Cerrar."
+        "es": "Puedes arrastrar una ventana desde su barra superior. En la esquina superior derecha tienes botones grandes con etiqueta al pasar el cursor: Minimizar (la guarda en la barra inferior), Agrandar (la ajusta a toda la pantalla) y Cerrar.",
+        "en": "Drag a window by its top bar. In the top right corner there are large labeled buttons: Minimize (keeps it in the bottom bar), Maximize (fills the screen) and Close."
       }
     },
     {
@@ -42,7 +45,8 @@
         "en": "Where can I find Juan José's projects?"
       },
       "answer": {
-        "es": "Abre la app «Proyectos» con un clic. Allí puedes filtrar por tecnología, buscar por nombre y abrir el detalle de cada proyecto para conocer el rol, las tecnologías y los enlaces disponibles."
+        "es": "Abre la app «Proyectos» con un clic. Allí puedes filtrar por tecnología, buscar por nombre y abrir el detalle de cada proyecto para conocer el rol, las tecnologías y los enlaces disponibles.",
+        "en": "Open the “Projects” app with one click. There you can filter by technology, search by name and open each project to see the role, the technologies and the available links."
       }
     },
     {
@@ -53,7 +57,8 @@
         "en": "What can I ask the AI assistant?"
       },
       "answer": {
-        "es": "Puedes preguntarle sobre la formación de Juan José en la Universidad EIA, sus proyectos, sus tecnologías en programación, datos, DevOps, nube e IA, cómo contactarlo o cómo moverte por el sitio."
+        "es": "Puedes preguntarle sobre la formación de Juan José en la Universidad EIA, sus proyectos, su trabajo con agentes de IA, datos y desarrollo full-stack, cómo contactarlo o cómo moverte por el sitio.",
+        "en": "You can ask about Juan José's studies at Universidad EIA, his projects, his work with AI agents, data and full-stack development, how to contact him or how to get around the site."
       }
     },
     {
@@ -64,7 +69,8 @@
         "en": "Does it work on mobile or with keyboard only?"
       },
       "answer": {
-        "es": "Sí. En celular cambia automáticamente a una pantalla de inicio táctil con botones grandes. En computador puedes navegar todo con la tecla Tab, abrir el buscador con Ctrl + K y activar opciones con Enter."
+        "es": "Sí. En celular cambia automáticamente a una pantalla de inicio táctil con botones grandes. En computador puedes navegar todo con la tecla Tab, abrir el buscador con Ctrl + K y activar opciones con Enter.",
+        "en": "Yes. On a phone it switches to a touch home screen with large buttons. On a computer you can move with the Tab key, open the search with Ctrl + K and activate options with Enter."
       }
     }
   ]

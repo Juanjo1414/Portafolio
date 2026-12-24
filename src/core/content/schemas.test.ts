@@ -62,7 +62,7 @@ describe('esquemas de contenido (Zod)', () => {
         github: 'https://github.com/Juanjo1414',
         linkedin: 'https://www.linkedin.com/in/juanjo-example',
       },
-      languages: [{ name: { es: 'Español' }, level: 'Nativo' }],
+      languages: [{ name: { es: 'Español' }, level: { es: 'Nativo' } }],
     };
 
     it('valida un perfil correcto y rellena valores por defecto', () => {

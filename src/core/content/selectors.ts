@@ -46,11 +46,14 @@ export function getCvPdfPath(profile: Profile, locale: Locale = 'es'): string {
  * traducción, se devuelve automáticamente la versión en español (`es`) para
  * evitar textos vacíos en la interfaz.
  *
- * @param value   Objeto con texto en español y traducción opcional en inglés.
+ * @param value   Texto traducible, o texto simple si es igual en todos los idiomas.
  * @param locale  Idioma objetivo (`es` o `en`).
  * @returns El texto listo para mostrar al usuario.
  */
-export function resolveLocalized(value: LocalizedText, locale: Locale = 'es'): string {
+export function resolveLocalized(value: LocalizedText | string, locale: Locale = 'es'): string {
+  if (typeof value === 'string') {
+    return value;
+  }
   if (locale === 'en' && value.en) {
     return value.en;
   }

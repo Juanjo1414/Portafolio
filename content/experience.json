@@ -5,41 +5,45 @@
       "id": "makers-fellowship",
       "organization": "Makers Fellowship",
       "role": {
-        "es": "Participante · Fellowship en Inteligencia Artificial",
-        "en": "AI Fellow"
+        "es": "Fellow de IA aplicada",
+        "en": "Applied AI Fellow"
       },
-      "location": "Remoto",
       "type": "fellowship",
-      "startDate": "2025-01",
+      "startDate": "2026",
       "summary": {
-        "es": "Participación intensiva enfocada en diseño y construcción de productos reales con inteligencia artificial aplicada. TODO(juan): confirmar fechas exactas (mes/año) y logros cuantificables."
+        "es": "Programa de inteligencia artificial aplicada. Allí desarrollé HealthGuide AI, un asistente de orientación en salud para personas sin conocimientos técnicos.",
+        "en": "Applied artificial intelligence program, where I developed HealthGuide AI, a health guidance assistant for non-technical users."
       },
       "highlights": [
         {
-          "es": "Prototipado y desarrollo de soluciones prácticas integrando modelos de lenguaje y flujos agénticos."
+          "es": "Suite de evaluaciones versionada con 5 escenarios críticos, como prompt injection, datos incompletos, contradicciones y señales de alerta médica.",
+          "en": "Versioned evaluation suite with 5 critical scenarios, such as prompt injection, incomplete data, contradictions and medical warning signs."
         }
       ],
-      "stack": ["Python", "TypeScript", "Agentes IA", "LLMs"]
+      "stack": ["Python", "LLMs", "Pydantic"]
     },
     {
-      "id": "becatech-velezreyes",
-      "organization": "Fundación Velezreyes+ (BecaTech+)",
+      "id": "semillero-analisis-datos",
+      "organization": "Universidad EIA",
       "role": {
-        "es": "Becario BecaTech+",
-        "en": "BecaTech+ Scholar"
+        "es": "Integrante del Semillero de Análisis de Datos",
+        "en": "Data Analysis research group member"
       },
-      "location": "Colombia",
+      "location": "Medellín, Colombia",
       "type": "academica",
-      "startDate": "2023-01",
+      "startDate": "2025-07",
+      "endDate": "2025-12",
       "summary": {
-        "es": "Becario del programa BecaTech+ de la Fundación Velezreyes+, enfocado en talento de alto potencial en ingeniería y tecnología. TODO(juan): confirmar fecha exacta de ingreso y actividades destacadas."
+        "es": "Proyecto de investigación sobre deserción académica, con 16 encuentros semanales durante el segundo semestre de 2025.",
+        "en": "Research project on student dropout, with 16 weekly meetings during the second half of 2025."
       },
       "highlights": [
         {
-          "es": "Formación continua en ingeniería de software, comunidad tecnológica y liderazgo técnico."
+          "es": "Pruebas estadísticas, cadenas de Markov e inferencia bayesiana y causal.",
+          "en": "Statistical tests, Markov chains, and Bayesian and causal inference."
         }
       ],
-      "stack": ["Ingeniería de Software", "Datos", "Nube", "IA"]
+      "stack": []
     }
   ]
 }

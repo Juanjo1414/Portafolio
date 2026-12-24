@@ -162,15 +162,16 @@ export function searchPortfolio(query: string, input: SearchPortfolioInput): Sea
   for (const group of input.skills) {
     const groupName = resolveLocalized(group.name, locale);
     for (const skill of group.items) {
+      const skillName = resolveLocalized(skill.name, locale);
       const score = Math.max(
-        scoreField(skill.name, normalized, 60),
+        scoreField(skillName, normalized, 60),
         scoreField(groupName, normalized, 25),
       );
       if (score > 0) {
         results.push({
-          id: `skill:${group.id}:${skill.name}`,
+          id: `skill:${group.id}:${skillName}`,
           kind: 'skill',
-          title: skill.name,
+          title: skillName,
           subtitle: groupName,
           appId: 'resume',
           score,

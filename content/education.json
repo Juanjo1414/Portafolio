@@ -9,16 +9,19 @@
         "en": "B.Sc. in Systems and Computer Engineering"
       },
       "location": "Medellín, Colombia",
-      "startDate": "2023-01",
+      "startDate": "2024",
       "status": {
-        "es": "En curso · 7.º semestre (TODO(juan): confirmar mes/año exacto de inicio y graduación esperada)"
+        "es": "Sexto semestre de ocho · Becario BecaTech+",
+        "en": "Sixth of eight semesters · BecaTech+ scholar"
       },
       "highlights": [
         {
-          "es": "Enfoque académico y de proyectos en desarrollo de software, bases de datos SQL/NoSQL, arquitectura backend, datos, DevOps, nube e inteligencia artificial."
+          "es": "Ingeniería de Datos (2026): flujos de extracción con web scraping y APIs, análisis exploratorio en Python y SQL avanzado con funciones de ventana, vistas materializadas, particiones e índices.",
+          "en": "Data Engineering (2026): extraction flows with web scraping and APIs, exploratory analysis in Python and advanced SQL with window functions, materialized views, partitions and indexes."
         },
         {
-          "es": "Becario BecaTech+ de la Fundación Velezreyes+."
+          "es": "Mentoría entre pares: apoyo a entre 3 y 5 compañeros para superar bloqueos técnicos en Java, inteligencia artificial y desarrollo de software.",
+          "en": "Peer mentoring: helped 3 to 5 classmates get past technical blockers in Java, artificial intelligence and software development."
         }
       ]
     }

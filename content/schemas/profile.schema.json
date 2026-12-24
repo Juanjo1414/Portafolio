@@ -135,8 +135,21 @@
             "additionalProperties": false
           },
           "level": {
-            "type": "string",
-            "minLength": 1
+            "type": "object",
+            "properties": {
+              "es": {
+                "type": "string",
+                "minLength": 1
+              },
+              "en": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "es"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

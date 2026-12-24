@@ -2,54 +2,205 @@
   "$schema": "./schemas/skills.schema.json",
   "items": [
     {
-      "id": "lenguajes-y-web",
-      "name": { "es": "Programación y Desarrollo Full Stack", "en": "Programming & Full-Stack" },
+      "id": "ia-y-automatizacion",
+      "name": {
+        "es": "IA y automatización",
+        "en": "AI and automation"
+      },
       "description": {
-        "es": "Construcción de interfaces accesibles y servicios backend mantenibles."
+        "es": "Agentes que usan herramientas y flujos que se ejecutan solos.",
+        "en": "Agents that use tools and workflows that run on their own."
       },
       "order": 1,
       "items": [
-        { "name": "TypeScript", "level": "avanzado", "featured": true },
-        { "name": "JavaScript", "level": "avanzado", "featured": true },
-        { "name": "Python", "level": "avanzado", "featured": true },
-        { "name": "Java", "level": "intermedio", "featured": false },
-        { "name": "React", "level": "avanzado", "featured": true },
-        { "name": "Next.js", "level": "avanzado", "featured": true },
-        { "name": "Node.js", "level": "avanzado", "featured": true },
-        { "name": "NestJS", "level": "intermedio", "featured": true },
-        { "name": "Spring Boot", "level": "intermedio", "featured": false }
+        {
+          "name": {
+            "es": "Agentes basados en LLMs",
+            "en": "LLM-based agents"
+          },
+          "featured": true
+        },
+        {
+          "name": "MCP",
+          "featured": true
+        },
+        {
+          "name": "n8n",
+          "featured": true
+        },
+        {
+          "name": {
+            "es": "Asistentes de programación con IA",
+            "en": "AI coding assistants"
+          },
+          "featured": false
+        },
+        {
+          "name": "Pydantic",
+          "featured": false
+        }
       ]
     },
     {
-      "id": "datos-e-ia",
-      "name": { "es": "Datos e Inteligencia Artificial", "en": "Data & Artificial Intelligence" },
+      "id": "datos-y-analitica",
+      "name": {
+        "es": "Datos y analítica",
+        "en": "Data and analytics"
+      },
       "description": {
-        "es": "Bases de datos relacionales y NoSQL, grafos, visión por computador y agentes IA."
+        "es": "De la extracción al modelo predictivo.",
+        "en": "From extraction to the predictive model."
       },
       "order": 2,
       "items": [
-        { "name": "SQL (PostgreSQL)", "level": "intermedio", "featured": true },
-        { "name": "NoSQL", "level": "intermedio", "featured": false },
-        { "name": "Deep Learning", "level": "intermedio", "featured": true },
-        { "name": "Visión por Computador", "level": "intermedio", "featured": false },
-        { "name": "Agentes IA & Prompt Engineering", "level": "avanzado", "featured": true },
-        { "name": "NetworkX / OSMnx", "level": "intermedio", "featured": false }
+        {
+          "name": "pandas",
+          "featured": true
+        },
+        {
+          "name": "NumPy",
+          "featured": false
+        },
+        {
+          "name": "scikit-learn",
+          "featured": true
+        },
+        {
+          "name": "LightGBM",
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Análisis exploratorio (EDA)",
+            "en": "Exploratory analysis (EDA)"
+          },
+          "featured": false
+        },
+        {
+          "name": "Web scraping",
+          "featured": false
+        },
+        {
+          "name": {
+            "es": "Consumo de APIs",
+            "en": "API consumption"
+          },
+          "featured": false
+        }
       ]
     },
     {
-      "id": "devops-y-nube",
-      "name": { "es": "DevOps, Nube y Calidad", "en": "DevOps, Cloud & Quality" },
+      "id": "lenguajes",
+      "name": {
+        "es": "Lenguajes",
+        "en": "Languages"
+      },
       "description": {
-        "es": "Automatización, integración continua, pruebas y despliegue reproducible."
+        "es": "Los que uso en proyectos y cursos.",
+        "en": "The ones I use in projects and courses."
       },
       "order": 3,
       "items": [
-        { "name": "Git & GitHub Actions (CI/CD)", "level": "avanzado", "featured": true },
-        { "name": "Docker", "level": "intermedio", "featured": true },
-        { "name": "Cloud & Serverless (Vercel)", "level": "intermedio", "featured": true },
-        { "name": "Automatización (n8n)", "level": "intermedio", "featured": false },
-        { "name": "Vitest & Playwright", "level": "intermedio", "featured": false },
-        { "name": "Arquitectura Limpia & SOLID", "level": "avanzado", "featured": true }
+        {
+          "name": "Python",
+          "featured": true
+        },
+        {
+          "name": "SQL",
+          "featured": true
+        },
+        {
+          "name": "JavaScript",
+          "featured": false
+        },
+        {
+          "name": "TypeScript",
+          "featured": true
+        },
+        {
+          "name": "Java",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "backend-y-frontend",
+      "name": {
+        "es": "Backend y frontend",
+        "en": "Backend and frontend"
+      },
+      "description": {
+        "es": "Interfaces web y las APIs que las alimentan.",
+        "en": "Web interfaces and the APIs behind them."
+      },
+      "order": 4,
+      "items": [
+        {
+          "name": "Node.js",
+          "featured": false
+        },
+        {
+          "name": "NestJS",
+          "featured": true
+        },
+        {
+          "name": "Spring Boot",
+          "featured": true
+        },
+        {
+          "name": "REST",
+          "featured": false
+        },
+        {
+          "name": "React",
+          "featured": true
+        },
+        {
+          "name": "Next.js",
+          "featured": false
+        },
+        {
+          "name": "Vite",
+          "featured": false
+        },
+        {
+          "name": "Tailwind",
+          "featured": false
+        }
+      ]
+    },
+    {
+      "id": "bases-de-datos-e-infraestructura",
+      "name": {
+        "es": "Bases de datos e infraestructura",
+        "en": "Databases and infrastructure"
+      },
+      "description": {
+        "es": "Dónde viven los datos y cómo se publica el software.",
+        "en": "Where data lives and how software ships."
+      },
+      "order": 5,
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "featured": true
+        },
+        {
+          "name": "NoSQL",
+          "featured": false
+        },
+        {
+          "name": "Docker",
+          "featured": true
+        },
+        {
+          "name": "Git",
+          "featured": false
+        },
+        {
+          "name": "GitHub",
+          "featured": false
+        }
       ]
     }
   ]

@@ -42,15 +42,15 @@ export function makeProfile(overrides: Partial<Profile> = {}): Profile {
       open: true,
       note: { es: 'Disponible para pruebas' },
     },
-    photo: '/images/profile-placeholder.svg',
+    photo: '/images/profile.webp',
     email: 'ada@example.com',
     links: {
       github: 'https://github.com/example',
       linkedin: 'https://www.linkedin.com/in/example',
     },
     languages: [
-      { name: { es: 'Español', en: 'Spanish' }, level: 'Nativo' },
-      { name: { es: 'Inglés', en: 'English' }, level: 'C1' },
+      { name: { es: 'Español', en: 'Spanish' }, level: { es: 'Nativo', en: 'Native' } },
+      { name: { es: 'Inglés', en: 'English' }, level: { es: 'C1' } },
     ],
     focusAreas: [
       {

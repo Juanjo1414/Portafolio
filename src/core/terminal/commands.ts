@@ -74,7 +74,7 @@ export const TERMINAL_COMMANDS: readonly TerminalCommand[] = [
     execute: (args, { content, locale }) => {
       const slug = args[0]?.toLowerCase();
       if (!slug) {
-        return { lines: ['Indica un slug. Ejemplo: cat ascua-pits'] };
+        return { lines: ['Indica un slug. Ejemplo: cat ascua'] };
       }
       const project = getProjectBySlug(content.projects, slug);
       if (!project) {

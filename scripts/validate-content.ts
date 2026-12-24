@@ -7,7 +7,7 @@
  *    (incluyendo coherencia de fechas `endDate >= startDate` y slugs únicos).
  * 2. Existencia física en `public/` de cada imagen o archivo referenciado
  *    (foto de perfil, portadas de proyectos, galerías y PDF manual si aplica).
- * 3. Aviso no bloqueante de marcadores `TODO(juan)` pendientes de completar.
+ * 3. Aviso de datos pendientes (`TODO(juan)`) y de textos sin traducir al inglés.
  */
 
 import fs from 'node:fs';
@@ -54,14 +54,14 @@ function publicAssetExists(assetPath: string): boolean {
 }
 
 /**
- * Busca recursivamente cadenas que contengan `TODO(juan)` para reportar datos pendientes.
+ * Busca recursivamente cadenas con `TODO(juan)` y textos sin traducción al inglés.
  *
  * @param value     Valor JSON actual a inspeccionar.
  * @param fileName  Archivo de origen para construir un aviso accionable.
  * @param keyPath   Ruta acumulada del campo dentro del JSON.
  * @param warnings  Colección donde se acumulan los avisos encontrados.
  */
-function collectPendingTodos(
+function collectPendingData(
   value: unknown,
   fileName: string,
   keyPath: string,
@@ -76,15 +76,19 @@ function collectPendingTodos(
 
   if (Array.isArray(value)) {
     value.forEach((item, index) => {
-      collectPendingTodos(item, fileName, `${keyPath}[${index}]`, warnings);
+      collectPendingData(item, fileName, `${keyPath}[${index}]`, warnings);
     });
     return;
   }
 
   if (value !== null && typeof value === 'object') {
+    // Sin `en`, la hoja de vida en inglés mostraría este texto en español.
+    if ('es' in value && !('en' in value)) {
+      warnings.push(`content/${fileName} → ${keyPath}: falta la traducción al inglés`);
+    }
     for (const [key, nested] of Object.entries(value)) {
       const nextPath = keyPath ? `${keyPath}.${key}` : key;
-      collectPendingTodos(nested, fileName, nextPath, warnings);
+      collectPendingData(nested, fileName, nextPath, warnings);
     }
   }
 }
@@ -117,7 +121,7 @@ function validateFile<T>(
     return null;
   }
 
-  collectPendingTodos(rawJson, target.fileName, '', warnings);
+  collectPendingData(rawJson, target.fileName, '', warnings);
 
   const parsed = target.schema.safeParse(rawJson);
   if (!parsed.success) {
@@ -203,8 +207,11 @@ function main(): void {
 
   validateReferencedAssets(profile, projectsFile?.items ?? null, errors);
 
-  if (warnings.length > 0) {
-    console.warn(`⚠️  Hay ${warnings.length} dato(s) pendientes marcados con TODO(juan):`);
+  // Al publicar (`--strict`) una nota pendiente es un error: la vería cualquier visitante.
+  if (process.argv.includes('--strict')) {
+    errors.push(...warnings.map((warning) => `[Dato pendiente] ${warning}`));
+  } else if (warnings.length > 0) {
+    console.warn(`⚠️  Hay ${warnings.length} dato(s) pendientes:`);
     for (const warning of warnings) {
       console.warn(`   - ${warning}`);
     }

@@ -2,203 +2,283 @@
   "$schema": "./schemas/projects.schema.json",
   "items": [
     {
-      "slug": "juanjo-os",
-      "title": "JuanjoOS — Portafolio Interactivo",
+      "slug": "workmeld",
+      "title": "Workmeld",
       "summary": {
-        "es": "Portafolio profesional con experiencia de sistema operativo, vista /cv para reclutadores y asistente IA."
+        "es": "Agente de IA que convierte una automatización descrita en lenguaje natural en un flujo que funciona en n8n.",
+        "en": "AI agent that turns an automation described in plain language into a working n8n workflow."
       },
       "description": {
-        "es": "Aplicación web construida con arquitectura por capas (Clean Architecture + SOLID), contenido desacoplado en JSON validado con Zod, gestor de ventanas puro con TDD, pruebas E2E en escritorio y móvil, cabeceras de seguridad endurecidas y pipeline CI/CD completo."
+        "es": "La persona describe lo que quiere automatizar y el agente crea el flujo completo en n8n, sin tocar su interfaz. Un puente MCP propio conecta el modelo con n8n y lo comparten dos variantes del agente: una con modelo comercial y otra con modelo open-source, desplegadas con Docker.",
+        "en": "You describe what you want to automate and the agent builds the whole workflow in n8n without touching its interface. A custom MCP bridge connects the model with n8n and is shared by two variants of the agent, one with a commercial model and one with an open-source model, both deployed with Docker."
       },
-      "role": { "es": "Autor y Arquitecto Full Stack" },
+      "role": {
+        "es": "Autor · Proyecto personal",
+        "en": "Author · Personal project"
+      },
       "status": "en-desarrollo",
       "featured": true,
       "order": 1,
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "React",
-        "Tailwind CSS",
-        "Zustand",
-        "Zod",
-        "Vitest",
-        "Playwright"
-      ],
+      "stack": ["LLMs", "MCP", "n8n", "Docker"],
       "highlights": [
         {
-          "es": "Fronteras arquitectónicas verificadas automáticamente en ESLint (`eslint-plugin-boundaries`)."
+          "es": "Crea flujos completos sin intervención manual en n8n.",
+          "en": "Builds complete workflows with no manual work in n8n."
         },
         {
-          "es": "Contenido como fuente única de verdad que alimenta el SO, /cv, el PDF y el asistente IA."
-        },
-        { "es": "Cabeceras CSP, X-Frame-Options, HSTS y validación Zod en todos los bordes." }
-      ],
-      "links": {
-        "repo": "https://github.com/Juanjo1414"
-      },
-      "cover": "/projects/juanjo-os/cover.svg",
-      "gallery": [],
-      "startDate": "2026-10"
-    },
-    {
-      "slug": "ascua-pits",
-      "title": "Ascua / PITS — Menú Digital 3D/AR",
-      "summary": {
-        "es": "Experiencia interactiva de menú digital con visualización 3D y realidad aumentada."
-      },
-      "description": {
-        "es": "Plataforma de menú digital enfocada en enriquecer la experiencia de restaurantes mediante modelos 3D y realidad aumentada en el navegador. TODO(juan): completar detalles del stack, resultados y enlaces de repo/demo."
-      },
-      "role": { "es": "Desarrollador Full Stack" },
-      "status": "en-desarrollo",
-      "featured": true,
-      "order": 2,
-      "stack": ["TypeScript", "React", "3D/AR", "Node.js"],
-      "highlights": [
-        {
-          "es": "Visualización interactiva de platos en 3D/AR accesible desde dispositivos móviles."
+          "es": "Un solo puente MCP para un modelo comercial y uno open-source.",
+          "en": "A single MCP bridge for a commercial and an open-source model."
         }
       ],
       "links": {},
-      "cover": "/projects/ascua-pits/cover.svg",
+      "cover": "/projects/workmeld/cover.svg",
       "gallery": [],
-      "startDate": "2025-01"
-    },
-    {
-      "slug": "brushy-ai",
-      "title": "BrushyAI — Visión por Computador y Gamificación",
-      "summary": {
-        "es": "Aplicación interactiva que combina visión por computador con mecánicas de gamificación."
-      },
-      "description": {
-        "es": "Solución orientada a formar hábitos mediante retroalimentación inteligente con visión por computador y recompensas gamificadas. TODO(juan): confirmar fechas, tecnologías exactas y enlaces."
-      },
-      "role": { "es": "Desarrollador IA & Software" },
-      "status": "en-desarrollo",
-      "featured": true,
-      "order": 3,
-      "stack": ["Python", "Visión por Computador", "IA Aplicada", "TypeScript"],
-      "highlights": [
-        {
-          "es": "Integración de detección visual en tiempo real con experiencia lúdica para el usuario."
-        }
-      ],
-      "links": {},
-      "cover": "/projects/brushy-ai/cover.svg",
-      "gallery": [],
-      "startDate": "2025-03"
-    },
-    {
-      "slug": "n8n-workflow-agent",
-      "title": "Agente Creador de Workflows n8n",
-      "summary": {
-        "es": "Agente inteligente capaz de diseñar y generar flujos de automatización para n8n."
-      },
-      "description": {
-        "es": "Herramienta agéntica que traduce requerimientos en lenguaje natural a workflows estructurados para n8n, acelerando tareas de automatización e integración de servicios. TODO(juan): confirmar stack exacto y enlace al repositorio."
-      },
-      "role": { "es": "Creador · Automatización e IA" },
-      "status": "en-desarrollo",
-      "featured": false,
-      "order": 4,
-      "stack": ["n8n", "Agentes IA", "TypeScript", "JSON"],
-      "highlights": [
-        {
-          "es": "Automatización del diseño de flujos complejos reduciendo tiempo manual de configuración."
-        }
-      ],
-      "links": {},
-      "cover": "/projects/n8n-workflow-agent/cover.svg",
-      "gallery": [],
-      "startDate": "2025-06"
+      "startDate": "2026"
     },
     {
       "slug": "healthguide-ai",
       "title": "HealthGuide AI",
       "summary": {
-        "es": "Asistente basado en inteligencia artificial orientado al apoyo informativo en salud."
+        "es": "Asistente que orienta si un síntoma se puede vigilar en casa, necesita cita o es una urgencia.",
+        "en": "Assistant that helps you tell whether a symptom can be watched at home, needs an appointment or is an emergency."
       },
       "description": {
-        "es": "Proyecto de IA aplicada enfocado en estructurar orientación clara para usuarios. TODO(juan): añadir descripción detallada, tecnologías exactas y fechas."
+        "es": "La persona describe sus síntomas con sus palabras y recibe una orientación de prioridad: vigilar, agendar una cita o ir a urgencias. No diagnostica ni receta: esas reglas se comprueban con validaciones que no dependen del modelo. Proyecto de equipo de Makers Fellowship.",
+        "en": "You describe your symptoms in your own words and get a priority: watch, book an appointment or go to the emergency room. It does not diagnose or prescribe, and those rules are enforced by checks that do not depend on the model. Team project at Makers Fellowship."
       },
-      "role": { "es": "Desarrollador" },
+      "role": {
+        "es": "Desarrollo full-stack e IA",
+        "en": "Full-stack and AI development"
+      },
+      "status": "produccion",
+      "featured": true,
+      "order": 2,
+      "stack": ["Python", "FastAPI", "Pydantic", "React", "TypeScript", "LLMs"],
+      "highlights": [
+        {
+          "es": "Evaluaciones versionadas con 5 escenarios críticos, entre ellos prompt injection y señales de alerta médica.",
+          "en": "Versioned evaluations with 5 critical scenarios, including prompt injection and medical warning signs."
+        },
+        {
+          "es": "Respuestas del modelo validadas con Pydantic antes de mostrarse.",
+          "en": "Model answers validated with Pydantic before they are shown."
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/HealthGuideAI",
+        "demo": "https://healthguideai.vercel.app"
+      },
+      "cover": "/projects/healthguide-ai/cover.webp",
+      "gallery": [],
+      "startDate": "2026-07"
+    },
+    {
+      "slug": "ascua",
+      "title": "Ascua",
+      "summary": {
+        "es": "Carta digital para restaurantes: el comensal ve cada plato en 3D y en tamaño real sobre su mesa.",
+        "en": "Digital menu for restaurants: diners see each dish in 3D and life-size on their own table."
+      },
+      "description": {
+        "es": "El comensal escanea un código QR, abre la carta en su celular y, con un toque, el plato aparece sobre la mesa en realidad aumentada, sin instalar nada. Una sola plantilla sirve a varios restaurantes y cada uno tiene su contenido aislado.",
+        "en": "Diners scan a QR code, open the menu on their phone and, with one tap, the dish appears on the table in augmented reality with nothing to install. A single template serves several restaurants, each with its own isolated content."
+      },
+      "role": {
+        "es": "Desarrollo full-stack, DevOps y producto",
+        "en": "Full-stack development, DevOps and product"
+      },
+      "status": "en-desarrollo",
+      "featured": true,
+      "order": 3,
+      "stack": ["React", "TypeScript", "Vite", "Tailwind", "model-viewer", "Playwright"],
+      "highlights": [
+        {
+          "es": "Realidad aumentada en iPhone y Android, con visor 3D en los demás equipos.",
+          "en": "Augmented reality on iPhone and Android, with a 3D viewer everywhere else."
+        },
+        {
+          "es": "Integración continua con pruebas de accesibilidad, búsqueda de secretos y auditoría de dependencias.",
+          "en": "Continuous integration with accessibility tests, secret scanning and dependency audits."
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/ASCUA-DEMO-PAGINA"
+      },
+      "cover": "/projects/ascua/cover.webp",
+      "gallery": ["/projects/ascua/restaurante.webp"],
+      "startDate": "2026-10"
+    },
+    {
+      "slug": "camel-racing-league",
+      "title": "Camel Racing League",
+      "summary": {
+        "es": "Plataforma para administrar una liga ficticia de carreras: equipos, inscripciones, resultados y clasificación.",
+        "en": "Platform to run a fictional racing league: teams, registrations, results and standings."
+      },
+      "description": {
+        "es": "Proyecto de curso que reemplaza una hoja de cálculo por una aplicación completa: competidores y equipos, programación de carreras, inscripciones con reglas de negocio, resultados oficiales, clasificación y registro de auditoría.",
+        "en": "Course project that replaces a spreadsheet with a complete application: competitors and teams, race scheduling, registrations with business rules, official results, standings and an audit log."
+      },
+      "role": {
+        "es": "Desarrollo full-stack y DevOps",
+        "en": "Full-stack development and DevOps"
+      },
+      "status": "academico",
+      "featured": true,
+      "order": 4,
+      "stack": ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Docker"],
+      "highlights": [
+        {
+          "es": "Autenticación JWT con permisos por rol.",
+          "en": "JWT authentication with role-based permissions."
+        },
+        {
+          "es": "Despliegue completo en contenedores con Docker Compose.",
+          "en": "Fully containerized deployment with Docker Compose."
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/camel-racing-league"
+      },
+      "cover": "/projects/camel-racing-league/cover.webp",
+      "gallery": ["/projects/camel-racing-league/clasificacion.webp"],
+      "startDate": "2026-09"
+    },
+    {
+      "slug": "prediccion-abandono-clientes",
+      "title": "Telco Churn",
+      "summary": {
+        "es": "Modelos que ordenan a los clientes de telecomunicaciones por su riesgo de irse, para saber a quién llamar primero.",
+        "en": "Models that rank telecom customers by their risk of leaving, to know whom to call first."
+      },
+      "description": {
+        "es": "Proceso completo de machine learning sobre un conjunto de datos público de telecomunicaciones: doce modelos comparados, cuatro estrategias de balanceo, explicación de las variables con SHAP y una app web en Gradio. Proyecto de equipo del curso Fundamentos de IA.",
+        "en": "End-to-end machine learning process on a public telecom dataset: twelve models compared, four balancing strategies, variable explanations with SHAP and a Gradio web app. Team project for the AI Fundamentals course."
+      },
+      "role": {
+        "es": "Ciencia de datos · Trabajo en equipo",
+        "en": "Data science · Team project"
+      },
       "status": "academico",
       "featured": false,
       "order": 5,
-      "stack": ["Python", "IA Aplicada", "TypeScript"],
-      "highlights": [],
-      "links": {},
-      "cover": "/projects/healthguide-ai/cover.svg",
+      "stack": ["Python", "scikit-learn", "pandas", "SHAP", "Gradio"],
+      "highlights": [
+        {
+          "es": "Detecta 94 de los 99 abandonos de la prueba con 86 % de precisión.",
+          "en": "Catches 94 of the 99 churners in the test set with 86% precision."
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/prediccion-abandono-clientes"
+      },
+      "cover": "/projects/prediccion-abandono-clientes/cover.webp",
       "gallery": [],
-      "startDate": "2025-02"
+      "startDate": "2026-10"
     },
     {
       "slug": "hospitalis",
       "title": "Hospitalis",
       "summary": {
-        "es": "Sistema de software para gestión hospitalaria."
+        "es": "Sistema web para la gestión de un hospital: pacientes, citas, historias clínicas y personal.",
+        "en": "Web system to manage a hospital: patients, appointments, medical records and staff."
       },
       "description": {
-        "es": "Aplicación orientada a la organización y operación de procesos clínicos y administrativos. TODO(juan): completar arquitectura, stack exacto y fechas."
+        "es": "Aplicación académica con una API en NestJS y una interfaz en React. Incluye registro del personal médico, inicio de sesión seguro, recuperación de contraseña, agenda de citas, pacientes y farmacia.",
+        "en": "Academic application with a NestJS API and a React interface. It includes medical staff registration, secure login, password recovery, appointment scheduling, patients and pharmacy."
       },
-      "role": { "es": "Desarrollador Full Stack" },
+      "role": {
+        "es": "Desarrollo full-stack",
+        "en": "Full-stack development"
+      },
       "status": "academico",
       "featured": false,
       "order": 6,
-      "stack": ["TypeScript", "Node.js", "SQL"],
-      "highlights": [],
-      "links": {},
-      "cover": "/projects/hospitalis/cover.svg",
+      "stack": ["NestJS", "TypeScript", "MongoDB", "React", "Tailwind"],
+      "highlights": [
+        {
+          "es": "Desarrollado por entregas con Scrum.",
+          "en": "Built in increments with Scrum."
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/Hospitalis_Frontend"
+      },
+      "cover": "/projects/hospitalis/cover.webp",
       "gallery": [],
-      "startDate": "2024-08"
+      "startDate": "2026-02"
     },
     {
-      "slug": "eia-racing-api",
-      "title": "The Great EIA Camel vs. Dwarf Racing System",
+      "slug": "brushy-ai",
+      "title": "Brushy AI",
       "summary": {
-        "es": "API REST en Java y Spring Boot con modelado de dominio y persistencia estructurada."
+        "es": "App móvil que ayuda a los niños a crear el hábito de cepillarse los dientes con visión por computador y juego.",
+        "en": "Mobile app that helps kids build a tooth-brushing habit with computer vision and play."
       },
       "description": {
-        "es": "Servicio backend REST construido con Spring Boot aplicando principios de diseño orientado a objetos, capas limpias y manejo de reglas de negocio. TODO(juan): confirmar fechas y enlace al repositorio."
+        "es": "El niño escanea sus dientes y recibe retroalimentación motivadora, misiones y recompensas. La persona adulta a cargo revisa el historial y las estadísticas.",
+        "en": "Kids scan their teeth and get encouraging feedback, missions and rewards. The adult in charge checks the history and statistics."
       },
-      "role": { "es": "Desarrollador Backend" },
-      "status": "academico",
+      "role": {
+        "es": "Desarrollo móvil e IA",
+        "en": "Mobile and AI development"
+      },
+      "status": "en-desarrollo",
       "featured": false,
       "order": 7,
-      "stack": ["Java", "Spring Boot", "API REST", "SQL"],
-      "highlights": [
-        {
-          "es": "Arquitectura backend modular con endpoints REST documentados y validación de reglas."
-        }
-      ],
-      "links": {},
-      "cover": "/projects/eia-racing-api/cover.svg",
+      "stack": ["Flutter", "Dart", "TensorFlow Lite", "Supabase", "MongoDB"],
+      "highlights": [],
+      "links": {
+        "repo": "https://github.com/Juanjo1414/BrushyAI"
+      },
+      "cover": "/projects/brushy-ai/cover.svg",
       "gallery": [],
-      "startDate": "2024-09"
+      "startDate": "2025-09"
     },
     {
-      "slug": "maps-routing-replica",
-      "title": "Réplica de Google Maps / Waze con Grafos",
+      "slug": "juanjo-os",
+      "title": "JuanjoOS",
       "summary": {
-        "es": "Cálculo de rutas óptimas sobre mapas reales usando OSMnx y NetworkX en Python."
+        "es": "El sitio que estás viendo: un portafolio que se usa como un computador, con hoja de vida y asistente de IA.",
+        "en": "The site you are looking at: a portfolio that works like a computer, with a resume and an AI assistant."
       },
       "description": {
-        "es": "Implementación de algoritmos de búsqueda de caminos óptimos sobre redes viales reales descargadas de OpenStreetMap con `osmnx` y modeladas como grafos con `networkx`. TODO(juan): confirmar fechas y enlace al repositorio."
+        "es": "Aplicación en Next.js con arquitectura por capas verificada automáticamente. Todo el contenido vive en archivos JSON validados que alimentan el escritorio, la hoja de vida, el PDF y el asistente. Corre en Cloudflare Workers.",
+        "en": "Next.js application with an automatically enforced layered architecture. All content lives in validated JSON files that feed the desktop, the resume, the PDF and the assistant. It runs on Cloudflare Workers."
       },
-      "role": { "es": "Autor · Algoritmos y Datos" },
-      "status": "academico",
+      "role": {
+        "es": "Autor",
+        "en": "Author"
+      },
+      "status": "produccion",
       "featured": false,
       "order": 8,
-      "stack": ["Python", "OSMnx", "NetworkX", "Grafos"],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind",
+        "Zustand",
+        "Zod",
+        "Playwright",
+        "Cloudflare Workers"
+      ],
       "highlights": [
         {
-          "es": "Enrutamiento sobre cartografía real aplicando teoría de grafos y análisis espacial."
+          "es": "Gestor de ventanas escrito como lógica pura y probado sin navegador.",
+          "en": "Window manager written as pure logic and tested without a browser."
+        },
+        {
+          "es": "Límites de uso del asistente con un contador global en Durable Objects.",
+          "en": "Assistant usage limits with a global counter on Durable Objects."
         }
       ],
-      "links": {},
-      "cover": "/projects/maps-routing-replica/cover.svg",
+      "links": {
+        "repo": "https://github.com/Juanjo1414/Portafolio"
+      },
+      "cover": "/projects/juanjo-os/cover.webp",
       "gallery": [],
-      "startDate": "2024-04"
+      "startDate": "2026-10"
     }
   ]
 }

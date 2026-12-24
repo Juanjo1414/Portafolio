@@ -17,7 +17,7 @@ Portafolio profesional de **Juan José Jaramillo Mora** (Ingeniería de Sistemas
 - **Apps conectadas 100 % a `content/*.json`:** Sobre mí, Proyectos (filtros, buscador y detalle por `slug`), Hoja de vida (con descarga PDF real), Contacto (copia rápida, `mailto:` y formulario opcional con honeypot), Asistente IA, Ayuda, Configuración, **Terminal** interactiva (`help`, `whoami`, `ls projects`, `cat <slug>`, `open`, `skills`, `contact`, `theme`, `history`, `clear`) y **Logros / XP**.
 - **Ruta `/cv` y Modo reclutador:** versión SSR sin JavaScript obligatorio, imprimible (`@media print`), bilingüe (`/cv?lang=es|en`), imagen Open Graph dinámica, `sitemap.xml`, `robots.txt` y JSON-LD `Person`.
 - **Asistente IA con inversión de dependencias:** base de conocimiento generada desde `content/*.json` (con prueba de _snapshot_), protección contra _prompt injection_, validación Zod, rate limit por IP + tope diario global, Markdown seguro sin HTML crudo, acciones acotadas `[[OPEN_APP:...]]` y proveedor `fake` para pruebas y CI sin costo.
-- **Idiomas y temas:** español e inglés (`ES / EN`), tema oscuro ("Obsidian Telemetry"), tema claro ("Editorial Studio"), modo sistema, 5 colores de acento calibrados WCAG AA, 3 fondos y respeto a `prefers-reduced-motion`.
+- **Idiomas y temas:** español e inglés (`ES / EN`), tema oscuro (el valle de noche), tema claro (el valle de día), modo sistema, 5 colores de acento calibrados WCAG AA, 3 fondos y respeto a `prefers-reduced-motion`.
 
 ## Arquitectura por capas
 

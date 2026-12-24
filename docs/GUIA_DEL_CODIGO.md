@@ -30,7 +30,7 @@ Este documento explica **por dónde empezar a leer** el repositorio según lo qu
 1. [`src/core/window-manager/types.ts`](../src/core/window-manager/types.ts), [`layout.ts`](../src/core/window-manager/layout.ts) y [`window-manager.ts`](../src/core/window-manager/window-manager.ts) — Lógica pura de apilamiento (`zIndex`), cascada, acotamiento al viewport y singleton (sin React).
 2. [`src/stores/window-store.ts`](../src/stores/window-store.ts) y [`src/stores/settings-store.ts`](../src/stores/settings-store.ts) — Adaptadores delgados de Zustand; las preferencias visuales persisten mediante `KeyValueStorage` (`BrowserStorage` en cliente, `MemoryStorage` en pruebas).
 3. [`src/config/apps.ts`](../src/config/apps.ts) — Registro abierto/cerrado (OCP) de aplicaciones con carga perezosa `import()`.
-4. [`src/features/desktop/`](../src/features/desktop/README.md), [`src/features/window/`](../src/features/window/README.md) y [`src/features/taskbar/`](../src/features/taskbar/README.md) — Escritorio con fondo de topología en `<canvas>`, marcos de ventana accesibles con Pointer Events y barra de tareas con nombres visibles.
+4. [`src/features/desktop/`](../src/features/desktop/README.md), [`src/features/window/`](../src/features/window/README.md) y [`src/features/taskbar/`](../src/features/taskbar/README.md) — Escritorio con el fondo del valle, marcos de ventana accesibles con Pointer Events y barra de tareas con nombres visibles.
 5. [`src/app/page.tsx`](../src/app/page.tsx) y [`src/app/OsRoot.tsx`](../src/app/OsRoot.tsx) — _Composition root_ que carga el contenido en el servidor, inyecta `BrowserStorage` y sincroniza `data-theme`, `data-accent` y `lang`.
 
 ## 5. Apps principales de contenido (Fase 3)

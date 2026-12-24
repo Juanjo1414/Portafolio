@@ -145,6 +145,13 @@ Todas las fases de ingeniería (0–9) quedaron implementadas y verificadas en `
 - Problemas: Ninguno bloqueante. Siguen los 14 `TODO(juan)` pendientes en `content/*.json`.
 - Siguiente paso: Iniciar Fase 4 (`F4-T1` · pantalla de arranque y `F4-T2` · login).
 
+### 2026-12-24 · Claude Code (rediseño)
+
+- Hecho: corregidos S1 (despliegue) y F1 (historial del chat). Nueva identidad visual (ADR 0003): fondo del valle, pantalla de bloqueo, dock, íconos de color, Bienvenida lateral, menú Inicio, Sobre mí, filtro de Proyectos y móvil.
+- Pendiente de la auditoría: C1 (datos y notas `TODO` visibles), S2, S3, F2-F4, R1, R2, D2.
+- Pendiente de diseño: foto real, capturas de proyectos, íconos arrastrables y repaso visual de Contacto, Terminal, Configuración, Logros, `/cv` y tablet.
+- Siguiente paso: que Juan complete los datos de `content/*.json`.
+
 ### 2026-12-24 · Claude Code
 
 - Tareas: auditoría completa (seguridad, funcionamiento, React y diseño). Sin cambios de código.

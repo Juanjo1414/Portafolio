@@ -42,7 +42,15 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 3. [`src/features/apps/resume/index.tsx`](../src/features/apps/resume/index.tsx) y [`scripts/generate-cv-pdf.ts`](../scripts/generate-cv-pdf.ts) — Currículum completo y generación automática del PDF en `prebuild`.
 4. [`src/features/apps/contact/index.tsx`](../src/features/apps/contact/index.tsx) — Copia rápida de correo con `aria-live`, respaldo `mailto:` y perfiles externos seguros.
 
-## 6. Próximos recorridos (se completarán en fases siguientes)
+## 6. Experiencia de SO y usabilidad guiada (Fase 4)
 
-- **Experiencia de SO y usabilidad guiada** (Fase 4): arranque, login sin contraseña, menú de inicio con buscador, notificaciones, Bienvenida, recorrido guiado y app Ayuda.
+1. [`src/stores/session-store.ts`](../src/stores/session-store.ts) y [`src/stores/notifications-store.ts`](../src/stores/notifications-store.ts) — Ciclo de vida de sesión (`boot` → `login` → `desktop`), menú de inicio, `welcomeSeen` persistido vía `KeyValueStorage`, recorrido de 4 pasos y cola de notificaciones (máximo 3 visibles).
+2. [`src/features/boot/`](../src/features/boot/README.md), [`src/features/login/`](../src/features/login/README.md) y [`src/features/notifications/`](../src/features/notifications/README.md) — Arranque saltable (una vez por sesión, `?skip=1`, `prefers-reduced-motion`), acceso de invitado sin contraseña con botón de Modo reclutador y toasts `aria-live="polite"`.
+3. [`src/core/search/search-index.ts`](../src/core/search/search-index.ts) y [`src/features/start-menu/`](../src/features/start-menu/README.md) — Motor puro de búsqueda insensible a tildes/mayúsculas sobre apps, proyectos y habilidades, conectado al menú de inicio y al atajo `Ctrl + K`.
+4. [`src/features/onboarding/`](../src/features/onboarding/README.md) y [`src/features/apps/help/`](../src/features/apps/help/README.md) — Tarjeta de Bienvenida de primera visita con 4 botones grandes, recorrido guiado saltable/repetible, pista por inactividad y app Ayuda alimentada desde `content/site-guide.json`.
+5. [`src/features/apps/settings/index.tsx`](../src/features/apps/settings/index.tsx) y [`src/features/desktop/DesktopBackground.tsx`](../src/features/desktop/DesktopBackground.tsx) — Tema claro/oscuro/sistema, 5 acentos AA, 3 fondos (`telemetry`, `aurora`, `minimal`), interruptor de animaciones, idioma y acciones rápidas.
+
+## 7. Próximos recorridos (se completarán en fases siguientes)
+
+- **Responsive y shell móvil nativo** (Fase 5): `useMediaQuery`, `MobileShell` con dock e historial (`history`).
 - **Flujo del asistente IA** (Fase 6): mensaje → `/api/chat` → validación Zod → `ChatService` → `RateLimiter` + `KnowledgeBase` + `ChatModel` → streaming.

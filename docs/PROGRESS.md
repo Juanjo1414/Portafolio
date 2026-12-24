@@ -4,16 +4,16 @@
 > Estados: ⬜ pendiente · 🟨 en progreso · ✅ hecho · ⛔ bloqueado
 
 ## Estado actual
-- **Fase:** 4 — Experiencia de SO
-- **Tarea en curso:** ninguna (Fase 3 recién cerrada)
-- **Siguiente tarea:** F4-T1 · Pantalla de arranque (`src/features/boot/`)
+- **Fase:** 5 — Responsive y móvil
+- **Tarea en curso:** ninguna (Fase 4 completada; falta prueba presencial F4-T11 con usuarios reales)
+- **Siguiente tarea:** F5-T1 · Selección de shell (`useMediaQuery` sin *hydration mismatch*)
 - **Último agente / fecha:** Antigravity · 2026-12-23
 - **Versión en producción:** —
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer el próximo agente (archivo, función, qué falta y cómo verificarlo).
 
-Fases 0, 1, 2 y 3 completadas al 100 % en `dev/Juanjo`. Empezar Fase 4 con `F4-T1` (pantalla de arranque una vez por sesión en `sessionStorage`, botón "Saltar", omisión con `?skip=1` y respeto de `prefers-reduced-motion`) y `F4-T2` (login de invitado sin campo de contraseña + botón "Ver hoja de vida / Modo reclutador").
+Fases 0, 1, 2, 3 y 4 (código y E2E) completadas en `dev/Juanjo`. Empezar Fase 5 con `F5-T1` (`useMediaQuery` y selección de shell móvil `< 768 px`, tablet `768–1023 px` con ventanas maximizadas y escritorio `≥ 1024 px`). `F4-T11` queda pendiente para que Juan realice la prueba presencial de usabilidad con ≥ 3 personas no técnicas.
 
 ## Checklist por fase
 
@@ -51,17 +51,17 @@ Fases 0, 1, 2 y 3 completadas al 100 % en `dev/Juanjo`. Empezar Fase 4 con `F4-T
 - ✅ F3-T5 Pruebas de apps y E2E de descarga del CV
 
 ### Fase 4 — Experiencia de SO
-- ⬜ F4-T1 Arranque
-- ⬜ F4-T2 Login y modo reclutador (botón)
-- ⬜ F4-T3 Menú de inicio y buscador
-- ⬜ F4-T4 Configuración
-- ⬜ F4-T5 Notificaciones
-- ⬜ F4-T6 E2E de flujos 1, 3 y 7
-- ⬜ F4-T7 Bienvenida, recorrido guiado y pistas
-- ⬜ F4-T8 App Ayuda y botón "?"
-- ⬜ F4-T9 Revisión de textos sin jerga y tooltips
-- ⬜ F4-T10 E2E de primera visita y ayuda
-- ⬜ F4-T11 Primera prueba de usabilidad (≥ 3 personas)
+- ✅ F4-T1 Arranque
+- ✅ F4-T2 Login y modo reclutador (botón)
+- ✅ F4-T3 Menú de inicio y buscador
+- ✅ F4-T4 Configuración
+- ✅ F4-T5 Notificaciones
+- ✅ F4-T6 E2E de flujos 1, 3 y 7
+- ✅ F4-T7 Bienvenida, recorrido guiado y pistas
+- ✅ F4-T8 App Ayuda y botón "?"
+- ✅ F4-T9 Revisión de textos sin jerga y tooltips
+- ✅ F4-T10 E2E de primera visita y ayuda
+- ⬜ F4-T11 Primera prueba de usabilidad (≥ 3 personas) *(pendiente de validación presencial por Juan)*
 
 ### Fase 5 — Responsive y móvil
 - ⬜ F5-T1 Selección de shell
@@ -116,6 +116,13 @@ Fases 0, 1, 2 y 3 completadas al 100 % en `dev/Juanjo`. Empezar Fase 4 con `F4-T
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-23 (parte 3) · Antigravity
+- Tareas: Fase 4 (`F4-T1` a `F4-T10`) ✅ (`F4-T11` pendiente de prueba presencial con usuarios reales)
+- Hecho: Implementados `session-store.ts` y `notifications-store.ts`, `BootScreen` (saltable, `prefers-reduced-motion`, una vez por sesión), `LoginScreen` (sin contraseña + botón Modo reclutador), `NotificationCenter` (`aria-live="polite"`), buscador puro `search-index.ts` (insensible a tildes/mayúsculas sobre apps, proyectos y habilidades), `StartMenu` (`Ctrl + K`), ampliación de `SettingsApp` y `DesktopBackground` (3 fondos, interruptor de animaciones, idioma y repetir recorrido), `WelcomeCard` de primera visita con 4 botones grandes, `GuidedTour` de 4 pasos, `InactivityHint`, app `Help` conectada a `content/site-guide.json`, integración completa en `OsRoot`/`Desktop`/`Taskbar`, `docs/GUIA_DEL_CODIGO.md` actualizado y suite E2E `e2e/experience.spec.ts` (flujos 1, 3, 7, 10 y 11).
+- Decisiones: Persistencia de `welcomeSeen` desacoplada vía `KeyValueStorage` (DIP); compatibilidad retroactiva de `wallpaper` con `.default('telemetry')` en Zod; `BootScreen` agenda la finalización inmediata en `setTimeout(..., 0)` cuando `prefers-reduced-motion` está activo para evitar renders en cascada.
+- Problemas: Ninguno bloqueante. `F4-T11` queda listo para que Juan realice la prueba presencial con ≥ 3 personas no técnicas cuando termine el desarrollo; continúan los 14 `TODO(juan)` en `content/*.json`.
+- Siguiente paso: Iniciar Fase 5 (`F5-T1` · `useMediaQuery` y selección de shell móvil/tablet/desktop).
 
 ### 2026-12-23 (parte 2) · Antigravity
 - Tareas: Fase 3 (`F3-T1` a `F3-T5`) ✅

@@ -50,7 +50,7 @@ Abre `http://localhost:3000/?skip=1`, `/cv` y `/cv?lang=en` para comprobar que l
 ```powershell
 git checkout dev/Juanjo
 git add content/ public/
-git commit -m "content: update projects and resume details"
+git commit -m "content: actualiza los proyectos y la hoja de vida"
 git push origin dev/Juanjo
 ```
 

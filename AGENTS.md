@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instrucciones para cualquier agente de IA que trabaje en este repositorio (Claude Code, Antigravity u otros).
-**Lee este archivo completo antes de tocar código.** Si algo aquí contradice una petición puntual del usuario, pregunta antes de actuar.
+**Lee este archivo completo antes de tocar código.** Si una petición del usuario contradice las reglas de arquitectura, Git, contenido, asistente o seguridad (secciones 4, 9, 10, 11 y 13), pregunta antes de actuar: son difíciles de revertir o afectan a producción. En lo demás, sigue la petición y avisa qué regla cambia.
 
 ## 1. Qué es este proyecto
 

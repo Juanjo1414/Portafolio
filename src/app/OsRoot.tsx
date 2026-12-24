@@ -22,6 +22,7 @@ import { StartMenu } from '@/features/start-menu';
 import { Taskbar } from '@/features/taskbar';
 import { WindowLayer } from '@/features/window';
 import { BrowserStorage } from '@/infrastructure/storage/browser-storage';
+import { useShellMode } from '@/shared/hooks/useShellMode';
 import { LocaleProvider, translate } from '@/shared/i18n/useT';
 import { PortfolioContentProvider } from '@/shared/ui/ContentProvider';
 import { useNotificationsStore } from '@/stores/notifications-store';
@@ -82,6 +83,7 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
   const wallpaper = useSettingsStore((s) => s.wallpaper);
   const locale = useSettingsStore((s) => s.locale);
   const hydrateSettings = useSettingsStore((s) => s.hydrate);
+  const shellMode = useShellMode();
 
   const phase = useSessionStore((s) => s.phase);
   const hydrateSession = useSessionStore((s) => s.hydrateSession);
@@ -151,7 +153,8 @@ export function OsRoot({ content }: OsRootProps): ReactNode {
             onEnterRecruiterMode={handleEnterRecruiterMode}
           />
         )}
-        {phase === 'desktop' && (
+        {phase === 'desktop' && shellMode === null && <BootScreen onComplete={finishBoot} />}
+        {phase === 'desktop' && shellMode !== null && (
           <>
             <Desktop />
             <WindowLayer />

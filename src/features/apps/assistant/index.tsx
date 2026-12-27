@@ -6,15 +6,15 @@
  * Conversa con `/api/chat` en streaming, ofrece preguntas sugeridas en chips,
  * valida longitud en cliente antes de enviar, anuncia respuestas con
  * `aria-live="polite"`, muestra un aviso claro de IA, incluye salida con
- * reintento y enlaces a Hoja de vida/Contacto ante errores, y ejecuta acciones
- * seguras `[[OPEN_APP:...]]` validadas contra `APPS_REGISTRY`.
+ * reintento y enlaces a Hoja de vida/Contacto ante errores, y ofrece como
+ * botones las acciones `[[OPEN_APP:...]]` validadas contra `APPS_REGISTRY`.
  */
 
 import { FileText, Mail, RefreshCw, Send, Sparkles } from 'lucide-react';
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { getAppById, toWindowAppSpec } from '@/config/apps';
 import { parseAssistantActions } from '@/core/chat/system-prompt';
-import type { ChatMessage } from '@/core/chat/types';
+import type { AssistantAction, ChatMessage } from '@/core/chat/types';
 import { toRequestHistory } from '@/core/chat/history';
 import { MAX_CHAT_MESSAGE_LENGTH } from '@/core/chat/validation';
 import type { AppId } from '@/core/window-manager/types';
@@ -22,6 +22,7 @@ import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
 import { useWindowStore } from '@/stores/window-store';
 import { useUnlockAchievement } from '@/stores/useUnlockAchievement';
+import { AssistantActions } from './AssistantActions';
 import { SafeMarkdown } from './SafeMarkdown';
 
 const SUGGESTION_KEYS = [
@@ -33,6 +34,8 @@ const SUGGESTION_KEYS = [
 
 interface UiMessage extends ChatMessage {
   id: string;
+  /** Destinos que la respuesta sugiere abrir. */
+  actions?: AssistantAction[];
 }
 
 /** Callback opcional para registrar logros al interactuar con el asistente. */
@@ -135,22 +138,14 @@ export default function AssistantApp(): ReactNode {
         const { done, value } = await reader.read();
         if (done) break;
         accumulated += decoder.decode(value, { stream: true });
-        const { cleanText } = parseAssistantActions(accumulated);
+        const { cleanText, actions } = parseAssistantActions(accumulated);
         setMessages((prev) =>
-          prev.map((msg) => (msg.id === assistantId ? { ...msg, content: cleanText } : msg)),
+          prev.map((msg) =>
+            msg.id === assistantId ? { ...msg, content: cleanText, actions } : msg,
+          ),
         );
       }
 
-      const finalParsed = parseAssistantActions(accumulated);
-      setMessages((prev) =>
-        prev.map((msg) =>
-          msg.id === assistantId ? { ...msg, content: finalParsed.cleanText } : msg,
-        ),
-      );
-
-      for (const action of finalParsed.actions) {
-        handleOpenApp(action.appId, action.props);
-      }
       unlockAchievement('ai-chatted');
     } catch {
       if (request.signal.aborted) return;
@@ -213,15 +208,18 @@ export default function AssistantApp(): ReactNode {
             key={msg.id}
             data-testid={`assistant-message-${msg.role}`}
             className={cn(
-              'max-w-[90%] rounded-2xl px-4 py-3 text-sm',
+              'max-w-[90%] rounded-2xl px-4 py-3 text-sm [overflow-wrap:anywhere]',
               msg.role === 'user'
                 ? 'ml-auto bg-[var(--accent)] text-[var(--accent-contrast)]'
                 : 'mr-auto border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]',
             )}
           >
             {msg.role === 'assistant' ? (
-              msg.content ? (
-                <SafeMarkdown content={msg.content} />
+              msg.content || msg.actions?.length ? (
+                <>
+                  {msg.content && <SafeMarkdown content={msg.content} />}
+                  <AssistantActions actions={msg.actions ?? []} onOpen={handleOpenApp} />
+                </>
               ) : (
                 <span className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />

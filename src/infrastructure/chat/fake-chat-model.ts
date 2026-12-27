@@ -34,7 +34,7 @@ function buildFakeReply(rawQuestion: string): string {
   }
 
   if (q.includes('muestrame ascua') || (q.includes('abre') && q.includes('ascua'))) {
-    return 'Claro, te abro el proyecto **Ascua** para que revises sus detalles, stack y objetivos. [[OPEN_APP:projects:ascua]]';
+    return 'Claro, con el botón de abajo puedes abrir el proyecto **Ascua** y revisar sus detalles, stack y objetivos. [[OPEN_APP:projects:ascua]]';
   }
 
   if (q.includes('proyecto')) {

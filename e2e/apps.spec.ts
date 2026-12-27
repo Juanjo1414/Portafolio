@@ -74,4 +74,20 @@ test.describe('Apps principales y descarga del CV', () => {
       /^mailto:/,
     );
   });
+
+  test('la portada del proyecto conserva su proporción en una pantalla baja', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'La ventana del escritorio es la que limita la altura.');
+    await page.setViewportSize({ width: 1366, height: 605 });
+    await page.goto('');
+    await page.getByTestId('desktop-icon-projects').click();
+    const dialog = page.getByRole('dialog', { name: 'Proyectos' });
+    await dialog.getByRole('button', { name: /Ascua/ }).first().click();
+
+    const cover = await dialog.getByRole('img', { name: 'Ascua', exact: true }).boundingBox();
+    expect(cover).not.toBeNull();
+    expect(cover!.width / cover!.height).toBeCloseTo(16 / 9, 1);
+  });
 });

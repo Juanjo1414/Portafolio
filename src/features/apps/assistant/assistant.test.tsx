@@ -6,6 +6,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWindowStore } from '@/stores/window-store';
+import { makePortfolioContent, makeProject } from '@/test/factories';
 import { renderWithProviders } from '@/test/render';
 import AssistantApp from './index';
 import { SafeMarkdown } from './SafeMarkdown';
@@ -30,23 +31,47 @@ describe('AssistantApp', () => {
     vi.restoreAllMocks();
   });
 
-  it('muestra chips sugeridos, transmite la respuesta y ejecuta la acción OPEN_APP', async () => {
+  it('ofrece abrir el proyecto con un botón y no abre ninguna ventana por su cuenta', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
-      makeTextStreamResponse('Claro, abriendo **Proyectos**. [[OPEN_APP:projects:ascua]]'),
+      makeTextStreamResponse('Mira el proyecto **Ascua**. [[OPEN_APP:projects:ascua]]'),
     );
+    const content = {
+      ...makePortfolioContent(),
+      projects: [makeProject({ slug: 'ascua', title: 'Ascua' })],
+    };
 
-    renderWithProviders(<AssistantApp />);
+    renderWithProviders(<AssistantApp />, { content });
 
     await user.click(screen.getByRole('button', { name: '¿Qué proyectos ha hecho?' }));
 
     await waitFor(() => {
       expect(screen.getByTestId('assistant-message-assistant')).toHaveTextContent(
-        'Claro, abriendo Proyectos.',
+        'Mira el proyecto Ascua.',
       );
     });
     expect(screen.getByTestId('assistant-message-assistant').textContent).not.toContain('OPEN_APP');
-    expect(useWindowStore.getState().windows.some((w) => w.appId === 'projects')).toBe(true);
+
+    const openButton = await screen.findByRole('button', { name: 'Abrir Ascua' });
+    expect(useWindowStore.getState().windows).toHaveLength(0);
+
+    await user.click(openButton);
+    const [projectsWindow] = useWindowStore.getState().windows;
+    expect(projectsWindow?.appId).toBe('projects');
+    expect(projectsWindow?.props).toEqual({ projectSlug: 'ascua' });
+  });
+
+  it('usa el nombre de la sección si el proyecto no existe y no repite botones', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      makeTextStreamResponse('[[OPEN_APP:projects:inventado]] [[OPEN_APP:projects]]'),
+    );
+
+    renderWithProviders(<AssistantApp />, { locale: 'en' });
+    await user.click(screen.getByRole('button', { name: 'What projects has he built?' }));
+
+    expect(await screen.findAllByRole('button', { name: 'Open Projects' })).toHaveLength(1);
+    expect(screen.queryByText('Writing response…')).not.toBeInTheDocument();
   });
 
   it('muestra un error claro cuando el mensaje supera los 800 caracteres sin llamar a la API', async () => {

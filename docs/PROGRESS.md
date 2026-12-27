@@ -7,14 +7,14 @@
 - **Fase:** fases técnicas 0–9 implementadas ✅ · contenido real en español e inglés ✅ · rediseño «Valle de Aburrá» ✅
 - **Tarea en curso:** ninguna
 - **Siguiente tarea:** activar la publicación automática (ver abajo) y hacer las pruebas de usabilidad `F4-T11` / `F9-T5`
-- **Última actualización:** 2026-12-24
-- **Versión en producción:** 0.1.0 en <https://juanjo.somospits.com.co>, publicada a mano el 2026-12-24
+- **Última actualización:** 2026-12-27
+- **Versión en producción:** 0.1.0 en <https://juanjo.somospits.com.co>, publicada a mano el 2026-12-27
 
 ## Siguiente paso exacto
 > Escribe aquí, con detalle, lo que debe hacer la próxima sesión (archivo, función, qué falta y cómo verificarlo).
 
 1. Juan crea el token de Cloudflare, los dos secretos y la variable `SITE_URL` siguiendo `docs/DESPLIEGUE.md`. Hasta entonces se publica a mano.
-2. Publicar y hacerle una pregunta al asistente: ya usa Workers AI, sin clave (ver `docs/adr/0006-workers-ai.md`).
+2. Publicar los botones del asistente y comprobar en producción que ninguna ventana se abre sola.
 3. Juan agrega `RESEND_API_KEY` y `CONTACT_TO_EMAIL` al Worker; sin ellas el formulario de contacto no envía mensajes.
 
 ## Checklist por fase
@@ -117,6 +117,12 @@
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-27 (parte 3)
+- Hecho: PR #9 publicado a mano y asistente comprobado en producción con la IA real.
+- Corregido: el asistente abría ventanas sin que se lo pidieran y tapaba su respuesta; ahora ofrece un botón («Abrir Ascua»). La portada del detalle de un proyecto se aplastaba en pantallas bajas. En celular, una dirección larga se salía del mensaje.
+- Decisiones: la persona abre las ventanas, no el modelo (ADR 0003, punto 5).
+- Siguiente paso: publicar este cambio cuando el PR esté en `main`.
 
 ### 2026-12-27 (parte 2)
 - Hecho: el asistente usa Cloudflare Workers AI (`WorkersAiChatModel`), sin clave y con el cupo gratuito de la cuenta. Las evaluaciones prueban ese mismo modelo.

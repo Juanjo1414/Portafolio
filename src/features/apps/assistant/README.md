@@ -10,5 +10,5 @@ Aplicación conversacional de JuanjoOS conectada al Route Handler `/api/chat` co
 
 ## Seguridad
 
-- La clave `ANTHROPIC_API_KEY` vive únicamente en el servidor (`src/infrastructure/chat/`).
+- El modelo se llama únicamente desde el servidor (`src/infrastructure/chat/`). Workers AI no usa clave; `ANTHROPIC_API_KEY`, si existe, nunca llega al navegador.
 - En pruebas y CI se usa `CHAT_PROVIDER=fake` para no consumir créditos reales.

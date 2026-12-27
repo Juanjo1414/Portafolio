@@ -7,7 +7,7 @@ JuanjoOS sigue una **arquitectura por capas** inspirada en Clean Architecture y 
 ```mermaid
 flowchart TD
     APP["src/app<br/>(rutas Next.js · composition root)"] --> FEAT["src/features<br/>(UI aislada por funcionalidad)"]
-    APP --> INFRA["src/infrastructure<br/>(JSON, storage, Anthropic, Durable Objects)"]
+    APP --> INFRA["src/infrastructure<br/>(JSON, storage, Workers AI, Durable Objects)"]
     APP --> CFG["src/config<br/>(site.ts · registro de apps)"]
     FEAT --> STORES["src/stores<br/>(Zustand: adaptadores delgados)"]
     FEAT --> SHARED["src/shared<br/>(UI base, hooks, i18n)"]
@@ -23,14 +23,14 @@ flowchart TD
 
 1. **`src/core/` es 100 % puro:** no importa React, Next.js, Zustand, `features`, `stores`, `infrastructure` ni `app`.
 2. **`src/infrastructure/` implementa contratos de `src/core/`:** nunca se instancia directamente desde un componente React.
-3. **`src/app/` es el único _composition root_:** aquí se decide si el asistente usa `AnthropicChatModel` o `FakeChatModel`, o qué `RateLimiter` inyectar.
+3. **`src/app/` es el único _composition root_:** aquí se decide si el asistente usa `WorkersAiChatModel`, `AnthropicChatModel` o `FakeChatModel`, o qué `RateLimiter` inyectar.
 4. **Aislamiento entre features:** una feature solo puede importar de otra a través de su `index.ts` público. Lo compartido asciende a `src/shared/` o `src/core/`.
 
 ## Principios SOLID en la práctica
 
 - **SRP (Responsabilidad única):** el cálculo de ventanas (`window-manager.ts`), su estado en React (`window-store.ts`), los gestos de arrastre (`useDraggable`) y el marco visual (`WindowFrame`) viven separados.
 - **OCP (Abierto/Cerrado):** agregar una nueva app, un comando de terminal o un logro consiste en registrar un nuevo módulo en su registro (`src/config/apps.ts`, etc.) sin tocar el resto del sistema.
-- **LSP (Sustitución de Liskov):** `AnthropicChatModel` y `FakeChatModel` cumplen el mismo contrato `ChatModel`; `BrowserStorage` y `MemoryStorage` cumplen `KeyValueStorage`.
+- **LSP (Sustitución de Liskov):** `WorkersAiChatModel`, `AnthropicChatModel` y `FakeChatModel` cumplen el mismo contrato `ChatModel`; `BrowserStorage` y `MemoryStorage` cumplen `KeyValueStorage`.
 - **ISP (Segregación de interfaces):** contratos pequeños y específicos (`ContentRepository`, `ChatModel`, `RateLimiter`, `KeyValueStorage`).
 - **DIP (Inversión de dependencias):** los servicios de dominio reciben sus dependencias por constructor o fábrica, facilitando pruebas unitarias deterministas.
 

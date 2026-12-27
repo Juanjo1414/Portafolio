@@ -1,17 +1,17 @@
 /**
- * Fábrica de servidor para construir `ChatService` según las variables de entorno.
+ * Fábrica de servidor para construir `ChatService` según el entorno.
  *
- * Si `CHAT_PROVIDER === 'fake'` o falta `ANTHROPIC_API_KEY` usa `FakeChatModel`;
- * en caso contrario, el modelo real de Anthropic. Los límites de uso los elige
- * `resolveRateLimiter`.
+ * `createChatModel` elige el modelo y `resolveRateLimiter`, los límites de uso.
  */
 
 import type { ChatModel } from '@/core/chat/chat-model';
 import { ChatService } from '@/core/chat/chat-service';
 import type { PortfolioContent } from '@/core/content/types';
+import { getCloudflareBinding } from '@/infrastructure/cloudflare/bindings';
 import { resolveRateLimiter } from '@/infrastructure/rate-limit/factory';
 import { AnthropicChatModel } from './anthropic-chat-model';
 import { FakeChatModel } from './fake-chat-model';
+import { WorkersAiChatModel, type WorkersAiBinding } from './workers-ai-chat-model';
 
 const IP_QUOTA = { maxRequests: 15, windowMs: 10 * 60 * 1000 };
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -29,14 +29,21 @@ export function parseDailyLimit(raw: string | undefined): number {
 }
 
 /**
- * Elige el modelo de chat según las variables de entorno.
+ * Elige el modelo de chat.
  *
- * @returns Modelo real si hay clave configurada; si no, el simulado.
+ * Guardar `ANTHROPIC_API_KEY` es una decisión explícita, por eso va antes que
+ * Workers AI, que está disponible siempre en Cloudflare.
+ *
+ * @param ai  Binding de Workers AI, si existe.
+ * @returns Anthropic si hay clave, Workers AI si hay binding, o el modelo simulado.
  */
-export function createChatModel(): ChatModel {
+export function createChatModel(ai: WorkersAiBinding | undefined): ChatModel {
+  if (process.env.CHAT_PROVIDER === 'fake') return new FakeChatModel();
+
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (process.env.CHAT_PROVIDER === 'fake' || !apiKey) return new FakeChatModel();
-  return new AnthropicChatModel({ apiKey, model: process.env.ANTHROPIC_MODEL });
+  if (apiKey) return new AnthropicChatModel({ apiKey, model: process.env.ANTHROPIC_MODEL });
+  if (ai) return new WorkersAiChatModel({ ai, model: process.env.WORKERS_AI_MODEL });
+  return new FakeChatModel();
 }
 
 /**
@@ -47,7 +54,7 @@ export function createChatModel(): ChatModel {
  */
 export function createChatService(content: PortfolioContent): ChatService {
   return new ChatService({
-    model: createChatModel(),
+    model: createChatModel(getCloudflareBinding<WorkersAiBinding>('AI')),
     ipLimiter: resolveRateLimiter('chat-ip', IP_QUOTA),
     dailyLimiter: resolveRateLimiter('chat-daily', {
       maxRequests: parseDailyLimit(process.env.CHAT_DAILY_LIMIT),

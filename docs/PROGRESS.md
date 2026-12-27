@@ -14,8 +14,8 @@
 > Escribe aquí, con detalle, lo que debe hacer la próxima sesión (archivo, función, qué falta y cómo verificarlo).
 
 1. Juan crea el token de Cloudflare, los dos secretos y la variable `SITE_URL` siguiendo `docs/DESPLIEGUE.md`. Hasta entonces se publica a mano.
-2. Juan agrega `ANTHROPIC_API_KEY` al Worker; sin ella el asistente responde con textos de demostración.
-3. Con la clave de Anthropic puesta, ejecutar `pnpm evals` una vez: el modelo por defecto pasó a `claude-haiku-5-5` y las evaluaciones no se han corrido con él.
+2. Publicar y hacerle una pregunta al asistente: ya usa Workers AI, sin clave (ver `docs/adr/0006-workers-ai.md`).
+3. Juan agrega `RESEND_API_KEY` y `CONTACT_TO_EMAIL` al Worker; sin ellas el formulario de contacto no envía mensajes.
 
 ## Checklist por fase
 
@@ -117,6 +117,11 @@
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2026-12-27 (parte 2)
+- Hecho: el asistente usa Cloudflare Workers AI (`WorkersAiChatModel`), sin clave y con el cupo gratuito de la cuenta. Las evaluaciones prueban ese mismo modelo.
+- Decisiones: ADR 0006 (modelo, razonamiento apagado, orden de elección y cupo agotado).
+- Siguiente paso: publicar y hacerle una pregunta al asistente en producción.
 
 ### 2026-12-27
 - Hecho: revisión completa del portafolio (código, API, navegador y producción). Cada fallo corregido tiene su prueba, salvo los ajustes de textos y de tamaño de letra.

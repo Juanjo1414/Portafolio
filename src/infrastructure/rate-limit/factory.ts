@@ -5,24 +5,14 @@
  * pruebas y `next start` no hay binding y se cuenta en la memoria del proceso.
  */
 
-import { getCloudflareContext } from '@opennextjs/cloudflare';
 import type { FixedWindowQuota } from '@/core/rate-limit/fixed-window';
 import type { RateLimiter } from '@/core/rate-limit/rate-limiter';
+import { getCloudflareBinding } from '@/infrastructure/cloudflare/bindings';
 import { DurableObjectRateLimiter, type RateLimitNamespace } from './durable-object-rate-limiter';
 import { MemoryRateLimiter } from './memory-rate-limiter';
 
 /** Limitadores en memoria ya creados: deben sobrevivir entre peticiones para poder contar. */
 const memoryLimiters = new Map<string, MemoryRateLimiter>();
-
-function getRateLimitNamespace(): RateLimitNamespace | undefined {
-  try {
-    const env = getCloudflareContext().env as { RATE_LIMITER?: RateLimitNamespace };
-    return env.RATE_LIMITER;
-  } catch {
-    // Fuera de Cloudflare el contexto no existe y la función lanza un error esperado.
-    return undefined;
-  }
-}
 
 /**
  * Devuelve el limitador adecuado para una cuota.
@@ -32,7 +22,7 @@ function getRateLimitNamespace(): RateLimitNamespace | undefined {
  * @returns Limitador distribuido en Cloudflare o en memoria en los demás entornos.
  */
 export function resolveRateLimiter(name: string, quota: FixedWindowQuota): RateLimiter {
-  const namespace = getRateLimitNamespace();
+  const namespace = getCloudflareBinding<RateLimitNamespace>('RATE_LIMITER');
   if (namespace) return new DurableObjectRateLimiter(namespace, quota);
 
   const existing = memoryLimiters.get(name);

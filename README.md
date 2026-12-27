@@ -27,7 +27,7 @@ Portafolio profesional de **Juan José Jaramillo Mora** (Ingeniería de Sistemas
 ```mermaid
 flowchart TD
   App["src/app (Next.js App Router + Composition Root)"] --> Features["src/features (UI por dominio y apps perezosas)"]
-  App --> Infra["src/infrastructure (JSON, Storage, Anthropic/Fake, Durable Objects/Memory)"]
+  App --> Infra["src/infrastructure (JSON, Storage, Workers AI/Anthropic/Fake, Durable Objects/Memory)"]
   Features --> Stores["src/stores (Zustand delgado)"]
   Features --> Shared["src/shared (i18n, hooks, UI base)"]
   Stores --> Core["src/core (Dominio puro TS sin React/Next)"]
@@ -43,6 +43,7 @@ flowchart TD
   - [ADR 0003: Contexto y seguridad del Asistente IA](docs/adr/0003-chatbot-contexto.md)
   - [ADR 0004: Identidad visual «Valle de Aburrá»](docs/adr/0004-identidad-visual-valle.md)
   - [ADR 0005: Cloudflare Workers con OpenNext](docs/adr/0005-cloudflare-workers.md)
+  - [ADR 0006: Workers AI como modelo del asistente](docs/adr/0006-workers-ai.md)
 
 ## Cómo ejecutarlo localmente
 
@@ -63,7 +64,7 @@ pnpm content:validate # valida content/*.json y activos en public/
 pnpm docs:check       # valida cabeceras y README.md por carpeta
 pnpm build            # genera PDFs del CV y build de producción
 pnpm test:e2e         # Playwright en escritorio + móvil + axe-core
-pnpm evals            # evals del asistente con la API real (tiene costo)
+pnpm evals            # evals del asistente con el modelo real (gasta cupo de Workers AI)
 pnpm cf:preview       # corre el build de Cloudflare en local (antes: pnpm cf:build)
 ```
 

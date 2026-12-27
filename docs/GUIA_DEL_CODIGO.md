@@ -60,10 +60,10 @@ Todas consumen exclusivamente `usePortfolioContent()` y los selectores de `src/c
 ## 8. Asistente IA (Fase 6)
 
 1. [`src/core/chat/`](../src/core/chat/) — Tipos, esquemas Zod (`MAX_CHAT_HISTORY = 12`, `MAX_CHAT_MESSAGE_LENGTH = 800`), contratos `ChatModel` / `RateLimiter`, `buildKnowledgeBase` (con snapshot), `buildSystemPrompt` (7 reglas + acciones `[[OPEN_APP:...]]`) y `ChatService`.
-2. [`src/infrastructure/chat/`](../src/infrastructure/chat/) y [`src/infrastructure/rate-limit/`](../src/infrastructure/rate-limit/) — `FakeChatModel`, `AnthropicChatModel` (SSE con `fetch`), `MemoryRateLimiter`, `DurableObjectRateLimiter` (REST) y fábrica `createChatService`.
+2. [`src/infrastructure/chat/`](../src/infrastructure/chat/) y [`src/infrastructure/rate-limit/`](../src/infrastructure/rate-limit/) — `WorkersAiChatModel` (producción), `AnthropicChatModel`, `FakeChatModel`, `MemoryRateLimiter`, `DurableObjectRateLimiter` (REST) y fábrica `createChatService`.
 3. [`src/app/api/chat/route.ts`](../src/app/api/chat/route.ts) — Endpoint `POST /api/chat` en streaming con códigos `200`, `400`, `429` (`Retry-After`) y `500`.
 4. [`src/features/apps/assistant/`](../src/features/apps/assistant/README.md) — UI con chips sugeridos, `SafeMarkdown` (sin HTML crudo), `aria-live="polite"`, reintentos y ejecución segura de acciones `open_app`.
-5. [`evals/run-evals.ts`](../evals/run-evals.ts) y [ADR 0003](adr/0003-chatbot-contexto.md).
+5. [`evals/run-evals.ts`](../evals/run-evals.ts) y los [ADR 0003](adr/0003-chatbot-contexto.md) y [0006](adr/0006-workers-ai.md).
 
 ## 9. Ruta `/cv`, Modo reclutador, SEO y extras (Fases 7–9)
 

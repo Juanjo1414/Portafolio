@@ -13,7 +13,10 @@
     "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimitCounter" }],
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimitCounter"] }],
+  // Modelo del asistente. No tiene simulación local: `pnpm cf:preview` usa el cupo real de la cuenta.
+  "ai": { "binding": "AI", "remote": true },
   "vars": {
+    "WORKERS_AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "ANTHROPIC_MODEL": "claude-haiku-5-5",
     "CHAT_DAILY_LIMIT": "200",
   },

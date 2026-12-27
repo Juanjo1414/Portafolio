@@ -10,9 +10,11 @@ JuanjoOS corre en **Cloudflare Workers** mediante [OpenNext](https://opennext.js
 
 ## Configuración inicial (una sola vez)
 
+Ya está hecha desde el 2026-12-27. Estos pasos sirven para cambiar una clave o mover el sitio de cuenta.
+
 ### 1. Token de Cloudflare
 
-En la cuenta donde vivirá el sitio: **My Profile → API Tokens → Create Token → Edit Cloudflare Workers**. Limítalo a esa única cuenta. Copia también el **Account ID** (Workers & Pages → Overview).
+En la cuenta donde vivirá el sitio: **My Profile → API Tokens → Create Token → Edit Cloudflare Workers**. Limítalo a esa única cuenta y al dominio del sitio. Copia también el **Account ID** (Workers & Pages → Overview).
 
 ### 2. Secretos y variable en GitHub
 
@@ -36,6 +38,8 @@ pnpm exec wrangler secret put RESEND_API_KEY      # opcional: formulario de cont
 pnpm exec wrangler secret put CONTACT_TO_EMAIL    # opcional: a dónde llegan los mensajes
 pnpm exec wrangler secret put ANTHROPIC_API_KEY   # opcional: usar Claude en lugar de Workers AI
 ```
+
+El formulario envía desde `onboarding@resend.dev`, que solo puede escribir al correo de la cuenta de Resend: `CONTACT_TO_EMAIL` debe ser ese mismo.
 
 Antes de cada comando comprueba la cuenta con `pnpm exec wrangler whoami`.
 
@@ -66,7 +70,7 @@ pnpm exec wrangler rollback
 
 ## Publicar desde este computador
 
-Mientras no existan los secretos de GitHub, el sitio se publica a mano. Comprueba antes la cuenta con `pnpm exec wrangler whoami`; debe ser la que administra el dominio.
+Solo si GitHub Actions no está disponible: fusionar en `main` ya publica. Comprueba antes la cuenta con `pnpm exec wrangler whoami`; debe ser la que administra el dominio.
 
 ```powershell
 $env:NEXT_PUBLIC_SITE_URL = "https://juanjo.somospits.com.co"

@@ -49,8 +49,9 @@ export interface WindowLayerProps {
 }
 
 /**
- * Renderiza todas las ventanas visibles (no minimizadas) y conecta los atajos
- * de teclado globales de ventana (`Alt + W` cerrar, `Alt + M` minimizar).
+ * Renderiza todas las ventanas abiertas y conecta los atajos de teclado
+ * globales de ventana (`Alt + W` cerrar, `Alt + M` minimizar). Las minimizadas
+ * siguen montadas, pero ocultas, para no perder lo que la persona escribió.
  *
  * @param props  Configuración opcional del modo tablet.
  * @returns Capa superpuesta con todas las ventanas abiertas.
@@ -84,12 +85,10 @@ export function WindowLayer({ isTablet = false }: WindowLayerProps = {}): ReactN
     },
   ]);
 
-  const visibleWindows = windows.filter((win) => win.status !== 'minimized');
-
   return (
     <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
       <AnimatePresence>
-        {visibleWindows.map((win) => {
+        {windows.map((win) => {
           const app = getAppById(win.appId);
           const AppComponent = getLazyAppComponent(win.appId);
           if (!app || !AppComponent) {
@@ -99,7 +98,7 @@ export function WindowLayer({ isTablet = false }: WindowLayerProps = {}): ReactN
           return (
             <WindowFrame
               key={win.id}
-              win={win}
+              win={{ ...win, title: t(app.titleKey) }}
               icon={app.icon}
               isFocused={focusedId === win.id}
               disableMotion={reducedMotion}

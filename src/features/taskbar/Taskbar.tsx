@@ -77,6 +77,7 @@ export function Taskbar(): ReactNode {
     {
       key: 'k',
       ctrlOrMeta: true,
+      allowInInput: true,
       handler: toggleStartMenu,
     },
   ]);
@@ -147,7 +148,7 @@ export function Taskbar(): ReactNode {
                   size="sm"
                   className={cn(win?.status === 'minimized' && 'opacity-60')}
                 />
-                <span className={DOCK_LABEL_STYLE}>{win?.title ?? t(app.titleKey)}</span>
+                <span className={DOCK_LABEL_STYLE}>{t(app.titleKey)}</span>
                 {win && (
                   <span
                     aria-hidden="true"

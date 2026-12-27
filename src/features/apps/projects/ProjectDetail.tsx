@@ -51,7 +51,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps): ReactNod
         </span>
       </div>
 
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-bg)]">
+      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-bg)]">
         <Image
           src={project.cover}
           alt={project.title}

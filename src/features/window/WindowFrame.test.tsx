@@ -6,7 +6,7 @@
  * (`Alt+W`, `Alt+M`) y carga perezosa de apps a través de `WindowLayer`.
  */
 
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAppById, toWindowAppSpec } from '@/config/apps';
@@ -159,4 +159,33 @@ describe('WindowLayer', () => {
     await user.keyboard('{Alt>}w{/Alt}');
     expect(useWindowStore.getState().windows).toHaveLength(0);
   }, 20_000);
+
+  it('conserva lo que se escribió en una ventana al minimizarla y restaurarla', async () => {
+    const user = userEvent.setup();
+    useWindowStore.getState().openApp(toWindowAppSpec(getAppById('contact')!));
+    renderWithProviders(<WindowLayer />);
+
+    const field = await screen.findByRole(
+      'textbox',
+      { name: 'Mensaje' },
+      { timeout: LAZY_APP_TIMEOUT_MS },
+    );
+    await user.type(field, 'Hola Juan');
+
+    const { id } = useWindowStore.getState().windows[0]!;
+    act(() => useWindowStore.getState().minimizeWindow(id));
+    await waitFor(() =>
+      expect(screen.queryByRole('textbox', { name: 'Mensaje' })).not.toBeInTheDocument(),
+    );
+
+    act(() => useWindowStore.getState().focusWindow(id));
+    expect(await screen.findByRole('textbox', { name: 'Mensaje' })).toHaveValue('Hola Juan');
+    expect(screen.getByTestId('window-contact')).toHaveFocus();
+  }, 20_000);
+
+  it('traduce el título de una ventana abierta al cambiar de idioma', async () => {
+    useWindowStore.getState().openApp(toWindowAppSpec(getAppById('about')!, 'es'));
+    renderWithProviders(<WindowLayer />, { locale: 'en' });
+    expect(await screen.findByRole('dialog', { name: 'About me' })).toBeInTheDocument();
+  });
 });

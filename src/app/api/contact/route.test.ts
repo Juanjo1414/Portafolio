@@ -65,4 +65,19 @@ describe('POST /api/contact', () => {
     );
     expect(res.status).toBe(200);
   });
+
+  it('al superar el límite responde 429 e indica cuándo reintentar', async () => {
+    const send = (): Promise<Response> =>
+      POST(
+        makeRequest(
+          { name: 'Ana Pérez', email: 'ana@example.com', message: 'Mensaje de prueba repetido.' },
+          '203.0.113.77',
+        ),
+      );
+    for (let attempt = 0; attempt < 5; attempt += 1) await send();
+
+    const res = await send();
+    expect(res.status).toBe(429);
+    expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0);
+  });
 });

@@ -12,6 +12,7 @@
 import { Compass, RotateCcw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Locale } from '@/core/content/types';
+import type { TranslationKey } from '@/shared/i18n/es';
 import { useT } from '@/shared/i18n/useT';
 import { cn } from '@/shared/lib/cn';
 import { useSessionStore } from '@/stores/session-store';
@@ -32,12 +33,16 @@ const THEME_OPTIONS: ReadonlyArray<{
   { value: 'system', labelKey: 'settings.theme.system' },
 ];
 
-const ACCENT_OPTIONS: ReadonlyArray<{ value: AccentColor; label: string; swatch: string }> = [
-  { value: 'cyan', label: 'Cian', swatch: '#38bdf8' },
-  { value: 'emerald', label: 'Esmeralda', swatch: '#10b981' },
-  { value: 'indigo', label: 'Índigo', swatch: '#818cf8' },
-  { value: 'amber', label: 'Ámbar', swatch: '#f59e0b' },
-  { value: 'rose', label: 'Coral', swatch: '#fb7185' },
+const ACCENT_OPTIONS: ReadonlyArray<{
+  value: AccentColor;
+  labelKey: TranslationKey;
+  swatch: string;
+}> = [
+  { value: 'cyan', labelKey: 'settings.accent.cyan', swatch: '#38bdf8' },
+  { value: 'emerald', labelKey: 'settings.accent.emerald', swatch: '#10b981' },
+  { value: 'indigo', labelKey: 'settings.accent.indigo', swatch: '#818cf8' },
+  { value: 'amber', labelKey: 'settings.accent.amber', swatch: '#f59e0b' },
+  { value: 'rose', labelKey: 'settings.accent.rose', swatch: '#fb7185' },
 ];
 
 const WALLPAPER_OPTIONS: ReadonlyArray<{
@@ -139,7 +144,7 @@ export default function SettingsApp(): ReactNode {
                   className="h-3.5 w-3.5 rounded-full"
                   style={{ backgroundColor: option.swatch }}
                 />
-                <span>{option.label}</span>
+                <span>{t(option.labelKey)}</span>
               </button>
             );
           })}

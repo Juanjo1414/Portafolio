@@ -244,6 +244,27 @@ export const ES_MESSAGES = {
   'contact.formError': 'No se pudo enviar. Tu mensaje sigue aquí: envíalo desde tu correo.',
   'contact.formSendByEmail': 'Enviar desde mi correo',
 
+  'settings.accent.cyan': 'Cian',
+  'settings.accent.emerald': 'Esmeralda',
+  'settings.accent.indigo': 'Índigo',
+  'settings.accent.amber': 'Ámbar',
+  'settings.accent.rose': 'Coral',
+
+  'search.clear': 'Limpiar búsqueda',
+  'help.filterLabel': 'Filtrar preguntas de ayuda',
+  'projects.screenshot': 'captura',
+
+  'assistant.errorRateLimited':
+    'Has hecho muchas preguntas por ahora. Intenta más tarde, mira la Hoja de vida o escribe por Contacto.',
+  'contact.formRateLimited':
+    'Has enviado varios mensajes seguidos. Intenta de nuevo en unos minutos.',
+  'contact.formInvalid': 'Revisa tu nombre, tu correo y el mensaje (mínimo 10 caracteres).',
+
+  'notFound.title': 'Página no encontrada',
+  'notFound.body':
+    'La dirección no existe o cambió. Puedes volver al inicio o ver la hoja de vida.',
+  'notFound.home': 'Ir al inicio',
+
   'taskbar.langToggle': 'Cambiar idioma',
 } as const;
 

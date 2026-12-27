@@ -52,6 +52,8 @@ export interface WindowFrameProps {
 /** Las ventanas suben desde el dock al abrirse y vuelven a él al cerrarse o minimizarse. */
 const WINDOW_ENTER = { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 } as const;
 const WINDOW_EXIT = { duration: 0.15, ease: [0.4, 0, 1, 1] } as const;
+const WINDOW_SHOWN = { opacity: 1, scale: 1, y: 0 } as const;
+const WINDOW_HIDDEN = { opacity: 0, scale: 0.9, y: 70 } as const;
 
 /**
  * Contenedor visual no modal (`role="dialog"`) de una ventana de JuanjoOS.
@@ -78,7 +80,9 @@ export function WindowFrame({
   const dialogRef = useRef<HTMLElement | null>(null);
   const systemReducedMotion = useReducedMotion();
   const noMotion = disableMotion || systemReducedMotion;
-  const isMaximized = win.status === 'maximized';
+  const isMinimized = win.status === 'minimized';
+  // Al minimizar conserva su tamaño, para que no cambie de forma mientras se oculta.
+  const isMaximized = (isMinimized ? win.restoreStatus : win.status) === 'maximized';
 
   const { onPointerDown: handleDragPointerDown } = useDraggable({
     position: win.position,
@@ -94,10 +98,18 @@ export function WindowFrame({
     onResize,
   });
 
-  // Al abrir una ventana nueva, movemos el foco de teclado a su contenedor para lectores de pantalla.
+  // Al abrir o restaurar una ventana, movemos el foco de teclado a su contenedor para lectores de pantalla.
   useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true });
-  }, []);
+    if (!isMinimized) dialogRef.current?.focus({ preventScroll: true });
+  }, [isMinimized]);
+
+  // Minimizada deja de verse y de recibir foco, pero espera a que termine la animación de salida.
+  const minimizedStyle = isMinimized
+    ? {
+        visibility: 'hidden' as const,
+        transition: noMotion ? 'none' : `visibility 0s ${WINDOW_EXIT.duration}s`,
+      }
+    : {};
 
   const frameStyle = isMaximized
     ? {
@@ -128,10 +140,11 @@ export function WindowFrame({
       data-window-status={win.status}
       onPointerDown={onFocus}
       initial={noMotion ? false : { opacity: 0, scale: 0.86, y: 90 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={noMotion ? undefined : { opacity: 0, scale: 0.9, y: 70, transition: WINDOW_EXIT }}
-      transition={noMotion ? { duration: 0 } : WINDOW_ENTER}
-      style={frameStyle}
+      inert={isMinimized}
+      animate={isMinimized ? WINDOW_HIDDEN : WINDOW_SHOWN}
+      exit={noMotion ? undefined : { ...WINDOW_HIDDEN, transition: WINDOW_EXIT }}
+      transition={noMotion ? { duration: 0 } : isMinimized ? WINDOW_EXIT : WINDOW_ENTER}
+      style={{ ...frameStyle, ...minimizedStyle }}
       className={cn(
         'pointer-events-auto absolute flex flex-col overflow-hidden border bg-[var(--surface-window)] shadow-[var(--shadow-window)] backdrop-blur-xl transition-shadow',
         isMaximized ? 'rounded-none' : 'rounded-[var(--radius-window)]',

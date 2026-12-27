@@ -36,4 +36,13 @@ describe('System prompt y acciones del asistente', () => {
     expect(parsed.cleanText).toBe('Te muestro la hoja de vida .');
     expect(parsed.actions).toEqual([{ type: 'open_app', appId: 'resume' }]);
   });
+
+  it('oculta una etiqueta que todavía está llegando o que quedó cortada', () => {
+    for (const partial of ['[[', '[[OPEN_AP', '[[OPEN_APP:projects:asc', '[[OPEN_APP:resume]']) {
+      expect(parseAssistantActions(`Te la muestro. ${partial}`)).toEqual({
+        cleanText: 'Te la muestro.',
+        actions: [],
+      });
+    }
+  });
 });

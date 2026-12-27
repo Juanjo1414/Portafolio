@@ -73,7 +73,7 @@ export function MobileAppView({ win, onBackHome, onOpenHelp }: MobileAppViewProp
             id="mobile-app-title"
             className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]"
           >
-            {win.title}
+            {t(app.titleKey)}
           </h1>
         </div>
 

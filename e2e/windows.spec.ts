@@ -78,4 +78,31 @@ test.describe('Gestor de ventanas en escritorio', () => {
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
+
+  test('conserva el mensaje escrito y el tamaño al minimizar, y traduce la ventana abierta', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'En móvil no hay ventanas que minimizar.');
+    await page.goto('/?skip=1');
+
+    await page.getByTestId('desktop-icon-contact').click();
+    const contact = page.getByTestId('window-contact');
+    await contact.getByRole('textbox', { name: 'Mensaje' }).fill('Hola Juan, quiero conversar.');
+    await contact.getByRole('button', { name: /^Agrandar/ }).click();
+    await contact.getByRole('button', { name: /^Minimizar/ }).click();
+    await expect(contact).toBeHidden();
+
+    await page.getByTestId('taskbar-window-contact').click();
+    await expect(contact).toBeFocused();
+    await expect(contact).toHaveAttribute('data-window-status', 'maximized');
+
+    await page.getByTestId('taskbar-lang-toggle').click();
+    await expect(
+      contact.getByRole('heading', { level: 2, name: 'Contact', exact: true }),
+    ).toBeVisible();
+    await expect(contact.getByRole('textbox', { name: 'Message' })).toHaveValue(
+      'Hola Juan, quiero conversar.',
+    );
+  });
 });

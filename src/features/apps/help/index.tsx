@@ -105,7 +105,7 @@ export default function HelpApp(): ReactNode {
 
       <div
         role="group"
-        aria-label="Filtrar preguntas de ayuda"
+        aria-label={t('help.filterLabel')}
         className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
       >
         {CATEGORY_OPTIONS.map((option) => {

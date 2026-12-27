@@ -45,4 +45,21 @@ describe('Comandos de la Terminal', () => {
     expect(autocompleteTerminalInput('who', content)).toBe('whoami');
     expect(autocompleteTerminalInput('cat ', content)).toBe(`cat ${content.projects[0]!.slug}`);
   });
+
+  it('skills muestra en el idioma activo los nombres que tienen traducción', () => {
+    const [group] = content.skills;
+    const translated = {
+      ...content,
+      skills: [
+        {
+          ...group!,
+          items: [{ ...group!.items[0]!, name: { es: 'Bases de datos', en: 'Databases' } }],
+        },
+      ],
+    };
+
+    expect(
+      runTerminalCommand('skills', { ...ctx, content: translated, locale: 'en' }).lines.join(' '),
+    ).toMatch(/: Databases$/);
+  });
 });

@@ -118,8 +118,7 @@ export function openWindow(
       const updated = state.windows.map((win) => {
         if (win.id !== existing.id) return win;
         return {
-          ...win,
-          status: win.status === 'minimized' ? ('normal' as const) : win.status,
+          ...restoreIfMinimized(win),
           props: options?.props !== undefined ? options.props : win.props,
         };
       });
@@ -151,6 +150,12 @@ export function openWindow(
   });
 }
 
+/** Devuelve la ventana visible, con el tamaño que tenía antes de minimizarse. */
+function restoreIfMinimized(win: WindowState): WindowState {
+  if (win.status !== 'minimized') return win;
+  return { ...win, status: win.restoreStatus ?? 'normal', restoreStatus: undefined };
+}
+
 /**
  * Trae al frente una ventana existente y la restaura si estaba minimizada.
  *
@@ -171,8 +176,7 @@ export function focusWindow(state: WindowsState, windowId: string): WindowsState
   const nextWindows = state.windows.map((win) => {
     if (win.id !== windowId) return win;
     return {
-      ...win,
-      status: win.status === 'minimized' ? ('normal' as const) : win.status,
+      ...restoreIfMinimized(win),
       zIndex: state.nextZIndex,
     };
   });
@@ -221,9 +225,10 @@ export function minimizeWindow(state: WindowsState, windowId: string): WindowsSt
   if (!target || target.status === 'minimized') {
     return state;
   }
+  const restoreStatus = target.status;
 
   const nextWindows = state.windows.map((win) =>
-    win.id === windowId ? { ...win, status: 'minimized' as const } : win,
+    win.id === windowId ? { ...win, status: 'minimized' as const, restoreStatus } : win,
   );
 
   const nextFocusedId =

@@ -108,12 +108,12 @@ export default function ProjectsApp({ props }: AppComponentProps): ReactNode {
             onChange={(event) => setQuery(event.target.value)}
             aria-label={t('projects.searchLabel')}
             placeholder={t('projects.searchPlaceholder')}
-            className="min-h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] py-2 pr-10 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] py-2 pr-10 pl-10 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
           />
           {query && (
             <button
               type="button"
-              aria-label="Limpiar búsqueda"
+              aria-label={t('search.clear')}
               onClick={() => setQuery('')}
               className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             >

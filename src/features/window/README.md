@@ -9,3 +9,5 @@ Implementa la representación visual y accesible de las ventanas del escritorio 
 ## Por dónde empezar
 
 Lee primero `src/core/window-manager/window-manager.ts` y luego `WindowFrame.tsx`.
+
+Las ventanas minimizadas siguen montadas, ocultas y sin recibir foco (`inert`). Así se conserva lo que la persona escribió, y al restaurarlas vuelven al tamaño que tenían (`restoreStatus`). Solo cerrar la ventana descarta su contenido.

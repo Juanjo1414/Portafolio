@@ -309,4 +309,14 @@ describe('window-manager (lógica pura)', () => {
     expect(resizedOnly.windows[0]?.size).toEqual({ width: 600, height: 480 });
     expect(resizedOnly.windows[0]?.position).toEqual(closedBg.windows[0]?.position);
   });
+
+  it('una ventana maximizada vuelve maximizada después de minimizarla', () => {
+    const opened = openWindow(createInitialWindowsState(), ABOUT_APP, DESKTOP, { maximized: true });
+    const { id } = opened.windows[0]!;
+
+    expect(focusWindow(minimizeWindow(opened, id), id).windows[0]?.status).toBe('maximized');
+    expect(openWindow(minimizeWindow(opened, id), ABOUT_APP, DESKTOP).windows[0]?.status).toBe(
+      'maximized',
+    );
+  });
 });

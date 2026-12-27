@@ -7,21 +7,33 @@
  */
 
 import { z } from 'zod';
+import { CONTACT_MAX_LENGTH } from '@/core/contact/limits';
 import { sendContactMessage } from '@/infrastructure/contact/resend-mailer';
 import { getClientIp, readJsonBody, RequestGuardError } from '@/infrastructure/http/request-guards';
 import { resolveRateLimiter } from '@/infrastructure/rate-limit/factory';
 
 const ContactPayloadSchema = z.object({
-  name: z.string().trim().min(2, 'Escribe tu nombre.').max(100),
-  email: z.string().trim().email('Ingresa un correo electrónico válido.').max(160),
-  message: z.string().trim().min(10, 'Escribe un mensaje de al menos 10 caracteres.').max(2000),
+  name: z.string().trim().min(2, 'Escribe tu nombre.').max(CONTACT_MAX_LENGTH.name),
+  email: z
+    .string()
+    .trim()
+    .email('Ingresa un correo electrónico válido.')
+    .max(CONTACT_MAX_LENGTH.email),
+  message: z
+    .string()
+    .trim()
+    .min(10, 'Escribe un mensaje de al menos 10 caracteres.')
+    .max(CONTACT_MAX_LENGTH.message),
   website: z.string().optional(), // campo trampa: las personas no lo ven y llega vacío
 });
 
 const CONTACT_QUOTA = { maxRequests: 5, windowMs: 10 * 60 * 1000 };
 
-function errorResponse(status: number, error: string): Response {
-  return Response.json({ error }, { status });
+/** Espera sugerida si el limitador no indica cuánto falta. */
+const DEFAULT_RETRY_SECONDS = 60;
+
+function errorResponse(status: number, error: string, headers?: HeadersInit): Response {
+  return Response.json({ error }, { status, headers });
 }
 
 /**
@@ -56,6 +68,7 @@ export async function POST(request: Request): Promise<Response> {
     return errorResponse(
       429,
       'Has enviado varios mensajes seguidos. Intenta nuevamente en unos minutos.',
+      { 'retry-after': String(check.retryAfterSeconds ?? DEFAULT_RETRY_SECONDS) },
     );
   }
 

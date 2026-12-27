@@ -77,6 +77,8 @@ export interface WindowState {
   zIndex: number;
   /** Estado actual de la ventana (`normal`, `minimized` o `maximized`). */
   status: WindowStatus;
+  /** Estado al que vuelve una ventana minimizada; solo existe mientras lo está. */
+  restoreStatus?: Exclude<WindowStatus, 'minimized'>;
   /** Datos opcionales pasados al abrir (por ejemplo, `{ projectSlug: 'mi-proyecto' }`). */
   props?: Record<string, unknown>;
 }

@@ -24,6 +24,9 @@ export const ALLOWED_ASSISTANT_APP_IDS: readonly AppId[] = [
 
 const OPEN_APP_TAG_REGEX = /\[\[OPEN_APP:([a-z-]+)(?::([a-z0-9-]+))?\]\]/gi;
 
+/** Etiqueta sin cerrar al final del texto: aún se está recibiendo o la respuesta se cortó. */
+const UNFINISHED_TAG_REGEX = /\[\[[^\]]*\]?$/;
+
 /**
  * Construye el system prompt con reglas de seguridad anti-inyección y fidelidad.
  *
@@ -85,6 +88,7 @@ export function parseAssistantActions(rawText: string): ParsedAssistantResponse 
       }
       return '';
     })
+    .replace(UNFINISHED_TAG_REGEX, '')
     .trim();
 
   return { cleanText, actions };

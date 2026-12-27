@@ -7,9 +7,13 @@
  * del CV escrito a mano.
  */
 
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { contentRepository } from '@/infrastructure/content/json-content-repository';
 import { OsRoot } from './OsRoot';
+
+/** Evita que `/?skip=1` y otros parámetros cuenten como páginas distintas en los buscadores. */
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /**
  * Punto de entrada de la ruta raíz del portafolio.

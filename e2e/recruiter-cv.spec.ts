@@ -42,4 +42,16 @@ test.describe('Ruta /cv y Modo reclutador (Flujo 5)', () => {
     await page.getByTestId('recruiter-exit').click();
     await expect(page.getByTestId('recruiter-view')).toBeHidden();
   });
+
+  test('una dirección inexistente responde 404 en español y ofrece volver al inicio', async ({
+    page,
+  }) => {
+    const response = await page.goto('/no-existe');
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle(/^Página no encontrada/);
+    await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Ir al inicio' }).click();
+    await expect(page).toHaveURL('/');
+  });
 });

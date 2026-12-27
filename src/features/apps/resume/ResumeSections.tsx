@@ -114,7 +114,7 @@ export function ResumeExperienceSection({
               </span>
             </div>
             <p className="mt-0.5 text-xs font-medium text-[var(--accent)]">
-              {exp.organization} · {exp.location}
+              {[exp.organization, exp.location].filter(Boolean).join(' · ')}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               {resolveLocalized(exp.summary, locale)}

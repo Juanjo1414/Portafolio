@@ -141,7 +141,7 @@ export function StartMenu(): ReactNode {
             {query && (
               <button
                 type="button"
-                aria-label="Limpiar búsqueda"
+                aria-label={t('search.clear')}
                 onClick={() => setQuery('')}
                 className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               >

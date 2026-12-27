@@ -161,7 +161,7 @@ export function ProjectDetail({ project, onBack }: ProjectDetailProps): ReactNod
             >
               <Image
                 src={imgPath}
-                alt={`${project.title} — captura ${idx + 1}`}
+                alt={`${project.title} — ${t('projects.screenshot')} ${idx + 1}`}
                 width={480}
                 height={270}
                 unoptimized={imgPath.toLowerCase().endsWith('.svg')}

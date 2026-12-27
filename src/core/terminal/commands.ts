@@ -115,7 +115,7 @@ export const TERMINAL_COMMANDS: readonly TerminalCommand[] = [
     execute: (_args, { content, locale }) => ({
       lines: getSkillsByGroup(content.skills).map(
         (group) =>
-          `${resolveLocalized(group.name, locale)}: ${group.items.map((item) => item.name).join(', ')}`,
+          `${resolveLocalized(group.name, locale)}: ${group.items.map((item) => resolveLocalized(item.name, locale)).join(', ')}`,
       ),
     }),
   },

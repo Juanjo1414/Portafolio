@@ -8,7 +8,12 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_CV_PDF_ES } from '@/core/content/selectors';
-import { makeCertification, makePortfolioContent, makeProfile } from '@/test/factories';
+import {
+  makeCertification,
+  makeExperience,
+  makePortfolioContent,
+  makeProfile,
+} from '@/test/factories';
 import { renderWithProviders } from '@/test/render';
 import ResumeApp from './index';
 
@@ -52,5 +57,11 @@ describe('ResumeApp', () => {
       'href',
       '/cv/disenado-a-mano.pdf',
     );
+  });
+
+  it('no deja un separador suelto cuando la experiencia no tiene ubicación', () => {
+    const content = makePortfolioContent({ experience: [makeExperience({ location: undefined })] });
+    renderWithProviders(<ResumeApp />, { content });
+    expect(screen.getByText('Acme Tech')).toBeInTheDocument();
   });
 });

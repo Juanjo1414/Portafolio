@@ -7,7 +7,7 @@
  */
 
 import type { PortfolioContent } from '../content/types';
-import type { ChatModel } from './chat-model';
+import { ChatQuotaExceededError, type ChatModel } from './chat-model';
 import { buildKnowledgeBase } from './knowledge-base';
 import type { RateLimiter } from '@/core/rate-limit/rate-limiter';
 import { buildSystemPrompt } from './system-prompt';
@@ -80,9 +80,25 @@ async function startStream(source: AsyncIterable<string>): Promise<AsyncIterable
   })();
 }
 
+/**
+ * Error para cuando ya no se pueden responder más preguntas en el día.
+ *
+ * @param retryAfterSeconds  Segundos hasta poder reintentar; una hora si no se sabe.
+ * @param cause              Error original, si lo hubo.
+ * @returns Error listo para lanzar.
+ */
+function dailyLimitReached(retryAfterSeconds = 3600, cause?: unknown): ChatServiceError {
+  return new ChatServiceError(
+    'DAILY_LIMIT_REACHED',
+    'El asistente alcanzó su límite diario de consultas. Puedes ver la Hoja de vida o escribirle a Juan directamente.',
+    retryAfterSeconds,
+    { cause },
+  );
+}
+
 /** Dependencias inyectadas en `ChatService`. */
 export interface ChatServiceDependencies {
-  /** Proveedor de modelo en streaming (Anthropic o Fake). */
+  /** Proveedor de modelo en streaming. */
   model: ChatModel;
   /** Limitador de tasa por dirección IP. */
   ipLimiter: RateLimiter;
@@ -151,11 +167,7 @@ export class ChatService {
 
     const dailyCheck = await this.dailyLimiter.limit(`daily:${dayKey}`);
     if (!dailyCheck.allowed) {
-      throw new ChatServiceError(
-        'DAILY_LIMIT_REACHED',
-        'El asistente alcanzó su límite diario de consultas. Puedes ver la Hoja de vida o escribirle a Juan directamente.',
-        dailyCheck.retryAfterSeconds ?? 3600,
-      );
+      throw dailyLimitReached(dailyCheck.retryAfterSeconds);
     }
 
     try {
@@ -168,6 +180,7 @@ export class ChatService {
         }),
       );
     } catch (cause) {
+      if (cause instanceof ChatQuotaExceededError) throw dailyLimitReached(undefined, cause);
       throw new ChatServiceError(
         'MODEL_ERROR',
         'No pude responder en este momento. Intenta de nuevo o visita la sección de Contacto.',

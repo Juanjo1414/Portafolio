@@ -4,7 +4,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { makePortfolioContent } from '@/test/factories';
-import type { ChatModel } from './chat-model';
+import { ChatQuotaExceededError, type ChatModel } from './chat-model';
 import { ChatService, ChatServiceError } from './chat-service';
 import type { RateLimiter } from '@/core/rate-limit/rate-limiter';
 import { MAX_CHAT_HISTORY, MAX_CHAT_MESSAGE_LENGTH } from './validation';
@@ -146,5 +146,22 @@ describe('ChatService', () => {
     await expect(
       service.handleMessage({ messages: [{ role: 'user', content: 'hola' }] }, '10.0.0.2'),
     ).rejects.toMatchObject({ code: 'MODEL_ERROR' });
+  });
+
+  it('avisa que se alcanzó el límite diario si el proveedor agotó su cupo', async () => {
+    const service = new ChatService({
+      model: {
+        async *stream() {
+          throw new ChatQuotaExceededError();
+        },
+      },
+      ipLimiter: makeLimiter(true),
+      dailyLimiter: makeLimiter(true),
+      content: makePortfolioContent(),
+    });
+
+    await expect(
+      service.handleMessage({ messages: [{ role: 'user', content: 'hola' }] }, '10.0.0.2'),
+    ).rejects.toMatchObject({ code: 'DAILY_LIMIT_REACHED', retryAfterSeconds: 3600 });
   });
 });

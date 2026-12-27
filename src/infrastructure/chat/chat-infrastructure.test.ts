@@ -3,9 +3,11 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ChatQuotaExceededError } from '@/core/chat/chat-model';
 import { AnthropicChatModel } from './anthropic-chat-model';
-import { parseDailyLimit } from './factory';
+import { createChatModel, parseDailyLimit } from './factory';
 import { FakeChatModel } from './fake-chat-model';
+import { WorkersAiChatModel, type WorkersAiBinding } from './workers-ai-chat-model';
 
 async function readAll(stream: AsyncIterable<string>): Promise<string> {
   let out = '';
@@ -15,9 +17,21 @@ async function readAll(stream: AsyncIterable<string>): Promise<string> {
   return out;
 }
 
+/** Binding de Workers AI que responde siempre con los mismos bytes. */
+function makeAiBinding(payload: string) {
+  return { run: vi.fn<WorkersAiBinding['run']>(async () => new Response(payload).body) };
+}
+
+const QUESTION = {
+  system: 'sys',
+  messages: [{ role: 'user' as const, content: 'hola' }],
+  maxTokens: 100,
+};
+
 describe('Infraestructura del asistente IA', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
   });
 
   it('FakeChatModel responde de forma determinista y reconoce preguntas fuera de contexto', async () => {
@@ -121,5 +135,98 @@ describe('Infraestructura del asistente IA', () => {
     expect(parseDailyLimit(undefined)).toBe(200);
     expect(parseDailyLimit('doscientos')).toBe(200);
     expect(parseDailyLimit('50')).toBe(50);
+  });
+
+  it('WorkersAiChatModel entrega solo el texto visible, aunque el último evento no traiga salto', async () => {
+    const ai = makeAiBinding(
+      [
+        'data: {"choices":[{"delta":{"role":"assistant","content":""}}]}\n\n',
+        'data: {"choices":[{"delta":{"reasoning_content":"pienso"}}]}\n\n',
+        'data: {"choices":[{"delta":{"content":"¡Hola "}}]}\n\n',
+        'data: {"choices":[],"usage":{"neurons":1}}\n\n',
+        'data: {"choices":[{"delta":{"content":"Juanjo!"}}]}',
+      ].join(''),
+    );
+
+    expect(await readAll(new WorkersAiChatModel({ ai }).stream(QUESTION))).toBe('¡Hola Juanjo!');
+  });
+
+  it('WorkersAiChatModel envía las instrucciones, el tope y la cancelación, sin razonamiento', async () => {
+    const ai = makeAiBinding('data: [DONE]\n');
+    const { signal } = new AbortController();
+
+    await readAll(new WorkersAiChatModel({ ai, model: '' }).stream({ ...QUESTION, signal }));
+
+    expect(ai.run).toHaveBeenCalledWith(
+      '@cf/google/gemma-4-26b-a4b-it',
+      {
+        messages: [{ role: 'system', content: 'sys' }, ...QUESTION.messages],
+        max_completion_tokens: 100,
+        stream: true,
+        chat_template_kwargs: { enable_thinking: false },
+      },
+      { signal },
+    );
+  });
+
+  it('WorkersAiChatModel distingue el cupo diario agotado de otros fallos', async () => {
+    const failWith = (message: string) =>
+      readAll(
+        new WorkersAiChatModel({
+          ai: { run: () => Promise.reject(new Error(message)) },
+        }).stream(QUESTION),
+      );
+
+    await expect(
+      failWith('3036: You have used up your daily free allocation of 10,000 neurons.'),
+    ).rejects.toBeInstanceOf(ChatQuotaExceededError);
+    await expect(failWith('3040: Capacity temporarily exceeded')).rejects.not.toBeInstanceOf(
+      ChatQuotaExceededError,
+    );
+  });
+
+  it('WorkersAiChatModel avisa si la respuesta falla después de haber empezado', async () => {
+    const ai = makeAiBinding(
+      'data: {"choices":[{"delta":{"content":"Hola"}}]}\ndata: {"error":{"message":"boom"}}\n',
+    );
+
+    await expect(readAll(new WorkersAiChatModel({ ai }).stream(QUESTION))).rejects.toThrow(
+      'Workers AI',
+    );
+  });
+
+  it('WorkersAiChatModel detiene la generación si quien lee se va antes de terminar', async () => {
+    const cancel = vi.fn();
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Hola"}}]}\n'),
+        );
+      },
+      cancel,
+    });
+
+    for await (const chunk of new WorkersAiChatModel({ ai: { run: async () => body } }).stream(
+      QUESTION,
+    )) {
+      expect(chunk).toBe('Hola');
+      break;
+    }
+
+    expect(cancel).toHaveBeenCalled();
+  });
+
+  it('elige el modelo según lo que haya configurado', () => {
+    const ai = makeAiBinding('');
+    vi.stubEnv('CHAT_PROVIDER', '');
+    vi.stubEnv('ANTHROPIC_API_KEY', '');
+    expect(createChatModel(undefined)).toBeInstanceOf(FakeChatModel);
+    expect(createChatModel(ai)).toBeInstanceOf(WorkersAiChatModel);
+
+    vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
+    expect(createChatModel(ai)).toBeInstanceOf(AnthropicChatModel);
+
+    vi.stubEnv('CHAT_PROVIDER', 'fake');
+    expect(createChatModel(ai)).toBeInstanceOf(FakeChatModel);
   });
 });

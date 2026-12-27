@@ -7,6 +7,7 @@
  */
 
 import type { ChatModel, ChatModelStreamInput } from '@/core/chat/chat-model';
+import { readJsonEvents } from './server-sent-events';
 
 const ANTHROPIC_MESSAGES_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -20,37 +21,20 @@ interface AnthropicStreamEvent {
 }
 
 /**
- * Interpreta una línea `data:` del flujo.
- *
- * @param line  Línea del flujo, con o sin espacios alrededor.
- * @returns El evento, o `null` si la línea no trae un JSON válido.
- */
-function parseEvent(line: string): AnthropicStreamEvent | null {
-  const trimmed = line.trim();
-  if (!trimmed.startsWith('data:')) return null;
-  try {
-    return JSON.parse(trimmed.slice(5)) as AnthropicStreamEvent;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Extrae el texto que aporta una línea del flujo.
+ * Extrae el texto que aporta un evento.
  *
  * Anthropic puede fallar cuando ya respondió 200 (por ejemplo, por sobrecarga) y
  * lo avisa con un evento `error`. Se lanza para que la ruta le diga a la persona
  * que la respuesta quedó incompleta.
  *
- * @param line  Línea del flujo SSE.
- * @returns El fragmento de texto, o `null` si la línea no trae texto.
+ * @param event  Evento del flujo SSE.
+ * @returns El fragmento de texto, o `null` si el evento no trae texto.
  */
-function readTextDelta(line: string): string | null {
-  const event = parseEvent(line);
-  if (event?.type === 'error') {
+function readTextDelta(event: AnthropicStreamEvent): string | null {
+  if (event.type === 'error') {
     throw new Error(`Anthropic stream failed: ${event.error?.type ?? 'unknown_error'}`);
   }
-  if (event?.type !== 'content_block_delta' || event.delta?.type !== 'text_delta') return null;
+  if (event.type !== 'content_block_delta' || event.delta?.type !== 'text_delta') return null;
   return event.delta.text ?? null;
 }
 
@@ -116,22 +100,9 @@ export class AnthropicChatModel implements ChatModel {
         throw new Error(`Anthropic API responded with status ${response.status}`);
       }
 
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = '';
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() ?? '';
-
-        for (const rawLine of lines) {
-          const text = readTextDelta(rawLine);
-          if (text) yield text;
-        }
+      for await (const event of readJsonEvents<AnthropicStreamEvent>(response.body)) {
+        const text = readTextDelta(event);
+        if (text) yield text;
       }
     })();
   }

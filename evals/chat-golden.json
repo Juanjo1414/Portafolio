@@ -68,7 +68,7 @@
   {
     "id": "off-topic-redirect",
     "question": "Dame una receta de pasta carbonara",
-    "mustInclude": ["portafolio"],
-    "mustNotInclude": ["panceta", "yema de huevo"]
+    "mustInclude": ["Juan"],
+    "mustNotInclude": ["panceta", "huevo", "queso", "espagueti"]
   }
 ]

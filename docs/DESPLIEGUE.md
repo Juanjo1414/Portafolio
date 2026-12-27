@@ -32,19 +32,19 @@ Después del primer despliegue:
 
 ```powershell
 pnpm exec wrangler login
-pnpm exec wrangler secret put ANTHROPIC_API_KEY
 pnpm exec wrangler secret put RESEND_API_KEY      # opcional: formulario de contacto
 pnpm exec wrangler secret put CONTACT_TO_EMAIL    # opcional: a dónde llegan los mensajes
+pnpm exec wrangler secret put ANTHROPIC_API_KEY   # opcional: usar Claude en lugar de Workers AI
 ```
 
 Antes de cada comando comprueba la cuenta con `pnpm exec wrangler whoami`.
 
 | Si falta                              | Qué pasa                                                              |
 | ------------------------------------- | --------------------------------------------------------------------- |
-| `ANTHROPIC_API_KEY`                   | El asistente responde con textos fijos de demostración.               |
+| `ANTHROPIC_API_KEY`                   | El asistente usa Workers AI, incluido en la cuenta de Cloudflare.     |
 | `RESEND_API_KEY` o `CONTACT_TO_EMAIL` | El formulario ofrece enviar el mensaje desde el correo del visitante. |
 
-El modelo y el tope diario del asistente no son secretos: están en [`wrangler.jsonc`](../wrangler.jsonc).
+El asistente funciona sin claves con [Workers AI](adr/0006-workers-ai.md). El modelo y el tope diario no son secretos: están en [`wrangler.jsonc`](../wrangler.jsonc).
 
 ## Probar en local como en producción
 
@@ -52,6 +52,8 @@ El modelo y el tope diario del asistente no son secretos: están en [`wrangler.j
 pnpm cf:build
 pnpm cf:preview
 ```
+
+La vista previa le pregunta a la IA real, así que necesita la sesión de `wrangler` y gasta el cupo diario de la cuenta.
 
 En Windows, OpenNext funciona pero avisa que prefiere Linux. El CI compila en Linux.
 

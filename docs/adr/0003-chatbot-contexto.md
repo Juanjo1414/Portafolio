@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-23
+- **Actualización:** el modelo de producción cambió en el [ADR 0006](0006-workers-ai.md); el resto sigue vigente.
 
 ## Contexto
 

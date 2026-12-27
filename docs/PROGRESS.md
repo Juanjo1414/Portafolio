@@ -118,6 +118,13 @@
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
 
+### 2026-12-27
+- Hecho: revisión completa del portafolio (código, API, navegador y producción). Cada fallo corregido tiene su prueba, salvo los ajustes de textos y de tamaño de letra.
+- Corregido: minimizar una ventana borraba lo escrito y la conversación con el asistente; una ventana maximizada volvía en tamaño normal; el título de una ventana abierta no cambiaba de idioma.
+- Corregido: `skills` en la Terminal mostraba «[object Object]», los errores de la API salían en español con el sitio en inglés y quedaban etiquetas sin traducir.
+- Agregado: página 404 propia, dirección canónica de la portada y límites de texto compartidos entre el formulario y `/api/contact`.
+- Siguiente paso: publicar con `pnpm cf:deploy` cuando el PR esté en `main`.
+
 ### 2026-12-24 (parte 4)
 - Hecho: el PDF de la hoja de vida usa formato ATS en los dos idiomas, con la estructura del CV de Juan (una columna, palabras clave, letra Times y enlaces que se pueden pulsar).
 - Hecho: icono de la pestaña (cabina del Metrocable) y título con el nombre primero.

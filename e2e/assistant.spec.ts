@@ -9,7 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('Asistente IA (Flujo 6)', () => {
-  test('responde a una pregunta sugerida, rechaza mensajes largos y abre Ascua bajo petición', async ({
+  test('responde a una pregunta sugerida, rechaza mensajes largos y ofrece abrir Ascua con un botón', async ({
     page,
     isMobile,
   }) => {
@@ -41,9 +41,13 @@ test.describe('Asistente IA (Flujo 6)', () => {
       a11y.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious'),
     ).toEqual([]);
 
-    // 3. Acción segura `open_app`: pedir ver Ascua abre la app Proyectos en Ascua
+    // 3. Acción segura `open_app`: pedir ver Ascua ofrece un botón y no tapa la respuesta
     await input.fill('Muéstrame Ascua');
     await page.getByRole('button', { name: 'Enviar' }).click();
+
+    const openAscua = page.getByRole('button', { name: 'Abrir Ascua' });
+    await expect(openAscua).toBeInViewport();
+    await openAscua.click();
 
     if (isMobile) {
       await expect(page.getByTestId('mobile-app-view-projects')).toBeVisible();
@@ -54,5 +58,23 @@ test.describe('Asistente IA (Flujo 6)', () => {
         projectsDialog.getByRole('button', { name: 'Volver a proyectos' }),
       ).toBeVisible();
     }
+  });
+
+  test('una dirección larga no se sale del mensaje', async ({ page, isMobile }) => {
+    await page.route('**/api/chat', (route) =>
+      route.fulfill({
+        contentType: 'text/plain; charset=utf-8',
+        body: `- **LinkedIn:** https://www.linkedin.com/in/${'nombre'.repeat(20)}`,
+      }),
+    );
+    await page.goto('');
+    await page
+      .getByTestId(isMobile ? 'mobile-app-tile-assistant' : 'desktop-icon-assistant')
+      .click();
+    await page.getByRole('button', { name: '¿Cómo lo contacto?' }).click();
+
+    const answer = page.getByTestId('assistant-message-assistant');
+    await expect(answer).toContainText('linkedin.com');
+    expect(await answer.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
   });
 });

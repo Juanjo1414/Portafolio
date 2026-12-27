@@ -32,4 +32,12 @@ describe('Comprobaciones de peticiones', () => {
       readJsonBody(makeRequest('{}', { 'sec-fetch-site': 'cross-site' })),
     ).rejects.toMatchObject({ status: 403 });
   });
+
+  it('cuenta como un solo cliente todas las direcciones IPv6 de la misma red /64', () => {
+    const ipOf = (ip: string): string => getClientIp(makeRequest('{}', { 'cf-connecting-ip': ip }));
+
+    expect(ipOf('2001:db8:1:2::1')).toBe(ipOf('2001:0DB8:1:2:aaaa:bbbb:cccc:dddd'));
+    expect(ipOf('2001:db8::1')).toBe(ipOf('2001:db8:0:0:5::9'));
+    expect(ipOf('2001:db8:1:2::1')).not.toBe(ipOf('2001:db8:1:3::1'));
+  });
 });

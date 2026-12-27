@@ -99,6 +99,12 @@ export default function AssistantApp(): ReactNode {
     const request = new AbortController();
     requestRef.current = request;
 
+    /** Quita la respuesta vacía y deja la pregunta lista para reintentar. */
+    const discardAnswer = (): void => {
+      setMessages((prev) => prev.filter((msg) => msg.id !== assistantId));
+      setLastFailedPrompt(trimmed);
+    };
+
     try {
       const payloadMessages = toRequestHistory(nextHistory);
 
@@ -110,18 +116,15 @@ export default function AssistantApp(): ReactNode {
       });
 
       if (!response.ok) {
-        let serverError = t('assistant.errorGeneric');
-        try {
-          const data = (await response.json()) as { error?: string };
-          if (data.error) serverError = data.error;
-        } catch {
-          // Conserva el mensaje amable por defecto si el cuerpo no es JSON.
-        }
-        throw new Error(serverError);
+        setErrorMsg(
+          t(response.status === 429 ? 'assistant.errorRateLimited' : 'assistant.errorGeneric'),
+        );
+        discardAnswer();
+        return;
       }
 
       if (!response.body) {
-        throw new Error(t('assistant.errorGeneric'));
+        throw new Error('La respuesta llegó sin contenido.');
       }
 
       const reader = response.body.getReader();
@@ -149,11 +152,10 @@ export default function AssistantApp(): ReactNode {
         handleOpenApp(action.appId, action.props);
       }
       unlockAchievement('ai-chatted');
-    } catch (error) {
+    } catch {
       if (request.signal.aborted) return;
-      setMessages((prev) => prev.filter((msg) => msg.id !== assistantId));
-      setErrorMsg(error instanceof Error ? error.message : t('assistant.errorGeneric'));
-      setLastFailedPrompt(trimmed);
+      setErrorMsg(t('assistant.errorGeneric'));
+      discardAnswer();
     } finally {
       setIsLoading(false);
     }
@@ -284,7 +286,7 @@ export default function AssistantApp(): ReactNode {
           aria-label={t('assistant.inputLabel')}
           placeholder={t('assistant.inputPlaceholder')}
           disabled={isLoading}
-          className="min-h-11 min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-60"
+          className="min-h-11 min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-60 sm:text-sm"
         />
         <button
           type="submit"

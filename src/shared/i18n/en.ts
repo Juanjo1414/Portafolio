@@ -242,5 +242,25 @@ export const EN_MESSAGES: Record<TranslationKey, string> = {
   'contact.formError': 'It could not be sent. Your message is still here: send it from your email.',
   'contact.formSendByEmail': 'Send from my email',
 
+  'settings.accent.cyan': 'Cyan',
+  'settings.accent.emerald': 'Emerald',
+  'settings.accent.indigo': 'Indigo',
+  'settings.accent.amber': 'Amber',
+  'settings.accent.rose': 'Coral',
+
+  'search.clear': 'Clear search',
+  'help.filterLabel': 'Filter help questions',
+  'projects.screenshot': 'screenshot',
+
+  'assistant.errorRateLimited':
+    'You have asked too many questions for now. Try again later, view the Resume, or go to Contact.',
+  'contact.formRateLimited':
+    'You have sent several messages in a row. Please try again in a few minutes.',
+  'contact.formInvalid': 'Please check your name, email and message (at least 10 characters).',
+
+  'notFound.title': 'Page not found',
+  'notFound.body': 'This address does not exist or has changed. Go home or view the resume.',
+  'notFound.home': 'Go home',
+
   'taskbar.langToggle': 'Switch language',
 };

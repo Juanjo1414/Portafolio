@@ -73,4 +73,16 @@ describe('AssistantApp', () => {
     expect(screen.getByText('ts').tagName).toBe('CODE');
     expect(screen.getByText('<script>alert(1)</script>')).toBeVisible();
   });
+
+  it('explica en el idioma del sitio que se alcanzó el límite de preguntas', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ error: 'Mensaje del servidor en español' }, { status: 429 }),
+    );
+
+    renderWithProviders(<AssistantApp />, { locale: 'en' });
+    await user.click(screen.getByRole('button', { name: 'What is his tech stack?' }));
+
+    expect(await screen.findByTestId('assistant-error')).toHaveTextContent(/too many questions/i);
+  });
 });

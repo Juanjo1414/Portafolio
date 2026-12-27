@@ -29,13 +29,29 @@ export class RequestGuardError extends Error {
  * Obtiene la IP del cliente para contar sus peticiones.
  *
  * Solo confía en `cf-connecting-ip`, que escribe Cloudflare. `x-forwarded-for`
- * lo puede inventar cualquiera, y con eso se saltaría el límite.
+ * lo puede inventar cualquiera, y con eso se saltaría el límite. Una conexión
+ * IPv6 recibe una red /64 completa, así que se cuenta la red y no la dirección.
  *
  * @param request  Petición HTTP entrante.
- * @returns IP del cliente, o `'local'` fuera de Cloudflare.
+ * @returns IP o red IPv6 del cliente, o `'local'` fuera de Cloudflare.
  */
 export function getClientIp(request: Request): string {
-  return request.headers.get('cf-connecting-ip')?.trim() || 'local';
+  const ip = request.headers.get('cf-connecting-ip')?.trim() || 'local';
+  return ip.includes(':') ? toIpv6Network(ip) : ip;
+}
+
+/** Reduce una dirección IPv6, abreviada o completa, a su red /64. */
+function toIpv6Network(ip: string): string {
+  const [head = '', tail] = ip.toLowerCase().split('::');
+  const toGroups = (part: string): string[] => (part ? part.split(':') : []);
+  const start = toGroups(head);
+  const end = toGroups(tail ?? '');
+  const omitted = Array<string>(Math.max(0, 8 - start.length - end.length)).fill('0');
+
+  const network = [...start, ...omitted, ...end]
+    .slice(0, 4)
+    .map((group) => group.replace(/^0+(?=.)/, ''));
+  return `${network.join(':')}::/64`;
 }
 
 /**

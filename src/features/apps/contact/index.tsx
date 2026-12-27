@@ -11,7 +11,9 @@
 
 import { Briefcase, Check, Code2, Copy, ExternalLink, Globe, Mail, MapPin } from 'lucide-react';
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { CONTACT_MAX_LENGTH } from '@/core/contact/limits';
 import { resolveLocalized } from '@/core/content/selectors';
+import type { TranslationKey } from '@/shared/i18n/es';
 import { useT } from '@/shared/i18n/useT';
 import { usePortfolioContent } from '@/shared/ui/ContentProvider';
 
@@ -28,6 +30,18 @@ type CopyStatus = 'idle' | 'copied' | 'error';
 function buildMailtoHref(email: string, name: string, message: string): string {
   const subject = encodeURIComponent(name);
   return `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Elige el aviso que explica por qué no se envió el mensaje.
+ *
+ * @param status  Código HTTP que respondió `/api/contact`.
+ * @returns Clave del texto, para mostrarlo en el idioma del visitante.
+ */
+function getFormErrorKey(status: number): TranslationKey {
+  if (status === 429) return 'contact.formRateLimited';
+  if (status === 400) return 'contact.formInvalid';
+  return 'contact.formError';
 }
 
 /**
@@ -59,9 +73,8 @@ export default function ContactApp(): ReactNode {
         body: JSON.stringify({ name, email: senderEmail, message, website: honeypot }),
       });
       if (!response.ok) {
-        const data = (await response.json().catch(() => ({}))) as { error?: string };
         setFormState('error');
-        setFormFeedback(data.error ?? t('contact.formError'));
+        setFormFeedback(t(getFormErrorKey(response.status)));
         return;
       }
       setFormState('success');
@@ -245,32 +258,35 @@ export default function ContactApp(): ReactNode {
               type="text"
               required
               minLength={2}
+              maxLength={CONTACT_MAX_LENGTH.name}
               value={name}
               onChange={(event) => setName(event.target.value)}
               aria-label={t('contact.formName')}
               placeholder={t('contact.formName')}
-              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
             />
             <input
               type="email"
               required
+              maxLength={CONTACT_MAX_LENGTH.email}
               value={senderEmail}
               onChange={(event) => setSenderEmail(event.target.value)}
               aria-label={t('contact.formEmail')}
               placeholder={t('contact.formEmail')}
-              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-11 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
             />
           </div>
 
           <textarea
             required
             minLength={10}
+            maxLength={CONTACT_MAX_LENGTH.message}
             rows={3}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             aria-label={t('contact.formMessage')}
             placeholder={t('contact.formMessage')}
-            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-bg)] px-3.5 py-2 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:text-sm"
           />
 
           <input

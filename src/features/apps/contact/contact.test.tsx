@@ -77,4 +77,31 @@ describe('ContactApp', () => {
     await user.click(screen.getByRole('button', { name: 'Copiar correo' }));
     expect(screen.getByRole('status')).toHaveTextContent(/No se pudo copiar automáticamente/i);
   });
+
+  it.each([
+    [429, /several messages in a row/i],
+    [400, /check your name/i],
+    [503, /send it from your email/i],
+  ])('ante un error %i lo explica en el idioma del sitio', async (status, expected) => {
+    const user = userEvent.setup();
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ error: 'Mensaje del servidor en español' }, { status }),
+    );
+
+    renderWithProviders(<ContactApp />, { locale: 'en' });
+    await user.type(screen.getByRole('textbox', { name: 'Your name' }), 'Ana Pérez');
+    await user.type(screen.getByRole('textbox', { name: 'Your email' }), 'ana@example.com');
+    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Hola, quiero conversar.');
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+
+    expect(await screen.findByText(expected)).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveValue('Hola, quiero conversar.');
+  });
+
+  it('no deja escribir más de lo que acepta el servidor', () => {
+    renderWithProviders(<ContactApp />);
+    expect(screen.getByRole('textbox', { name: 'Tu nombre' })).toHaveAttribute('maxlength', '100');
+    expect(screen.getByRole('textbox', { name: 'Tu correo' })).toHaveAttribute('maxlength', '160');
+    expect(screen.getByRole('textbox', { name: 'Mensaje' })).toHaveAttribute('maxlength', '2000');
+  });
 });

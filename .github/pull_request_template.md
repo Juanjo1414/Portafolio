@@ -21,7 +21,7 @@ Describe brevemente qué cambia este Pull Request y por qué.
 ## Lista de verificación
 
 - [ ] Pruebas unitarias / de componente / E2E agregadas o actualizadas y en verde.
-- [ ] `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm content:validate` y `pnpm docs:check` pasan sin errores.
+- [ ] `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm content:validate` y `pnpm docs:check` pasan sin errores. En cambios solo visuales o de textos: `pnpm typecheck` y `pnpm build` en local; `pnpm test` lo corre el hook de push y el resto, el CI (`AGENTS.md`, sección 5).
 - [ ] ¿Actualizaste los comentarios de cabecera, TSDoc y README afectados?
 - [ ] `docs/PROGRESS.md` actualizado con el avance y el siguiente paso.
 - [ ] Si toca UI: probado en escritorio (1440 px), móvil (390 px), tema claro/oscuro y solo con teclado.

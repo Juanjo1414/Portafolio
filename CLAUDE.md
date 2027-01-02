@@ -17,7 +17,7 @@ Juan tiene **pocas sesiones semanales** de Claude Code y continúa el trabajo en
 ### Durante
 - Prioriza las tareas de **mayor valor estructural** (núcleo, contratos, CI, pruebas). Las tareas repetitivas de UI son buenas candidatas para Antigravity. Si ves que una tarea es más mecánica que de diseño, sugiérelo a Juan.
 - Lee solo los archivos que necesitas. No recorras el repo entero.
-- Ejecuta las pruebas del área que tocas con frecuencia (`pnpm test -- <ruta>`) y la suite completa al final.
+- Ejecuta las pruebas del área que tocas con frecuencia (`pnpm test -- <ruta>`) y la suite completa al final, salvo en cambios solo visuales o de textos (sección 5 de `AGENTS.md`).
 - Si encuentras algo fuera de alcance que debe arreglarse, no lo arregles: anótalo en `PROGRESS.md` en "Pendientes detectados".
 
 ### Antes de que se acabe la sesión

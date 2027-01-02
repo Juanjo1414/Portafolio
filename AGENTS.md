@@ -100,6 +100,8 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm content:validate && pnpm docs:c
 
 Si tocaste UI, rutas o flujos: además `pnpm build` y `pnpm test:e2e`.
 
+**Excepción: cambios solo visuales o de textos** (sin lógica, rutas ni flujos). Basta con `pnpm typecheck`, `pnpm build` y una revisión en el navegador, en celular y computador. `pnpm test` no hace falta correrlo aparte: el hook de push (`.husky/pre-push`) siempre lo ejecuta, y tampoco se salta aquí. El resto lo corre el CI.
+
 ### Definition of Done
 - Cumple los criterios de aceptación de la tarea del plan.
 - Tiene pruebas nuevas o actualizadas, y la cobertura no baja (≥ 80 % en `src/core` y `src/features`).
@@ -168,7 +170,7 @@ Detalle completo en `docs/PLAN_IMPLEMENTACION.md`, sección 3.5. Reglas para cua
 ## 9. Git
 
 - **Rama de trabajo:** `dev/Juanjo`. Ramas opcionales `feat/<tema>` o `fix/<tema>` salen de `dev/Juanjo` y vuelven a ella.
-- **`main` es producción.** Solo recibe cambios por **Pull Request desde `dev/Juanjo`** con todos los checks en verde. Ningún agente hace commit, push ni merge en `main`, ni aprueba o fusiona PRs, salvo que Juan lo pida explícitamente en la sesión.
+- **`main` es producción.** Solo recibe cambios por **Pull Request desde `dev/Juanjo`** con todos los checks en verde. Ningún agente hace commit, push ni merge en `main`, ni aprueba o fusiona PRs: eso lo hace siempre Juan.
 - **Prohibido:** `git push --force` (a cualquier rama compartida), `git reset --hard` sobre trabajo sin respaldo, reescribir historial ya subido, `--no-verify`.
 - El PR `dev/Juanjo → main` se fusiona con **merge commit** (no squash). Después: `git checkout dev/Juanjo && git pull origin main`.
 - **Conventional Commits** con la descripción en español: `tipo(alcance): descripción en imperativo`. El tipo y el alcance se quedan en inglés porque los valida commitlint. Los títulos de los PR siguen el mismo formato.

@@ -11,3 +11,6 @@ minimumReleaseAgeExclude:
 # Se puede quitar cuando `pnpm why terser` muestre 5.51.3 o posterior sin esta regla.
 overrides:
   'terser@>=5.0.0 <5.51.3': ^5.51.3
+  # miniflare (dentro de wrangler) fija ws 8.23.1, que tiene avisos de seguridad altos (denegación de servicio).
+  # Se puede quitar cuando `pnpm why ws` muestre 8.23.4 o posterior sin esta regla.
+  'ws@>=8.0.0 <8.23.4': ^8.23.4

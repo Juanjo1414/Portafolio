@@ -7,7 +7,7 @@
 - **Fase:** fases técnicas 0–9 implementadas ✅ · contenido real en español e inglés ✅ · rediseño «Valle de Aburrá» ✅
 - **Tarea en curso:** ninguna
 - **Siguiente tarea:** hacer las pruebas de usabilidad `F4-T11` / `F9-T5`
-- **Última actualización:** 2026-12-27
+- **Última actualización:** 2027-01-02
 - **Versión en producción:** 0.1.0 en <https://juanjo.somospits.com.co>, se publica sola al fusionar en `main` desde el 2026-12-27
 
 ## Siguiente paso exacto
@@ -116,6 +116,11 @@
 
 ## Bitácora de sesiones
 > Más reciente arriba. Una entrada por sesión.
+
+### 2027-01-02
+- Hecho: reglas de trabajo ajustadas en `AGENTS.md` y `CLAUDE.md`. Un cambio solo visual o de textos se verifica con tipos, build y una revisión en el navegador; el resto lo corre el CI.
+- Decisiones: los PR los fusiona siempre Juan, sin excepciones.
+- Siguiente paso: pruebas de usabilidad.
 
 ### 2026-12-27 (parte 4)
 - Hecho: PR #10 publicado; los botones del asistente funcionan en producción y ninguna ventana se abre sola. `pnpm evals`: 12/12.

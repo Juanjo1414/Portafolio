@@ -100,7 +100,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm content:validate && pnpm docs:c
 
 Si tocaste UI, rutas o flujos: además `pnpm build` y `pnpm test:e2e`.
 
-**Excepción: cambios solo visuales o de textos** (sin lógica, rutas ni flujos). Basta con `pnpm typecheck`, `pnpm build` y una revisión en el navegador, en celular y computador. El resto lo corre el CI.
+**Excepción: cambios solo visuales o de textos** (sin lógica, rutas ni flujos). Basta con `pnpm typecheck`, `pnpm build` y una revisión en el navegador, en celular y computador. `pnpm test` no hace falta correrlo aparte: el hook de push (`.husky/pre-push`) siempre lo ejecuta, y tampoco se salta aquí. El resto lo corre el CI.
 
 ### Definition of Done
 - Cumple los criterios de aceptación de la tarea del plan.

@@ -118,7 +118,7 @@
 > Más reciente arriba. Una entrada por sesión.
 
 ### 2027-01-02
-- Hecho: reglas de trabajo ajustadas en `AGENTS.md` y `CLAUDE.md`. Un cambio solo visual o de textos se verifica con tipos, build y una revisión en el navegador; el resto lo corre el CI.
+- Hecho: reglas de trabajo ajustadas en `AGENTS.md` y `CLAUDE.md`. Un cambio solo visual o de textos se verifica con tipos, build y una revisión en el navegador; las pruebas las corre el hook de push y el resto, el CI.
 - Corregido: `ws` sube a 8.23.4 con una regla en `pnpm-workspace.yaml`, por avisos de seguridad altos que bloqueaban el CI. Solo lo usa wrangler, en desarrollo y despliegue.
 - Decisiones: los PR los fusiona siempre Juan, sin excepciones.
 - Siguiente paso: pruebas de usabilidad.
